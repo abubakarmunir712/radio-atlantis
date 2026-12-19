@@ -62,6 +62,8 @@ export const t = {
     unknown: "Live radio",
     listeners: "{n} listening",
     listenersOne: "1 listening",
+    listenersLabel: "Listeners",
+    bitrateLabel: "Bitrate",
     bitrate: "{n} kbps",
     onAir: "On Air",
     autoDj: "AutoDJ",

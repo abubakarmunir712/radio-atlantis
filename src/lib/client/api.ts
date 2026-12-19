@@ -29,6 +29,7 @@ export async function api<T = unknown>(
   } catch {}
   if (!res.ok) {
     if (res.status === 401 && typeof window !== "undefined" && location.pathname.startsWith("/admin")) {
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination -- session expired, hard redirect
       location.href = `/admin/login?next=${encodeURIComponent(location.pathname)}`;
     }
     throw new ApiError(res.status, typeof data.error === "string" ? data.error : res.statusText, data);
