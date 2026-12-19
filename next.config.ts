@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
   // prerender at build time (the DB does not exist inside the Docker build).
   cacheComponents: false,
   serverExternalPackages: ["better-sqlite3", "sharp", "@node-rs/argon2"],
+  // Migrations are read at runtime (see src/db/index.ts); make sure they ship.
+  outputFileTracingIncludes: { "/**": ["./drizzle/**"] },
   images: {
     // Uploads are already resized to WebP by sharp on upload, and album art
     // comes from arbitrary upstream hosts, so we skip the runtime optimizer.

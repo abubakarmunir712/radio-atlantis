@@ -2,12 +2,13 @@
 
 import { fmt, t } from "@/i18n/dictionary";
 import { AlbumArt } from "./album-art";
-import { useNowPlaying } from "./now-playing-context";
+import type { NowPlayingPayload } from "@/lib/now-playing";
+import { artOf, useNowPlaying } from "./now-playing-context";
 import { OnAirBadge } from "./on-air-badge";
 import { PlayButton } from "./play-button";
 
-export function NowPlayingCard({ stationName }: { stationName: string }) {
-  const { data, loading, failed } = useNowPlaying();
+export function NowPlayingCard({ stationName, initial }: { stationName: string; initial?: NowPlayingPayload | null }) {
+  const { data, loading, failed } = useNowPlaying(initial);
   const track = data?.track;
   const title = track?.title || stationName;
 
@@ -16,7 +17,8 @@ export function NowPlayingCard({ stationName }: { stationName: string }) {
       <div className="pointer-events-none absolute -top-24 -right-24 size-64 rounded-full bg-brand/20 blur-3xl" aria-hidden="true" />
       <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center">
         <AlbumArt
-          src={data?.art ?? null}
+          src={artOf(data)}
+          priority
           alt={track ? fmt(t.nowPlaying.albumArt, { title: track.text }) : ""}
           size={176}
           className="rounded-xl shadow-2xl shadow-black/40"

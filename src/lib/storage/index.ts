@@ -31,7 +31,7 @@ export class LocalDiskDriver implements StorageDriver {
   /** Resolves a key inside the root, rejecting anything that could escape it. */
   private resolve(key: string): string {
     if (!KEY_PATTERN.test(key)) throw new Error("Invalid storage key");
-    const full = path.resolve(this.root, key);
+    const full = path.resolve(/*turbopackIgnore: true*/ this.root, key);
     if (!full.startsWith(this.root + path.sep)) throw new Error("Path traversal");
     return full;
   }

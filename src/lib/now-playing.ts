@@ -1,3 +1,4 @@
+import { registerArt } from "@/lib/art";
 import { env } from "@/lib/env";
 import { fetchSonic, offline, type NowPlaying } from "@/lib/sonic";
 import { findLiveDj } from "@/lib/queries/djs";
@@ -5,6 +6,8 @@ import { findLiveDj } from "@/lib/queries/djs";
 export type NowPlayingPayload = NowPlaying & {
   /** Our own DJ profile when the live DJ matches someone on the team page. */
   djProfile: { name: string; slug: string; photo: string | null } | null;
+  /** Same-origin, resized copy of `art` (see lib/art.ts). */
+  artLocal: string | null;
 };
 
 const TTL_MS = 5_000;
@@ -46,5 +49,17 @@ export async function getNowPlaying(): Promise<NowPlaying> {
 
 export async function getNowPlayingPayload(): Promise<NowPlayingPayload> {
   const np = await getNowPlaying();
-  return { ...np, djProfile: np.dj.live ? findLiveDj(np.dj.name) : null };
+  return {
+    ...np,
+    djProfile: np.dj.live ? findLiveDj(np.dj.name) : null,
+    artLocal: np.art ? registerArt(np.art, np.track?.text ?? "") : null,
+  };
+}
+
+/** For server rendering: never let a slow upstream hold up the HTML. */
+export async function getNowPlayingFast(timeoutMs = 800): Promise<NowPlayingPayload | null> {
+  return Promise.race([
+    getNowPlayingPayload().catch(() => null),
+    new Promise<null>((r) => setTimeout(() => r(null), timeoutMs)),
+  ]);
 }

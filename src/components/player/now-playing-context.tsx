@@ -55,4 +55,11 @@ export function NowPlayingProvider({ children }: { children: React.ReactNode }) 
   return <Ctx.Provider value={state}>{children}</Ctx.Provider>;
 }
 
-export const useNowPlaying = () => useContext(Ctx);
+/** Now-playing state; `initial` (server-rendered data) is used until the first poll lands. */
+export function useNowPlaying(initial?: NowPlayingPayload | null): State {
+  const s = useContext(Ctx);
+  if (s.data || !initial) return s;
+  return { data: initial, loading: false, failed: !initial.ok };
+}
+
+export const artOf = (d: NowPlayingPayload | null | undefined) => d?.artLocal ?? d?.art ?? null;

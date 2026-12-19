@@ -63,7 +63,7 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, i) => (
-            <PostCard key={post.id} post={post} priority={i < 2} />
+            <PostCard key={post.id} post={post} priority={i < 2} as="h2" />
           ))}
         </div>
       )}

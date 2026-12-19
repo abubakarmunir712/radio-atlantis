@@ -1,0 +1,25 @@
+# Automatic HTTPS via Let's Encrypt. DOMAIN comes from .env (docker compose).
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Uploads are capped at 8 MB by the app; allow some multipart overhead.
+	request_body {
+		max_size 10MB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+
+	reverse_proxy app:3000
+}
+
+# Redirect www to the apex domain (remove if you don't use www).
+www.{$DOMAIN} {
+	redir https://{$DOMAIN}{uri} permanent
+}

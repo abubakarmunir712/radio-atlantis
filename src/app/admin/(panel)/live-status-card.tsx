@@ -1,7 +1,7 @@
 "use client";
 
 import { AlbumArt } from "@/components/player/album-art";
-import { useNowPlaying } from "@/components/player/now-playing-context";
+import { artOf, useNowPlaying } from "@/components/player/now-playing-context";
 import { OnAirBadge } from "@/components/player/on-air-badge";
 import { PlayButton } from "@/components/player/play-button";
 import { fmt, formatDate, t } from "@/i18n/dictionary";
@@ -22,7 +22,7 @@ export function LiveStatusCard() {
         </p>
       ) : (
         <div className="flex items-center gap-3">
-          <AlbumArt src={data.art} alt="" size={64} className="rounded-lg" />
+          <AlbumArt src={artOf(data)} alt="" size={64} className="rounded-lg" />
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{data.track?.title ?? "—"}</p>
             <p className="truncate text-sm text-muted">{data.track?.artist}</p>

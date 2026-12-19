@@ -1,10 +1,11 @@
 "use client";
 
 import { t } from "@/i18n/dictionary";
+import type { NowPlayingPayload } from "@/lib/now-playing";
 import { useNowPlaying } from "./now-playing-context";
 
-export function TrackHistory() {
-  const { data, loading } = useNowPlaying();
+export function TrackHistory({ initial }: { initial?: NowPlayingPayload | null }) {
+  const { data, loading } = useNowPlaying(initial);
   const items = data?.history ?? [];
 
   return (

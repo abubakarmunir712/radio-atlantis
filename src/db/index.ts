@@ -21,7 +21,7 @@ function open(): Db {
   sqlite.pragma("synchronous = NORMAL");
 
   const db = drizzle(sqlite, { schema });
-  migrate(db, { migrationsFolder: path.join(process.cwd(), "drizzle") });
+  migrate(db, { migrationsFolder: path.join(/*turbopackIgnore: true*/ process.cwd(), "drizzle") });
   seed(db);
   return db;
 }

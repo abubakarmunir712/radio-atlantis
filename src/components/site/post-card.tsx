@@ -3,7 +3,7 @@ import Link from "next/link";
 import { formatDate } from "@/i18n/dictionary";
 import type { PostCard as PostCardData } from "@/lib/queries/posts";
 
-export function PostCard({ post, priority = false }: { post: PostCardData; priority?: boolean }) {
+export function PostCard({ post, priority = false, as: H = "h3" }: { post: PostCardData; priority?: boolean; as?: "h2" | "h3" }) {
   return (
     <article className="card group flex flex-col overflow-hidden transition-colors hover:border-muted">
       <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/9] overflow-hidden bg-surface-2" tabIndex={-1} aria-hidden="true">
@@ -26,11 +26,11 @@ export function PostCard({ post, priority = false }: { post: PostCardData; prior
             {formatDate(post.publishedAt)}
           </time>
         )}
-        <h3 className="mt-1 text-lg leading-snug font-bold">
+        <H className="mt-1 text-lg leading-snug font-bold">
           <Link href={`/blog/${post.slug}`} className="hover:text-brand">
             {post.title}
           </Link>
-        </h3>
+        </H>
         {post.excerpt && <p className="mt-2 line-clamp-3 text-sm text-muted">{post.excerpt}</p>}
         {post.tags.length > 0 && (
           <ul className="mt-auto flex flex-wrap gap-1.5 pt-3">

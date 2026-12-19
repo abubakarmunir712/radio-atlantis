@@ -3,7 +3,7 @@
 import { Icon } from "@/components/icons";
 import { t } from "@/i18n/dictionary";
 import { AlbumArt } from "./album-art";
-import { useNowPlaying } from "./now-playing-context";
+import { artOf, useNowPlaying } from "./now-playing-context";
 import { PlayButton } from "./play-button";
 import { usePlayer } from "./player-context";
 
@@ -20,7 +20,7 @@ export function PlayerBar({ stationName }: { stationName: string }) {
     >
       <div className="container-page flex h-full items-center gap-3">
         <PlayButton />
-        <AlbumArt src={data?.art ?? null} alt="" size={44} className="hidden rounded-md sm:block" />
+        <AlbumArt src={artOf(data)} alt="" size={44} className="hidden rounded-md sm:block" />
         <div className="min-w-0 flex-1" aria-live="polite" aria-atomic="true">
           <p className="truncate text-sm font-semibold">{title}</p>
           <p className="flex items-center gap-2 truncate text-xs text-muted">

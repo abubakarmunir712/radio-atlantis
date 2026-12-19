@@ -9,9 +9,12 @@ import { TrackHistory } from "@/components/player/track-history";
 import { PostCard } from "@/components/site/post-card";
 import { JsonLd } from "@/components/site/json-ld";
 import { siteUrl } from "@/lib/env";
+import { getNowPlayingFast } from "@/lib/now-playing";
 
-export default function HomePage() {
+export default async function HomePage() {
   const s = getSettings();
+  // Server-render the current track so the album art is in the initial HTML (LCP).
+  const np = await getNowPlayingFast();
   const shows = listShows();
   const now = nowInZone(s.timezone);
   const onNow = currentShow(shows, now);
@@ -45,7 +48,7 @@ export default function HomePage() {
 
       <div className="container-page grid gap-6 lg:grid-cols-[1fr_22rem]">
         <div className="space-y-6">
-          <NowPlayingCard stationName={s.stationName} />
+          <NowPlayingCard stationName={s.stationName} initial={np} />
 
           <section aria-labelledby="on-now" className="card grid gap-4 p-5 sm:grid-cols-2 sm:p-6">
             <div>
@@ -79,7 +82,7 @@ export default function HomePage() {
             </Link>
           </section>
         </div>
-        <TrackHistory />
+        <TrackHistory initial={np} />
       </div>
 
       {posts.length > 0 && (

@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { useNowPlaying } from "./now-playing-context";
+import { artOf, useNowPlaying } from "./now-playing-context";
 
 export type PlayerStatus = "idle" | "loading" | "playing" | "retrying" | "error";
 
@@ -220,7 +220,7 @@ export function PlayerProvider({
 
   useEffect(() => {
     if (!("mediaSession" in navigator)) return;
-    const art = data?.art || artwork;
+    const art = artOf(data) || artwork;
     navigator.mediaSession.metadata = new MediaMetadata({
       title: data?.track?.title || stationName,
       artist: data?.track?.artist || (data?.dj.live ? data.dj.name : stationName),

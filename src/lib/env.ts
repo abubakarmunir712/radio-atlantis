@@ -35,13 +35,14 @@ let cached: Env | undefined;
 export function env(): Env {
   if (cached) return cached;
   const parsed = schema.parse(process.env);
-  const dataDir = path.resolve(parsed.DATA_DIR);
+  // Runtime-only paths: the ignore comments keep the build tracer from bundling the whole project.
+  const dataDir = path.resolve(/*turbopackIgnore: true*/ parsed.DATA_DIR);
   cached = {
     ...parsed,
     SITE_URL: parsed.SITE_URL.replace(/\/+$/, ""),
     dataDir,
-    uploadDir: path.resolve(parsed.UPLOAD_DIR || path.join(dataDir, "uploads")),
-    dbPath: path.join(dataDir, "radio.db"),
+    uploadDir: path.resolve(/*turbopackIgnore: true*/ parsed.UPLOAD_DIR || path.join(dataDir, "uploads")),
+    dbPath: path.join(/*turbopackIgnore: true*/ dataDir, "radio.db"),
     trustProxy: parsed.TRUST_PROXY === "1" || parsed.TRUST_PROXY === "true",
     smtpSecure: parsed.SMTP_SECURE === "1" || parsed.SMTP_SECURE === "true",
   };

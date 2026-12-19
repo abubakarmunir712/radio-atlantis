@@ -4,7 +4,19 @@ import { useState } from "react";
 import { Icon } from "@/components/icons";
 
 /** Album art from the radio server (arbitrary host), with a branded fallback. */
-export function AlbumArt({ src, alt, size, className = "" }: { src: string | null; alt: string; size: number; className?: string }) {
+export function AlbumArt({
+  src,
+  alt,
+  size,
+  className = "",
+  priority = false,
+}: {
+  src: string | null;
+  alt: string;
+  size: number;
+  className?: string;
+  priority?: boolean;
+}) {
   const [failed, setFailed] = useState<string | null>(null);
   const show = src && failed !== src;
   return (
@@ -21,6 +33,7 @@ export function AlbumArt({ src, alt, size, className = "" }: { src: string | nul
           width={size}
           height={size}
           decoding="async"
+          fetchPriority={priority ? "high" : undefined}
           onError={() => setFailed(src)}
           className="size-full object-cover"
         />

@@ -1,0 +1,42 @@
+# Usage: cp .env.example .env && edit it, then: docker compose up -d --build
+services:
+  app:
+    build: .
+    image: radio-site:latest
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATA_DIR: /data
+      UPLOAD_DIR: /uploads
+      NODE_ENV: production
+    volumes:
+      # Host bind mounts so the DB and uploads survive rebuilds/restarts and
+      # are easy to back up. The container runs as uid 1000 (see README).
+      - ./data/db:/data
+      - ./data/uploads:/uploads
+    # Only reachable through the reverse proxy.
+    expose:
+      - "3000"
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:-}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
