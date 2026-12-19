@@ -1,7 +1,6 @@
 // Settings schema shared by server code and admin client components (no DB imports).
 import { z } from "zod";
 import { FONT_KEYS } from "@/lib/fonts-list";
-import { PRESET_KEYS } from "@/lib/presets";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Use a hex color like #ff3366");
 
@@ -57,14 +56,13 @@ export const settingsSchema = z.object({
         return false;
       }
     }, "Unknown time zone"),
-  designPreset: z.enum(PRESET_KEYS).default("poster"),
-  // Radio Atlantis: logo cyan on cream "paper" with deep ink panels.
+  // Radio Atlantis: logo cyan on a warm off-white, round and airy.
   colorPrimary: hex.default("#04d8ec"),
   colorAccent: hex.default("#0a6e7c"),
-  colorBackground: hex.default("#efe7d6"),
-  colorInk: hex.default("#13232b"),
-  fontHeading: z.enum(FONT_KEYS).default("anton"),
-  fontBody: z.enum(FONT_KEYS).default("archivo"),
+  colorBackground: hex.default("#f6f4ef"),
+  colorInk: hex.default("#15181c"),
+  fontHeading: z.enum(FONT_KEYS).default("urbanist"),
+  fontBody: z.enum(FONT_KEYS).default("inter"),
   socials: socialsSchema.default({}),
 });
 

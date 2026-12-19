@@ -3,7 +3,6 @@ import { LOCALE } from "@/i18n/dictionary";
 import { siteUrl } from "@/lib/env";
 import { fontVariables } from "@/lib/fonts";
 import { effectiveStreamUrl, getSettings } from "@/lib/settings";
-import { resolveLook } from "@/lib/look";
 import { themeCss } from "@/lib/theme";
 import { RadioProviders } from "@/components/player/radio-providers";
 import "./globals.css";
@@ -32,16 +31,15 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export async function generateViewport(): Promise<Viewport> {
-  return { themeColor: (await resolveLook()).colorBackground, width: "device-width", initialScale: 1 };
+  return { themeColor: getSettings().colorBackground, width: "device-width", initialScale: 1 };
 }
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const s = getSettings();
-  const look = await resolveLook();
   return (
-    <html lang={LOCALE} className={fontVariables} data-preset={look.preset}>
+    <html lang={LOCALE} className={fontVariables}>
       <head>
-        <style id="theme" dangerouslySetInnerHTML={{ __html: themeCss(look) }} />
+        <style id="theme" dangerouslySetInnerHTML={{ __html: themeCss(s) }} />
       </head>
       <body className="min-h-dvh antialiased">
         <RadioProviders streamUrl={effectiveStreamUrl(s)} stationName={s.stationName} artwork={s.logoUrl}>

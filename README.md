@@ -66,13 +66,7 @@ All variables are documented in [`.env.example`](.env.example). The important on
 | `TRUST_PROXY` | `1` behind Caddy/nginx so rate limits use `X-Forwarded-For`. |
 | `SMTP_*`, `CONTACT_TO` | Optional email notification for contact-form messages. |
 
-**Designs:** three complete designs, each with its own home layout and site-wide styling:
-
-- **Poster**: retro record poster with a working turntable.
-- **Sketch**: brutalist hand-drawn style with marker type, a taped polaroid, a setlist and a ticket stub.
-- **Breeze**: round and airy, with a floating pill nav and player, a spinning play badge, a ribbon ticker and an accordion history.
-
-While logged in as admin, a **Design** button on the public site previews them in your browser only. To let anyone preview without logging in, share a link like `https://your-site/?design=sketch` (or `breeze`, `poster`; `?design=live` resets). Choose the live design in **Admin → Settings → Design**. Each design lives in `src/components/home/<name>-home.tsx` plus its `[data-preset]` section in `src/app/globals.css`, and the list is in `src/lib/presets.ts`.
+**Design:** round and airy, with a floating pill nav and player, a turntable, a spinning play badge, a ribbon ticker and an accordion history. The home layout is `src/components/home/breeze-home.tsx`; the structural tokens (radii, borders, shadows) and site-wide styling are in `src/app/globals.css`.
 
 Branding is done in **Admin → Settings**: station name, tagline, logo, favicon, colors, fonts, hero text, socials and footer. Colors and fonts are applied as CSS variables (`--brand`, `--accent`, `--bg`, `--font-heading`, `--font-body`), and text/surface colors are derived automatically for contrast.
 

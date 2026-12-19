@@ -181,14 +181,6 @@ export const t = {
     historyIntro: "The latest tracks that went out on air. Tap one for details.",
     pause: "Pause",
   },
-  designSwitcher: {
-    button: "Design",
-    title: "Preview a design",
-    live: "live",
-    hintLive: "This is the design visitors see.",
-    hintPreview: "Only you see {name}. Visitors still see the live design.",
-    apply: "Change the live design in Settings",
-  },
   errors: {
     notFoundTitle: "Page not found",
     notFoundText: "The page you're looking for has gone off the air.",
@@ -465,10 +457,6 @@ export const t = {
       contactEmail: "Public contact email",
       footerText: "Footer text",
       saved: "Settings saved.",
-      design: "Design",
-      preset: "Design preset",
-      presetHint: "Choosing a preset also loads its colors and fonts below; you can still fine-tune them.",
-      previewTip: "Tip: while logged in, use the Design button on the public site to compare presets without changing what visitors see.",
     },
   },
 } as const;

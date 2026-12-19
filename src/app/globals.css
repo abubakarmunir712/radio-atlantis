@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Colors and fonts come from lib/theme.ts (Settings / preset). These are fallbacks. */
+/* Colors and fonts come from lib/theme.ts (Settings). These are fallbacks. */
 :root {
   --brand: #04d8ec;
   --brand-contrast: #0b0b12;
@@ -9,14 +9,14 @@
   --accent: #0a6e7c;
   --accent-ink: #0a6e7c;
   --accent-contrast: #ffffff;
-  --bg: #efe7d6;
-  --fg: #13232b;
-  --panel: #13232b;
-  --on-panel: #efe7d6;
+  --bg: #f6f4ef;
+  --fg: #15181c;
+  --panel: #15181c;
+  --on-panel: #f6f4ef;
   --danger: #b42318;
-  --font-heading: Impact, "Arial Narrow", sans-serif;
+  --font-heading: ui-sans-serif, system-ui, sans-serif;
   --font-body: ui-sans-serif, system-ui, sans-serif;
-  --font-condensed: "Arial Narrow", sans-serif;
+  --font-condensed: ui-sans-serif, system-ui, sans-serif;
   --muted: color-mix(in oklab, var(--fg) 70%, var(--bg));
   --surface: color-mix(in oklab, var(--bg), var(--fg) 5%);
   --surface-2: color-mix(in oklab, var(--bg), var(--fg) 10%);
@@ -26,82 +26,8 @@
   --player-h: 4.75rem;
 }
 
-/* ===================== Design presets (structural tokens) ===================== */
-
-/* Poster: retro record poster. Heavy ink rules, square corners, offset shadows. */
-:root,
-[data-preset="poster"] {
-  --bw: 2px;
-  --bw-heavy: 4px;
-  --bw-accent: 4px;
-  --r-sm: 1px;
-  --r: 2px;
-  --r-lg: 3px;
-  --r-btn: 2px;
-  --line: var(--fg);
-  --line-soft: color-mix(in oklab, var(--fg) 25%, transparent);
-  --card: var(--bg);
-  --shadow-sm: 3px 3px 0 var(--fg);
-  --shadow-sm-hover: 4px 4px 0 var(--fg);
-  --shadow-lg: 6px 6px 0 var(--fg);
-  --shadow-brand: 6px 6px 0 var(--brand);
-  --case: uppercase;
-  --display-weight: 400;
-  --display-leading: 0.86;
-  --display-tracking: 0.005em;
-  --kicker-tracking: 0.18em;
-  --block: var(--brand);
-  --block-rings: color-mix(in oklab, var(--brand-contrast), transparent 88%);
-  --portrait-ring: var(--fg);
-  --title-rule: 6px double var(--fg);
-  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --vinyl-shadow: 0 0 0 2px var(--fg), 6px 8px 0 rgb(0 0 0 / 0.18);
-  --ray-width: 6px;
-  --ray-opacity: 1;
-  --sb-size: 14px;
-  --sb-thumb: var(--fg);
-  --sb-track: var(--surface-2);
-  --sb-radius: 0;
-}
-
-/* Sketch: brutalist hand-drawn. Thick marker lines, wobbly corners, hard shadows, graph paper. */
-[data-preset="sketch"] {
-  --bw: 3px;
-  --bw-heavy: 3px;
-  --bw-accent: 3px;
-  --r-sm: 6px;
-  --r: 10px;
-  --r-lg: 14px;
-  --r-btn: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
-  --line: var(--fg);
-  --line-soft: color-mix(in oklab, var(--fg) 22%, transparent);
-  --card: #ffffff;
-  --shadow-sm: 3px 4px 0 var(--fg);
-  --shadow-sm-hover: 5px 6px 0 var(--fg);
-  --shadow-lg: 6px 7px 0 var(--fg);
-  --shadow-brand: 6px 7px 0 var(--brand);
-  --case: none;
-  --display-weight: 400;
-  --display-leading: 0.95;
-  --display-tracking: 0;
-  --kicker-tracking: 0.08em;
-  --block: var(--brand);
-  --block-rings: color-mix(in oklab, var(--fg), transparent 85%);
-  --portrait-ring: var(--fg);
-  --title-rule: 0 solid transparent;
-  --texture: linear-gradient(color-mix(in oklab, var(--brand) 16%, transparent) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, color-mix(in oklab, var(--brand) 16%, transparent) 1px, transparent 1px) 0 0 / 28px 28px;
-  --vinyl-shadow: 0 0 0 3px var(--fg), 6px 7px 0 var(--fg);
-  --ray-width: 5px;
-  --ray-opacity: 1;
-  --sb-size: 14px;
-  --sb-thumb: var(--fg);
-  --sb-track: var(--bg);
-  --sb-radius: 999px;
-}
-
-/* Breeze: round and airy. Pills, generous radii, soft shadows, lots of white space. */
-[data-preset="breeze"] {
+/* Structural tokens: round and airy. Pills, generous radii, soft shadows, lots of white space. */
+:root {
   --bw: 1px;
   --bw-heavy: 1px;
   --bw-accent: 0px;
@@ -129,8 +55,6 @@
   --title-rule: 0 solid transparent;
   --texture: radial-gradient(900px 500px at 90% -10%, color-mix(in oklab, var(--brand) 14%, transparent), transparent 60%), radial-gradient(700px 500px at -10% 40%, color-mix(in oklab, var(--brand) 8%, transparent), transparent 60%);
   --vinyl-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.5);
-  --ray-width: 3px;
-  --ray-opacity: 0.6;
   --sb-size: 10px;
   --sb-thumb: color-mix(in oklab, var(--fg) 25%, transparent);
   --sb-track: transparent;
@@ -162,7 +86,7 @@
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
   --font-condensed: var(--font-condensed);
-  /* Corner radii follow the preset (rounded-full stays round). */
+  /* Corner radii follow the tokens (rounded-full stays round). */
   --radius-sm: var(--r-sm);
   --radius-md: var(--r);
   --radius-lg: var(--r);
@@ -217,7 +141,7 @@
   }
 }
 
-/* ---------- Scrollbars (per preset) ---------- */
+/* ---------- Scrollbars ---------- */
 ::-webkit-scrollbar {
   width: var(--sb-size);
   height: var(--sb-size);
@@ -237,15 +161,6 @@
 }
 ::-webkit-scrollbar-corner {
   background: transparent;
-}
-/* Poster: chunky ink thumb on a paper track with a printed rule. */
-[data-preset="poster"] ::-webkit-scrollbar-track {
-  border-left: 2px solid var(--fg);
-}
-[data-preset="poster"] ::-webkit-scrollbar-thumb {
-  border: 3px solid var(--sb-track);
-  border-left-width: 5px;
-  background-clip: border-box;
 }
 /* Inner scroll areas: slimmer. */
 .scroll-brand::-webkit-scrollbar {
@@ -308,7 +223,7 @@
   @apply font-condensed text-xs font-semibold uppercase;
   letter-spacing: var(--kicker-tracking);
 }
-/* Big display heading; case, weight and spacing follow the preset. */
+/* Big display heading. */
 @utility display {
   font-family: var(--font-heading);
   font-weight: var(--display-weight);
@@ -316,7 +231,7 @@
   letter-spacing: var(--display-tracking);
   text-transform: var(--case);
 }
-/* Framed panel (poster: double rule; neon: glass card; studio: soft card). */
+/* Framed panel. */
 @utility frame {
   @apply border-(length:--bw-heavy) border-line p-1.5 sm:p-2;
   border-radius: var(--r-lg);
@@ -337,110 +252,7 @@
   color: var(--brand-contrast);
 }
 
-/* ===================== Sketch design ===================== */
-.sk-hand {
-  font-family: var(--font-hand);
-}
-.sk-highlight {
-  background: linear-gradient(100deg, transparent 0.5%, color-mix(in oklab, var(--brand) 80%, transparent) 2%, color-mix(in oklab, var(--brand) 65%, transparent) 97%, transparent 99%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  padding: 0 0.15em;
-}
-.sk-highlight-lg {
-  background: linear-gradient(transparent 52%, var(--brand) 52% 90%, transparent 90%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-  padding: 0 0.08em;
-}
-.sk-wobble {
-  border-radius: var(--wobble);
-}
-.sk-box {
-  border: 3px solid var(--fg);
-  border-radius: var(--wobble);
-  box-shadow: var(--shadow-lg);
-}
-.sk-polaroid {
-  background: #fff;
-  color: #111;
-  padding: 12px 12px 16px;
-  border: 3px solid var(--fg);
-  border-radius: 3px 6px 4px 7px;
-  box-shadow: var(--shadow-lg);
-}
-.sk-tape {
-  position: absolute;
-  z-index: 2;
-  width: 92px;
-  height: 26px;
-  background: color-mix(in oklab, var(--brand) 40%, rgb(255 255 255 / 0.55));
-  border-left: 2px dotted rgb(0 0 0 / 0.15);
-  border-right: 2px dotted rgb(0 0 0 / 0.15);
-}
-.sk-stamp {
-  background: var(--brand);
-  color: var(--brand-contrast);
-  border: 4px double var(--fg);
-  box-shadow: 3px 4px 0 var(--fg);
-}
-.sk-note {
-  background: color-mix(in oklab, var(--brand) 28%, #fff);
-  border: 3px solid var(--fg);
-  border-radius: 3px 3px 40px 3px / 3px 3px 26px 3px;
-  box-shadow: var(--shadow-lg);
-}
-.sk-paper {
-  background:
-    linear-gradient(90deg, transparent 2.6rem, #ff6b6b 2.6rem, #ff6b6b calc(2.6rem + 2px), transparent calc(2.6rem + 2px)),
-    repeating-linear-gradient(to bottom, #fff 0 calc(3rem - 2px), color-mix(in oklab, var(--brand) 45%, #fff) calc(3rem - 2px) 3rem);
-  border: 3px solid var(--fg);
-  border-radius: var(--wobble);
-  box-shadow: var(--shadow-lg);
-  color: #111;
-}
-.sk-ticket {
-  background: color-mix(in oklab, var(--brand) 22%, #fff);
-  border: 3px dashed var(--fg);
-  -webkit-mask: radial-gradient(circle 16px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
-  mask: radial-gradient(circle 16px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
-  color: #111;
-}
-/* Site-wide sketch styling for every page. */
-[data-preset="sketch"] .site .rounded-xl,
-[data-preset="sketch"] .site .frame,
-[data-preset="sketch"] .site .frame-inner {
-  border-radius: var(--wobble);
-}
-[data-preset="sketch"] .site .title-rule {
-  border-bottom: 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cpath d='M4 14c20-10 34 8 54 0s34-10 54 0 34 8 54 0 34-10 54 0 34 8 54 0' fill='none' stroke='%23111' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 220px 14px no-repeat;
-  padding-bottom: 1.75rem;
-}
-[data-preset="sketch"] .site .title-rule h1 {
-  display: inline;
-  background: linear-gradient(transparent 55%, var(--brand) 55% 90%, transparent 90%);
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
-}
-[data-preset="sketch"] .site .section-title {
-  border-bottom-style: dashed;
-}
-[data-preset="sketch"] .site > header,
-[data-preset="sketch"] .site > footer {
-  border-color: var(--brand);
-}
-[data-preset="sketch"] .site > header .kicker {
-  font-family: var(--font-hand);
-  font-size: 1.25rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-[data-preset="sketch"] .btn {
-  border-width: 3px;
-}
-
-/* ===================== Breeze design ===================== */
+/* ===================== Design details ===================== */
 .bz-spin {
   animation: vinyl-spin 18s linear infinite;
 }
@@ -470,7 +282,7 @@
   -webkit-box-decoration-break: clone;
 }
 /* Floating white pill header. */
-[data-preset="breeze"] .site > header {
+.site > header {
   --panel: var(--card);
   --on-panel: var(--fg);
   --brand-on-panel: var(--brand-ink);
@@ -483,27 +295,27 @@
   box-shadow: var(--shadow-sm);
 }
 @media (min-width: 1200px) {
-  [data-preset="breeze"] .site > header {
+  .site > header {
     margin-inline: auto;
     max-width: 72rem;
   }
 }
-[data-preset="breeze"] .site > header .kicker {
+.site > header .kicker {
   text-transform: none;
   letter-spacing: 0;
   font-size: 0.9rem;
 }
-[data-preset="breeze"] .site > header nav a[aria-current="page"] {
+.site > header nav a[aria-current="page"] {
   border-color: transparent;
   background: var(--fg);
   color: var(--bg);
   border-radius: 999px;
 }
 /* Floating dark pill player. */
-[data-preset="breeze"] .site {
+.site {
   padding-bottom: calc(var(--player-h) + 1.5rem);
 }
-[data-preset="breeze"] .site > section[aria-label] {
+.site > section[aria-label] {
   left: 0.75rem;
   right: 0.75rem;
   bottom: 0.75rem;
@@ -512,52 +324,37 @@
   box-shadow: var(--shadow-lg);
 }
 @media (min-width: 1200px) {
-  [data-preset="breeze"] .site > section[aria-label] {
+  .site > section[aria-label] {
     left: 50%;
     right: auto;
     width: 72rem;
     translate: -50% 0;
   }
 }
-[data-preset="breeze"] .site > footer {
+.site > footer {
   margin: 5rem 0.75rem 0;
   border: 0;
   border-radius: 40px;
 }
-[data-preset="breeze"] .site .rounded-xl {
+.site .rounded-xl {
   box-shadow: var(--shadow-sm);
   border-color: transparent;
 }
-[data-preset="breeze"] .site .deck {
+.site .deck {
   box-shadow: var(--shadow-lg);
 }
-[data-preset="breeze"] .site .kicker {
+.site .kicker {
   text-transform: none;
   letter-spacing: 0.01em;
   font-size: 0.8rem;
 }
-[data-preset="breeze"] .site .section-title {
+.site .section-title {
   border-bottom: 0;
 }
-[data-preset="breeze"] .btn {
+.btn {
   border-width: 2px;
 }
 
-/* Hero bits */
-.hero-rays line {
-  stroke-width: var(--ray-width);
-}
-.hero-rays {
-  opacity: var(--ray-opacity);
-}
-[data-preset="poster"] .deck-tilt {
-  rotate: -2deg;
-}
-@media (max-width: 1023px) {
-  [data-preset="poster"] .deck-tilt {
-    rotate: none;
-  }
-}
 
 /* Equalizer bars used in the player. */
 .eq {

@@ -3,15 +3,10 @@ import { latestPosts } from "@/lib/queries/posts";
 import { listShows } from "@/lib/queries/shows";
 import { currentShow, nextShow, nowInZone } from "@/lib/schedule";
 import { siteUrl } from "@/lib/env";
-import { resolveLook } from "@/lib/look";
 import { getNowPlayingFast } from "@/lib/now-playing";
 import { JsonLd } from "@/components/site/json-ld";
 import { BreezeHome } from "@/components/home/breeze-home";
-import { PosterHome } from "@/components/home/poster-home";
-import { SketchHome } from "@/components/home/sketch-home";
 import type { HomeData } from "@/components/home/types";
-
-const LAYOUTS = { poster: PosterHome, sketch: SketchHome, breeze: BreezeHome };
 
 export default async function HomePage() {
   const s = getSettings();
@@ -20,8 +15,6 @@ export default async function HomePage() {
   const shows = listShows();
   const now = nowInZone(s.timezone);
   const data: HomeData = { s, np, onNow: currentShow(shows, now), upNext: nextShow(shows, now), posts: latestPosts(3) };
-  // Each design preset has its own home layout.
-  const Layout = LAYOUTS[(await resolveLook()).preset];
 
   return (
     <>
@@ -36,7 +29,7 @@ export default async function HomePage() {
           sameAs: Object.values(s.socials).filter(Boolean),
         }}
       />
-      <Layout {...data} />
+      <BreezeHome {...data} />
     </>
   );
 }
