@@ -1,0 +1,108 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Icon, type IconName } from "@/components/icons";
+import { t } from "@/i18n/dictionary";
+import { api } from "@/lib/client/api";
+import { ToastProvider } from "./toast";
+
+const NAV: { href: string; label: string; icon: IconName }[] = [
+  { href: "/admin", label: t.admin.nav.dashboard, icon: "home" },
+  { href: "/admin/posts", label: t.admin.nav.posts, icon: "pen" },
+  { href: "/admin/media", label: t.admin.nav.media, icon: "image" },
+  { href: "/admin/schedule", label: t.admin.nav.schedule, icon: "calendar" },
+  { href: "/admin/djs", label: t.admin.nav.djs, icon: "users" },
+  { href: "/admin/pages", label: t.admin.nav.pages, icon: "file" },
+  { href: "/admin/messages", label: t.admin.nav.messages, icon: "inbox" },
+  { href: "/admin/settings", label: t.admin.nav.settings, icon: "settings" },
+  { href: "/admin/account", label: t.admin.nav.account, icon: "user" },
+];
+
+export function AdminShell({
+  children,
+  stationName,
+  unread,
+}: {
+  children: React.ReactNode;
+  stationName: string;
+  unread: number;
+}) {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
+
+  async function signOut() {
+    await api("/api/admin/logout", { method: "POST" }).catch(() => {});
+    window.location.assign("/admin/login");
+  }
+
+  const isActive = (href: string) => (href === "/admin" ? pathname === "/admin" : pathname.startsWith(href));
+
+  return (
+    <ToastProvider>
+      <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
+        <header className="sticky top-0 z-40 flex items-center justify-between border-b border-border bg-bg/95 px-4 py-3 backdrop-blur lg:hidden">
+          <span className="font-heading font-bold">{stationName}</span>
+          <button
+            className="btn-ghost px-2"
+            aria-expanded={open}
+            aria-controls="admin-nav"
+            onClick={() => setOpen((o) => !o)}
+          >
+            <Icon name={open ? "x" : "menu"} />
+            <span className="sr-only">{open ? t.common.closeMenu : t.common.menu}</span>
+          </button>
+        </header>
+
+        <aside
+          id="admin-nav"
+          className={`${open ? "block" : "hidden"} border-b border-border bg-surface lg:sticky lg:top-0 lg:block lg:h-dvh lg:border-r lg:border-b-0`}
+        >
+          <div className="flex h-full flex-col p-4">
+            <div className="mb-6 hidden lg:block">
+              <p className="font-heading text-lg font-bold">{stationName}</p>
+              <p className="text-xs text-muted">{t.admin.title}</p>
+            </div>
+            <nav aria-label={t.admin.title} className="flex-1">
+              <ul className="space-y-1">
+                {NAV.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm ${
+                        isActive(item.href) ? "bg-brand/15 font-semibold text-fg" : "text-muted hover:bg-surface-2 hover:text-fg"
+                      }`}
+                    >
+                      <Icon name={item.icon} className="size-4.5" />
+                      <span className="flex-1">{item.label}</span>
+                      {item.href === "/admin/messages" && unread > 0 && (
+                        <span className="rounded-full bg-brand px-2 text-xs font-bold text-brand-contrast">{unread}</span>
+                      )}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+            <div className="mt-6 space-y-1 border-t border-border pt-4">
+              <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-fg">
+                <Icon name="external" className="size-4.5" />
+                {t.admin.viewSite}
+              </a>
+              <button onClick={signOut} className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-fg">
+                <Icon name="logout" className="size-4.5" />
+                {t.admin.signOut}
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <main id="main" className="min-w-0 p-4 sm:p-6 lg:p-8">
+          {children}
+        </main>
+      </div>
+    </ToastProvider>
+  );
+}

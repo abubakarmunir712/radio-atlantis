@@ -1,26 +1,293 @@
 @import "tailwindcss";
 
+/* Defaults; the root layout overrides these from Settings (see lib/theme.ts). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand: #ff3d6e;
+  --brand-contrast: #0b0b12;
+  --accent: #7c5cff;
+  --accent-contrast: #ffffff;
+  --bg: #0b0b12;
+  --fg: #f4f4f8;
+  --muted: #a9a9bc;
+  --font-heading: ui-sans-serif, system-ui, sans-serif;
+  --font-body: ui-sans-serif, system-ui, sans-serif;
+  --surface: color-mix(in oklab, var(--bg), var(--fg) 6%);
+  --surface-2: color-mix(in oklab, var(--bg), var(--fg) 11%);
+  --border: color-mix(in oklab, var(--bg), var(--fg) 16%);
+  --player-h: 4.5rem;
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--brand);
+  --color-brand-contrast: var(--brand-contrast);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--brand), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Reusable components ---------- */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-brand-contrast hover:brightness-110;
+}
+@utility btn-ghost {
+  @apply btn border border-border text-fg hover:bg-surface-2;
+}
+@utility btn-danger {
+  @apply btn bg-red-600 text-white hover:bg-red-500;
+}
+@utility card {
+  @apply rounded-2xl border border-border bg-surface;
+}
+@utility input {
+  @apply w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-brand focus:outline-none;
+}
+@utility label {
+  @apply mb-1 block text-sm font-medium;
+}
+@utility hint {
+  @apply mt-1 text-xs text-muted;
+}
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
+
+/* Equalizer bars used in the On Air badge and player. */
+.eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+.eq span {
+  width: 3px;
+  background: currentColor;
+  border-radius: 1px;
+  animation: eq 1s ease-in-out infinite;
+}
+.eq span:nth-child(2) {
+  animation-delay: -0.4s;
+}
+.eq span:nth-child(3) {
+  animation-delay: -0.7s;
+}
+.eq.paused span {
+  animation-play-state: paused;
+  height: 40%;
+}
+@keyframes eq {
+  0%,
+  100% {
+    height: 25%;
+  }
+  50% {
+    height: 100%;
+  }
+}
+
+/* ---------- Rich text (post & page bodies, and the editor) ---------- */
+.rt {
+  line-height: 1.75;
+  font-size: 1.0625rem;
+  overflow-wrap: anywhere;
+}
+.rt > * + * {
+  margin-top: 1.1em;
+}
+.rt h2 {
+  font-size: 1.6rem;
+  line-height: 1.25;
+  font-weight: 700;
+  margin-top: 1.8em;
+}
+.rt h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  font-weight: 700;
+  margin-top: 1.5em;
+}
+.rt a {
+  color: var(--brand);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rt ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.rt ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.rt li + li {
+  margin-top: 0.3em;
+}
+.rt li > p {
+  margin: 0;
+}
+.rt blockquote {
+  border-left: 3px solid var(--brand);
+  padding-left: 1em;
+  color: var(--muted);
+  font-style: italic;
+}
+.rt code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--surface-2);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+.rt pre {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1em;
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.rt pre code {
+  background: none;
+  padding: 0;
+}
+.rt hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 2em 0;
+}
+.rt table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+.rt th,
+.rt td {
+  border: 1px solid var(--border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+  vertical-align: top;
+  min-width: 4em;
+}
+.rt th {
+  background: var(--surface-2);
+  font-weight: 600;
+}
+.rt figure {
+  margin-left: auto;
+  margin-right: auto;
+}
+.rt figure img {
+  border-radius: 12px;
+  width: 100%;
+  height: auto;
+}
+.rt figcaption {
+  margin-top: 0.5em;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-align: center;
+}
+.rt figure[data-size="small"] {
+  max-width: 33%;
+}
+.rt figure[data-size="medium"] {
+  max-width: 55%;
+}
+.rt figure[data-size="large"] {
+  max-width: 80%;
+}
+.rt figure[data-size="full"] {
+  max-width: 100%;
+}
+.rt figure[data-align="left"] {
+  margin-left: 0;
+}
+.rt figure[data-align="right"] {
+  margin-right: 0;
+}
+@media (min-width: 640px) {
+  .rt figure[data-align="left"]:not([data-size="full"]) {
+    float: left;
+    margin: 0.3em 1.5em 1em 0;
+  }
+  .rt figure[data-align="right"]:not([data-size="full"]) {
+    float: right;
+    margin: 0.3em 0 1em 1.5em;
+  }
+}
+@media (max-width: 639px) {
+  .rt figure[data-size] {
+    max-width: 100%;
+  }
+}
+.rt::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.rt .rt-embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+}
+.rt .rt-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }

@@ -1,9 +1,29 @@
 import type { NextConfig } from "next";
 
+// Security headers that don't depend on the request. The CSP is set per
+// request in src/proxy.ts because it carries a nonce.
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "standalone",
+  poweredByHeader: false,
+  // Every CMS-backed page reads SQLite at request time; there is nothing to
+  // prerender at build time (the DB does not exist inside the Docker build).
+  cacheComponents: false,
+  serverExternalPackages: ["better-sqlite3", "sharp", "@node-rs/argon2"],
+  images: {
+    // Uploads are already resized to WebP by sharp on upload, and album art
+    // comes from arbitrary upstream hosts, so we skip the runtime optimizer.
+    unoptimized: true,
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
   turbopack: {
     rules: {
       "*.css": {
