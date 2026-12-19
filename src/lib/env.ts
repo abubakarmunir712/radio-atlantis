@@ -12,6 +12,7 @@ const schema = z.object({
   SONIC_INFO_URL: z.string().default(""),
   STREAM_URL: z.string().default(""),
   TRUST_PROXY: z.enum(["0", "1", "true", "false"]).default("1"),
+  COVER_LOOKUP: z.enum(["itunes", "off"]).default("itunes"),
   SMTP_HOST: z.string().default(""),
   SMTP_PORT: z.coerce.number().int().default(587),
   SMTP_SECURE: z.enum(["0", "1", "true", "false"]).default("0"),

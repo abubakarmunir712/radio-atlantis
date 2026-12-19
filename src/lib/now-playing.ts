@@ -1,9 +1,13 @@
 import { registerArt } from "@/lib/art";
+import { cachedCover, lookupNow, queueLookups, rememberArt } from "@/lib/cover-lookup";
 import { env } from "@/lib/env";
-import { fetchSonic, offline, type NowPlaying } from "@/lib/sonic";
+import { fetchSonic, offline, type NowPlaying, type Track } from "@/lib/sonic";
 import { findLiveDj } from "@/lib/queries/djs";
 
-export type NowPlayingPayload = NowPlaying & {
+export type HistoryItem = Track & { art: string | null };
+
+export type NowPlayingPayload = Omit<NowPlaying, "history"> & {
+  history: HistoryItem[];
   /** Our own DJ profile when the live DJ matches someone on the team page. */
   djProfile: { name: string; slug: string; photo: string | null } | null;
   /** Same-origin, resized copy of `art` (see lib/art.ts). */
@@ -24,6 +28,12 @@ async function refresh(): Promise<NowPlaying> {
   if (!url) return offline();
   try {
     const data = await fetchSonic(url);
+    if (data.track) {
+      if (data.art) rememberArt(data.track, data.art);
+      // No art from the radio server: try the cover lookup (bounded wait).
+      else data.art = await lookupNow(data.track);
+    }
+    queueLookups(data.history);
     state.lastGood = data;
     return data;
   } catch (err) {
@@ -53,6 +63,10 @@ export async function getNowPlayingPayload(): Promise<NowPlayingPayload> {
     ...np,
     djProfile: np.dj.live ? findLiveDj(np.dj.name) : null,
     artLocal: np.art ? registerArt(np.art, np.track?.text ?? "") : null,
+    history: np.history.map((t) => {
+      const url = cachedCover(t);
+      return { ...t, art: url ? registerArt(url, t.text) : null };
+    }),
   };
 }
 

@@ -20,7 +20,7 @@ export function PlayerBar({ stationName }: { stationName: string }) {
     >
       <div className="container-page flex h-full items-center gap-3">
         <PlayButton />
-        <AlbumArt src={artOf(data)} alt="" size={44} className="hidden rounded-md sm:block" />
+        <AlbumArt src={artOf(data)} alt="" size={44} className="rounded-md" />
         <div className="min-w-0 flex-1" aria-live="polite" aria-atomic="true">
           <p className="truncate text-sm font-semibold">{title}</p>
           <p className="flex items-center gap-2 truncate text-xs text-muted">

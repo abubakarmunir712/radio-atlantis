@@ -1,9 +1,11 @@
-import { getArt } from "@/lib/art";
+import { ART_SIZES, getArt, type ArtSize } from "@/lib/art";
 
-export async function GET(_req: Request, ctx: RouteContext<"/api/now-playing/art/[key]">) {
+export async function GET(req: Request, ctx: RouteContext<"/api/now-playing/art/[key]">) {
   const { key } = await ctx.params;
   if (!/^[0-9a-f]{24}$/.test(key)) return new Response("Not found", { status: 404 });
-  const img = await getArt(key);
+  const w = Number(new URL(req.url).searchParams.get("w") ?? 400);
+  const size: ArtSize = (ART_SIZES as readonly number[]).includes(w) ? (w as ArtSize) : 400;
+  const img = await getArt(key, size);
   if (!img) return new Response("Not found", { status: 404, headers: { "Cache-Control": "public, max-age=60" } });
   return new Response(new Uint8Array(img), {
     headers: {

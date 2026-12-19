@@ -7,7 +7,7 @@ Public website + CMS for an internet radio station whose audio runs on SonicPane
 ## Features
 
 - **Persistent player** in the root layout: keeps playing across page navigation. It has play/pause, volume/mute, loading/error states and auto-reconnect with backoff plus a stall watchdog. The stream URL gets a cache-busting param on each play (`preload="none"`), and the MediaSession API provides lock-screen controls and metadata.
-- **Now playing**: album art, title/artist, listeners, bitrate, an *On Air: DJ* (with photo) vs *AutoDJ* badge, and the last 20 tracks. Polls every 10s and pauses while the tab is hidden.
+- **Now playing**: album art (also on every history row; missing covers are looked up via iTunes and served same-origin), title/artist, listeners, bitrate, an *On Air: DJ* (with photo) vs *AutoDJ* badge, and the last 20 tracks. Polls every 10s and pauses while the tab is hidden.
 - **Pages**: Home, News (pagination + tag filter), post, weekly schedule (with "on now"), DJs/Team, Contact, and admin-editable simple pages (About, …).
 - **SEO**: per-page metadata, OpenGraph/Twitter cards, `sitemap.xml`, `robots.txt`, RSS (`/feed.xml`), JSON-LD (BlogPosting, RadioStation).
 - **Admin** (`/admin`):
@@ -62,6 +62,7 @@ All variables are documented in [`.env.example`](.env.example). The important on
 | `UPLOAD_DIR` | Folder for uploaded images. Must be persistent and outside the build output. |
 | `SESSION_SECRET` | ≥ 32 random chars (`openssl rand -base64 48`). Required in production. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First-run admin seed. |
+| `COVER_LOOKUP` | `itunes` (default) fills in album covers for the track history; `off` disables it. |
 | `TRUST_PROXY` | `1` behind Caddy/nginx so rate limits use `X-Forwarded-For`. |
 | `SMTP_*`, `CONTACT_TO` | Optional email notification for contact-form messages. |
 

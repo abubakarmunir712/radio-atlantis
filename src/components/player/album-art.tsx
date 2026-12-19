@@ -10,12 +10,14 @@ export function AlbumArt({
   size,
   className = "",
   priority = false,
+  lazy = false,
 }: {
   src: string | null;
   alt: string;
   size: number;
   className?: string;
   priority?: boolean;
+  lazy?: boolean;
 }) {
   const [failed, setFailed] = useState<string | null>(null);
   const show = src && failed !== src;
@@ -33,13 +35,14 @@ export function AlbumArt({
           width={size}
           height={size}
           decoding="async"
+          loading={lazy ? "lazy" : undefined}
           fetchPriority={priority ? "high" : undefined}
           onError={() => setFailed(src)}
           className="size-full object-cover"
         />
       ) : (
         <div className="grid size-full place-items-center text-fg/70" aria-hidden="true">
-          <Icon name="radio" className="size-1/2 max-h-24 max-w-24" />
+          <Icon name="radio" className="size-1/2 max-h-24 max-w-24 min-w-4" />
         </div>
       )}
     </div>
