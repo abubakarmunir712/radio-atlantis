@@ -19,7 +19,7 @@ export function Turntable({ initial }: { initial?: NowPlayingPayload | null }) {
   const track = data?.track;
 
   return (
-    <div className="relative w-full border-2 border-fg bg-panel shadow-[5px_5px_0_var(--fg)] sm:shadow-[8px_8px_0_var(--fg)]">
+    <div className="relative w-full border-(length:--bw) border-line bg-panel shadow-(--shadow-lg) ">
       {/* Plinth */}
       <div className="relative aspect-[1.18/1] w-full">
         {/* Platter + record */}
@@ -53,7 +53,7 @@ export function Turntable({ initial }: { initial?: NowPlayingPayload | null }) {
             onClick={toggle}
             disabled={!hasStream}
             aria-pressed={armDown}
-            className="kicker border-2 border-on-panel bg-brand px-3 py-2 text-[10px] text-brand-contrast transition hover:-translate-y-px disabled:opacity-50 sm:text-xs"
+            className="kicker rounded-(--r-btn) border-(length:--bw) border-on-panel bg-brand px-3 py-2 text-[10px] text-brand-contrast transition hover:-translate-y-px disabled:opacity-50 sm:text-xs"
           >
             <span aria-hidden="true">{armDown ? "■ " : "▶ "}</span>
             {armDown ? t.player.stop : t.player.start}

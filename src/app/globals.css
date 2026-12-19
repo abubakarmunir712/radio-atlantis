@@ -1,11 +1,13 @@
 @import "tailwindcss";
 
-/* Defaults; the root layout overrides these from Settings (see lib/theme.ts). */
+/* Colors and fonts come from lib/theme.ts (Settings / preset). These are fallbacks. */
 :root {
   --brand: #04d8ec;
-  --brand-contrast: #13232b;
+  --brand-contrast: #0b0b12;
   --brand-ink: #0a6e7c;
+  --brand-on-panel: #04d8ec;
   --accent: #0a6e7c;
+  --accent-ink: #0a6e7c;
   --accent-contrast: #ffffff;
   --bg: #efe7d6;
   --fg: #13232b;
@@ -22,14 +24,126 @@
   --panel-muted: color-mix(in oklab, var(--on-panel) 68%, var(--panel));
   --panel-border: color-mix(in oklab, var(--panel), var(--on-panel) 22%);
   --player-h: 4.75rem;
-  color-scheme: light;
+}
+
+/* ===================== Design presets (structural tokens) ===================== */
+
+/* Poster: retro record poster. Heavy ink rules, square corners, offset shadows. */
+:root,
+[data-preset="poster"] {
+  --bw: 2px;
+  --bw-heavy: 4px;
+  --bw-accent: 4px;
+  --r-sm: 1px;
+  --r: 2px;
+  --r-lg: 3px;
+  --r-btn: 2px;
+  --line: var(--fg);
+  --line-soft: color-mix(in oklab, var(--fg) 25%, transparent);
+  --card: var(--bg);
+  --shadow-sm: 3px 3px 0 var(--fg);
+  --shadow-sm-hover: 4px 4px 0 var(--fg);
+  --shadow-lg: 6px 6px 0 var(--fg);
+  --shadow-brand: 6px 6px 0 var(--brand);
+  --case: uppercase;
+  --display-weight: 400;
+  --display-leading: 0.86;
+  --display-tracking: 0.005em;
+  --kicker-tracking: 0.18em;
+  --block: var(--brand);
+  --block-rings: color-mix(in oklab, var(--brand-contrast), transparent 88%);
+  --portrait-ring: var(--fg);
+  --title-rule: 6px double var(--fg);
+  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --vinyl-shadow: 0 0 0 2px var(--fg), 6px 8px 0 rgb(0 0 0 / 0.18);
+  --ray-width: 6px;
+  --ray-opacity: 1;
+  --sb-size: 14px;
+  --sb-thumb: var(--fg);
+  --sb-track: var(--surface-2);
+  --sb-radius: 0;
+}
+
+/* Sketch: brutalist hand-drawn. Thick marker lines, wobbly corners, hard shadows, graph paper. */
+[data-preset="sketch"] {
+  --bw: 3px;
+  --bw-heavy: 3px;
+  --bw-accent: 3px;
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --r-btn: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --line: var(--fg);
+  --line-soft: color-mix(in oklab, var(--fg) 22%, transparent);
+  --card: #ffffff;
+  --shadow-sm: 3px 4px 0 var(--fg);
+  --shadow-sm-hover: 5px 6px 0 var(--fg);
+  --shadow-lg: 6px 7px 0 var(--fg);
+  --shadow-brand: 6px 7px 0 var(--brand);
+  --case: none;
+  --display-weight: 400;
+  --display-leading: 0.95;
+  --display-tracking: 0;
+  --kicker-tracking: 0.08em;
+  --block: var(--brand);
+  --block-rings: color-mix(in oklab, var(--fg), transparent 85%);
+  --portrait-ring: var(--fg);
+  --title-rule: 0 solid transparent;
+  --texture: linear-gradient(color-mix(in oklab, var(--brand) 16%, transparent) 1px, transparent 1px) 0 0 / 28px 28px, linear-gradient(90deg, color-mix(in oklab, var(--brand) 16%, transparent) 1px, transparent 1px) 0 0 / 28px 28px;
+  --vinyl-shadow: 0 0 0 3px var(--fg), 6px 7px 0 var(--fg);
+  --ray-width: 5px;
+  --ray-opacity: 1;
+  --sb-size: 14px;
+  --sb-thumb: var(--fg);
+  --sb-track: var(--bg);
+  --sb-radius: 999px;
+}
+
+/* Future: sci-fi HUD. Hairline cyan, clipped corners, glow, grid space and scanlines. */
+[data-preset="future"] {
+  --bw: 1px;
+  --bw-heavy: 1px;
+  --bw-accent: 1px;
+  --r-sm: 0;
+  --r: 0;
+  --r-lg: 0;
+  --r-btn: 0;
+  --line: color-mix(in oklab, var(--brand) 34%, transparent);
+  --line-soft: color-mix(in oklab, var(--brand) 14%, transparent);
+  --card: color-mix(in oklab, #0b2430 55%, transparent);
+  --surface: color-mix(in oklab, var(--bg), var(--brand) 6%);
+  --surface-2: color-mix(in oklab, var(--bg), var(--brand) 11%);
+  --shadow-sm: 0 0 0 1px color-mix(in oklab, var(--brand) 55%, transparent), 0 0 18px color-mix(in oklab, var(--brand) 35%, transparent);
+  --shadow-sm-hover: 0 0 0 1px var(--brand), 0 0 30px color-mix(in oklab, var(--brand) 60%, transparent);
+  --shadow-lg: 0 0 0 1px var(--line), 0 0 60px -10px color-mix(in oklab, var(--brand) 40%, transparent);
+  --shadow-brand: 0 0 0 1px var(--brand), 0 0 40px color-mix(in oklab, var(--brand) 45%, transparent);
+  --case: uppercase;
+  --display-weight: 800;
+  --display-leading: 1;
+  --display-tracking: 0.04em;
+  --kicker-tracking: 0.22em;
+  --block: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--brand) 40%, transparent), transparent 70%), color-mix(in oklab, var(--brand) 6%, transparent);
+  --block-rings: color-mix(in oklab, var(--brand) 18%, transparent);
+  --portrait-ring: var(--brand);
+  --title-rule: 1px solid var(--line);
+  --texture: linear-gradient(color-mix(in oklab, var(--brand) 7%, transparent) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, color-mix(in oklab, var(--brand) 7%, transparent) 1px, transparent 1px) 0 0 / 44px 44px, radial-gradient(1200px 700px at 80% -10%, color-mix(in oklab, var(--brand) 14%, transparent), transparent 60%), radial-gradient(900px 600px at -10% 30%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 60%);
+  --vinyl-shadow: 0 0 0 1px var(--brand), 0 0 50px color-mix(in oklab, var(--brand) 40%, transparent);
+  --ray-width: 2px;
+  --ray-opacity: 0.8;
+  --sb-size: 8px;
+  --sb-thumb: color-mix(in oklab, var(--brand) 60%, transparent);
+  --sb-track: transparent;
+  --sb-radius: 0;
 }
 
 @theme inline {
   --color-brand: var(--brand);
   --color-brand-contrast: var(--brand-contrast);
   --color-brand-ink: var(--brand-ink);
+  --color-brand-on-panel: var(--brand-on-panel);
   --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-accent-contrast: var(--accent-contrast);
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -37,6 +151,9 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-card: var(--card);
   --color-danger: var(--danger);
   --color-panel: var(--panel);
   --color-on-panel: var(--on-panel);
@@ -45,81 +162,92 @@
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
   --font-condensed: var(--font-condensed);
-  /* Print-poster look: near-square corners everywhere (rounded-full stays round). */
-  --radius-sm: 1px;
-  --radius-md: 2px;
-  --radius-lg: 2px;
-  --radius-xl: 3px;
-  --radius-2xl: 3px;
+  /* Corner radii follow the preset (rounded-full stays round). */
+  --radius-sm: var(--r-sm);
+  --radius-md: var(--r);
+  --radius-lg: var(--r);
+  --radius-xl: var(--r-lg);
+  --radius-2xl: var(--r-lg);
 }
 
-html {
-  -webkit-text-size-adjust: 100%;
-}
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
 
-body {
-  background-color: var(--bg);
-  /* Subtle paper grain. */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  color: var(--fg);
-  font-family: var(--font-body);
-}
+  body {
+    background-color: var(--bg);
+    background-image: var(--texture);
+    background-attachment: fixed;
+    color: var(--fg);
+    font-family: var(--font-body);
+  }
 
-h1,
-h2,
-h3,
-h4,
-.font-heading {
-  font-family: var(--font-heading);
-  font-weight: 400;
-  letter-spacing: 0.005em;
-  line-height: 1.05;
-}
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-heading);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.05;
+  }
 
-:focus-visible {
-  outline: 3px solid var(--brand);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--fg);
-}
+  :focus-visible {
+    outline: 3px solid var(--brand);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--fg);
+  }
 
-::selection {
-  background: var(--brand);
-  color: var(--brand-contrast);
-}
+  ::selection {
+    background: var(--brand);
+    color: var(--brand-contrast);
+  }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
-/* ---------- Scrollbars ---------- */
-/* Chromium/Safari: chunky ink thumb on a paper track, like a printed rule. */
+/* ---------- Scrollbars (per preset) ---------- */
 ::-webkit-scrollbar {
-  width: 14px;
-  height: 14px;
+  width: var(--sb-size);
+  height: var(--sb-size);
 }
 ::-webkit-scrollbar-track {
-  background: var(--surface-2);
-  border-left: 2px solid var(--fg);
+  background: var(--sb-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--fg);
-  border: 3px solid var(--surface-2);
-  border-left-width: 5px;
+  background: var(--sb-thumb);
+  border-radius: var(--sb-radius);
+  border: 3px solid transparent;
+  background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--accent);
+  background: var(--brand);
+  background-clip: padding-box;
 }
 ::-webkit-scrollbar-corner {
-  background: var(--surface-2);
+  background: transparent;
 }
-/* Inner scroll areas: slimmer, cyan thumb. */
+/* Poster: chunky ink thumb on a paper track with a printed rule. */
+[data-preset="poster"] ::-webkit-scrollbar-track {
+  border-left: 2px solid var(--fg);
+}
+[data-preset="poster"] ::-webkit-scrollbar-thumb {
+  border: 3px solid var(--sb-track);
+  border-left-width: 5px;
+  background-clip: border-box;
+}
+/* Inner scroll areas: slimmer. */
 .scroll-brand::-webkit-scrollbar {
   width: 8px;
 }
@@ -128,30 +256,31 @@ h4,
   border: 0;
 }
 .scroll-brand::-webkit-scrollbar-thumb {
-  background: var(--fg);
+  background: var(--sb-thumb);
   border: 0;
-  border-radius: 0;
+  border-radius: var(--sb-radius);
 }
 .scroll-brand::-webkit-scrollbar-thumb:hover {
   background: var(--brand);
 }
-/* Firefox (only the standard properties; Chromium ignores ::-webkit-scrollbar if these are set). */
+/* Firefox (Chromium ignores ::-webkit-scrollbar when these are set, so scope them). */
 @supports (-moz-appearance: none) {
   html {
-    scrollbar-color: var(--fg) var(--surface-2);
+    scrollbar-color: var(--sb-thumb) var(--surface-2);
   }
   .scroll-brand {
     scrollbar-width: thin;
-    scrollbar-color: var(--fg) transparent;
+    scrollbar-color: var(--sb-thumb) transparent;
   }
 }
 
 /* ---------- Reusable components ---------- */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 border-2 border-fg px-4 py-2 font-condensed text-sm font-semibold tracking-wider uppercase transition-[transform,box-shadow,background-color] disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 border-(length:--bw) border-line px-4 py-2 font-condensed text-sm font-semibold tracking-wider uppercase transition-[transform,box-shadow,background-color,color] disabled:cursor-not-allowed disabled:opacity-60;
+  border-radius: var(--r-btn);
 }
 @utility btn-primary {
-  @apply btn bg-brand text-brand-contrast shadow-[3px_3px_0_var(--fg)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_var(--fg)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
+  @apply btn bg-brand text-brand-contrast shadow-(--shadow-sm) hover:-translate-y-px hover:shadow-(--shadow-sm-hover) active:translate-y-0.5 active:shadow-none;
 }
 @utility btn-ghost {
   @apply btn bg-transparent text-fg hover:bg-fg hover:text-bg;
@@ -160,10 +289,10 @@ h4,
   @apply btn border-danger bg-danger text-white hover:brightness-110;
 }
 @utility card {
-  @apply border-2 border-fg bg-surface;
+  @apply rounded-xl border-(length:--bw) border-line bg-card;
 }
 @utility input {
-  @apply w-full border-2 border-fg/50 bg-bg px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-fg focus:outline-none;
+  @apply w-full rounded-lg border-(length:--bw) border-line bg-card px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-brand focus:outline-none;
 }
 @utility label {
   @apply mb-1 block font-condensed text-xs font-semibold tracking-wider uppercase;
@@ -174,24 +303,331 @@ h4,
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
 }
-/* Small uppercase condensed label ("NOW PLAYING", dates, tags). */
+/* Small uppercase label ("NOW PLAYING", dates, tags). */
 @utility kicker {
-  @apply font-condensed text-xs font-semibold tracking-[0.18em] uppercase;
+  @apply font-condensed text-xs font-semibold uppercase;
+  letter-spacing: var(--kicker-tracking);
 }
-/* Big poster heading. */
+/* Big display heading; case, weight and spacing follow the preset. */
 @utility display {
-  @apply font-heading leading-[0.88] uppercase;
+  font-family: var(--font-heading);
+  font-weight: var(--display-weight);
+  line-height: var(--display-leading);
+  letter-spacing: var(--display-tracking);
+  text-transform: var(--case);
 }
-/* Double-ruled frame from the reference ("MOTOWN RECORDS" box). */
+/* Framed panel (poster: double rule; neon: glass card; studio: soft card). */
 @utility frame {
-  @apply border-4 border-fg p-1.5 sm:p-2;
+  @apply border-(length:--bw-heavy) border-line p-1.5 sm:p-2;
+  border-radius: var(--r-lg);
 }
 @utility frame-inner {
-  @apply border-2 border-fg;
+  @apply border-(length:--bw) border-line;
+  border-radius: calc(var(--r-lg) - 2px);
 }
-/* Section title with a heavy rule underneath. */
 @utility section-title {
-  @apply display mb-5 border-b-4 border-fg pb-2 text-3xl sm:text-4xl;
+  @apply display mb-5 border-b-(length:--bw-heavy) border-line pb-2 text-3xl sm:text-4xl;
+}
+@utility title-rule {
+  border-bottom: var(--title-rule);
+}
+/* The brand-colored block behind the now-playing cover. */
+@utility block-fill {
+  background: var(--block);
+  color: var(--brand-contrast);
+}
+
+/* ===================== Sketch design ===================== */
+.sk-hand {
+  font-family: var(--font-hand);
+}
+.sk-highlight {
+  background: linear-gradient(100deg, transparent 0.5%, color-mix(in oklab, var(--brand) 80%, transparent) 2%, color-mix(in oklab, var(--brand) 65%, transparent) 97%, transparent 99%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.15em;
+}
+.sk-highlight-lg {
+  background: linear-gradient(transparent 52%, var(--brand) 52% 90%, transparent 90%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.08em;
+}
+.sk-wobble {
+  border-radius: var(--wobble);
+}
+.sk-box {
+  border: 3px solid var(--fg);
+  border-radius: var(--wobble);
+  box-shadow: var(--shadow-lg);
+}
+.sk-polaroid {
+  background: #fff;
+  color: #111;
+  padding: 12px 12px 16px;
+  border: 3px solid var(--fg);
+  border-radius: 3px 6px 4px 7px;
+  box-shadow: var(--shadow-lg);
+}
+.sk-tape {
+  position: absolute;
+  z-index: 2;
+  width: 92px;
+  height: 26px;
+  background: color-mix(in oklab, var(--brand) 40%, rgb(255 255 255 / 0.55));
+  border-left: 2px dotted rgb(0 0 0 / 0.15);
+  border-right: 2px dotted rgb(0 0 0 / 0.15);
+}
+.sk-stamp {
+  background: var(--brand);
+  color: var(--brand-contrast);
+  border: 4px double var(--fg);
+  box-shadow: 3px 4px 0 var(--fg);
+}
+.sk-note {
+  background: color-mix(in oklab, var(--brand) 28%, #fff);
+  border: 3px solid var(--fg);
+  border-radius: 3px 3px 40px 3px / 3px 3px 26px 3px;
+  box-shadow: var(--shadow-lg);
+}
+.sk-paper {
+  background:
+    linear-gradient(90deg, transparent 2.6rem, #ff6b6b 2.6rem, #ff6b6b calc(2.6rem + 2px), transparent calc(2.6rem + 2px)),
+    repeating-linear-gradient(to bottom, #fff 0 calc(3rem - 2px), color-mix(in oklab, var(--brand) 45%, #fff) calc(3rem - 2px) 3rem);
+  border: 3px solid var(--fg);
+  border-radius: var(--wobble);
+  box-shadow: var(--shadow-lg);
+  color: #111;
+}
+.sk-ticket {
+  background: color-mix(in oklab, var(--brand) 22%, #fff);
+  border: 3px dashed var(--fg);
+  -webkit-mask: radial-gradient(circle 16px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 16px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat, radial-gradient(circle 16px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+  color: #111;
+}
+/* Site-wide sketch styling for every page. */
+[data-preset="sketch"] .site .rounded-xl,
+[data-preset="sketch"] .site .frame,
+[data-preset="sketch"] .site .frame-inner {
+  border-radius: var(--wobble);
+}
+[data-preset="sketch"] .site .title-rule {
+  border-bottom: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 24'%3E%3Cpath d='M4 14c20-10 34 8 54 0s34-10 54 0 34 8 54 0 34-10 54 0 34 8 54 0' fill='none' stroke='%23111' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") left bottom / 220px 14px no-repeat;
+  padding-bottom: 1.75rem;
+}
+[data-preset="sketch"] .site .title-rule h1 {
+  display: inline;
+  background: linear-gradient(transparent 55%, var(--brand) 55% 90%, transparent 90%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+[data-preset="sketch"] .site .section-title {
+  border-bottom-style: dashed;
+}
+[data-preset="sketch"] .site > header,
+[data-preset="sketch"] .site > footer {
+  border-color: var(--brand);
+}
+[data-preset="sketch"] .site > header .kicker {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-preset="sketch"] .btn {
+  border-width: 3px;
+}
+
+/* ===================== Future design ===================== */
+.fx-mono {
+  font-family: var(--font-mono);
+}
+.fx-cut {
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+}
+.fx-panel {
+  position: relative;
+  background:
+    linear-gradient(135deg, var(--brand) 0 11px, transparent 11px) top left / 22px 22px no-repeat,
+    linear-gradient(315deg, var(--brand) 0 11px, transparent 11px) bottom right / 22px 22px no-repeat,
+    var(--card);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.fx-brackets {
+  background:
+    linear-gradient(var(--brand), var(--brand)) top left / 26px 2px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) top left / 2px 26px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) top right / 26px 2px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) top right / 2px 26px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) bottom left / 26px 2px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) bottom left / 2px 26px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) bottom right / 26px 2px no-repeat,
+    linear-gradient(var(--brand), var(--brand)) bottom right / 2px 26px no-repeat;
+}
+.fx-glitch {
+  position: relative;
+  color: var(--fg);
+  text-shadow: 0 0 18px color-mix(in oklab, var(--brand) 55%, transparent);
+}
+.fx-glitch::before,
+.fx-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fx-glitch::before {
+  color: var(--brand);
+  mix-blend-mode: screen;
+  animation: fx-glitch-a 3.2s steps(1) infinite;
+}
+.fx-glitch::after {
+  color: var(--accent);
+  mix-blend-mode: screen;
+  animation: fx-glitch-b 3.2s steps(1) infinite;
+}
+@keyframes fx-glitch-a {
+  0%, 86%, 100% { clip-path: inset(0 0 100% 0); translate: 0; }
+  88% { clip-path: inset(12% 0 58% 0); translate: -4px 0; }
+  92% { clip-path: inset(62% 0 8% 0); translate: 3px 0; }
+}
+@keyframes fx-glitch-b {
+  0%, 89%, 100% { clip-path: inset(0 0 100% 0); translate: 0; }
+  90% { clip-path: inset(40% 0 30% 0); translate: 4px 0; }
+  94% { clip-path: inset(5% 0 80% 0); translate: -3px 0; }
+}
+.fx-transmit {
+  background: var(--brand);
+  color: var(--brand-contrast);
+  transition: filter 0.2s, transform 0.2s;
+}
+.fx-transmit:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+.fx-transmit[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.fx-cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 0.25em;
+  vertical-align: -0.15em;
+  background: var(--brand);
+  animation: fx-blink 1s steps(1) infinite;
+}
+@keyframes fx-blink {
+  50% { opacity: 0; }
+}
+.fx-spin-slow {
+  animation: vinyl-spin 40s linear infinite;
+}
+.fx-spin-rev {
+  animation: vinyl-spin 24s linear infinite reverse;
+}
+.fx-core.is-playing .fx-spin-slow {
+  animation-duration: 10s;
+}
+.fx-core.is-playing .fx-spin-rev {
+  animation-duration: 6s;
+}
+.fx-sweep {
+  opacity: 0;
+  background: conic-gradient(from 0deg, transparent 0 75%, color-mix(in oklab, var(--brand) 45%, transparent) 100%);
+  transition: opacity 0.5s;
+}
+.fx-core.is-playing .fx-sweep {
+  opacity: 1;
+  animation: vinyl-spin 3s linear infinite;
+}
+.fx-scan {
+  background: linear-gradient(to bottom, transparent 0 45%, color-mix(in oklab, var(--brand) 30%, transparent) 50%, transparent 55%);
+  background-size: 100% 220%;
+  animation: fx-scan 3.5s linear infinite;
+  mix-blend-mode: screen;
+}
+@keyframes fx-scan {
+  from { background-position: 0 -110%; }
+  to { background-position: 0 110%; }
+}
+.fx-floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 55%;
+  background:
+    linear-gradient(color-mix(in oklab, var(--brand) 35%, transparent) 1px, transparent 1px) 0 0 / 60px 60px,
+    linear-gradient(90deg, color-mix(in oklab, var(--brand) 35%, transparent) 1px, transparent 1px) 0 0 / 60px 60px;
+  transform: perspective(500px) rotateX(68deg);
+  transform-origin: bottom;
+  -webkit-mask: linear-gradient(to top, #000 10%, transparent 85%);
+  mask: linear-gradient(to top, #000 10%, transparent 85%);
+  animation: fx-floor 4s linear infinite;
+  opacity: 0.7;
+}
+@keyframes fx-floor {
+  to { background-position: 0 60px, 0 0; }
+}
+.fx-holo {
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.fx-holo:hover {
+  transform: translateY(-3px);
+}
+/* Faint CRT scanlines over the whole page. */
+[data-preset="future"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
+}
+/* Site-wide future styling for every page. */
+[data-preset="future"] .site .rounded-xl,
+[data-preset="future"] .site .frame-inner,
+[data-preset="future"] .site .btn {
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+}
+[data-preset="future"] .site .frame {
+  border: 0;
+  padding: 0;
+}
+[data-preset="future"] .site .title-rule h1,
+[data-preset="future"] .site > footer .display {
+  text-shadow: 0 0 22px color-mix(in oklab, var(--brand) 50%, transparent);
+}
+[data-preset="future"] .site > header,
+[data-preset="future"] .site > footer,
+[data-preset="future"] .site > section[aria-label] {
+  border-color: var(--brand);
+  box-shadow: 0 0 24px -6px color-mix(in oklab, var(--brand) 60%, transparent);
+}
+[data-preset="future"] .site > header .kicker,
+[data-preset="future"] .site > footer .kicker {
+  font-family: var(--font-mono);
+}
+
+/* Hero bits */
+.hero-rays line {
+  stroke-width: var(--ray-width);
+}
+.hero-rays {
+  opacity: var(--ray-opacity);
+}
+[data-preset="poster"] .deck-tilt {
+  rotate: -2deg;
+}
+@media (max-width: 1023px) {
+  [data-preset="poster"] .deck-tilt {
+    rotate: none;
+  }
 }
 
 /* Equalizer bars used in the player. */
@@ -240,11 +676,8 @@ h4,
     radial-gradient(circle, transparent 0 31%, rgb(255 255 255 / 0.05) 31.5% 32%, transparent 32.5%),
     repeating-radial-gradient(circle, #121212 0 1px, #1d1d1d 1.5px 3px),
     #111;
-  box-shadow:
-    0 0 0 2px var(--fg),
-    6px 8px 0 rgb(0 0 0 / 0.18);
+  box-shadow: var(--vinyl-shadow);
 }
-/* Light sheen across the grooves. */
 .vinyl::before {
   content: "";
   position: absolute;
@@ -261,7 +694,6 @@ h4,
   overflow: hidden;
   box-shadow: 0 0 0 3px #0b0b0b;
 }
-/* Spindle hole. */
 .vinyl::after {
   content: "";
   position: absolute;
@@ -295,7 +727,7 @@ h4,
 }
 .rt h2 {
   font-size: 2rem;
-  text-transform: uppercase;
+  text-transform: var(--case);
   margin-top: 1.6em;
 }
 .rt h3 {
@@ -327,12 +759,12 @@ h4,
   margin: 0;
 }
 .rt blockquote {
-  border-left: 6px solid var(--brand);
+  border-left: max(3px, var(--bw-heavy)) solid var(--brand);
   padding: 0.25em 0 0.25em 1em;
-  font-family: var(--font-condensed);
-  font-size: 1.25rem;
-  line-height: 1.4;
-  text-transform: uppercase;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  text-transform: var(--case);
 }
 .rt code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -343,7 +775,7 @@ h4,
 .rt pre {
   background: var(--panel);
   color: var(--on-panel);
-  border: 2px solid var(--fg);
+  border: var(--bw) solid var(--line);
   padding: 1em;
   overflow-x: auto;
   font-size: 0.9rem;
@@ -355,7 +787,7 @@ h4,
 }
 .rt hr {
   border: 0;
-  border-top: 4px double var(--fg);
+  border-top: var(--title-rule);
   margin: 2em 0;
 }
 .rt table {
@@ -367,7 +799,7 @@ h4,
 }
 .rt th,
 .rt td {
-  border: 2px solid var(--fg);
+  border: var(--bw) solid var(--line);
   padding: 0.5em 0.75em;
   text-align: left;
   vertical-align: top;
@@ -386,7 +818,8 @@ h4,
   margin-right: auto;
 }
 .rt figure img {
-  border: 2px solid var(--fg);
+  border: var(--bw) solid var(--line);
+  border-radius: var(--r);
   width: 100%;
   height: auto;
 }
@@ -440,7 +873,7 @@ h4,
 .rt .rt-embed {
   position: relative;
   aspect-ratio: 16 / 9;
-  border: 2px solid var(--fg);
+  border: var(--bw) solid var(--line);
   overflow: hidden;
   background: #000;
 }

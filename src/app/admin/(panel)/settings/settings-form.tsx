@@ -8,6 +8,7 @@ import { Field } from "@/components/admin/ui";
 import { fmt, t } from "@/i18n/dictionary";
 import { api, fieldErrors } from "@/lib/client/api";
 import { FONT_KEYS, FONT_LABELS } from "@/lib/fonts-list";
+import { PRESETS, PRESET_KEYS } from "@/lib/presets";
 import { SOCIAL_KEYS, type Settings } from "@/lib/settings-shared";
 
 export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; envStreamUrl: string }) {
@@ -63,6 +64,55 @@ export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; env
           {text("timezone", t.admin.settings.timezone, { hint: t.admin.settings.timezoneHint })}
         </div>,
       )}
+
+      <section id="design" className="card scroll-mt-6 space-y-4 p-5 sm:p-6">
+        <h2 className="text-lg font-semibold">{t.admin.settings.design}</h2>
+        <fieldset>
+          <legend className="label">{t.admin.settings.preset}</legend>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {PRESET_KEYS.map((k) => {
+              const p = PRESETS[k];
+              const selected = s.designPreset === k;
+              return (
+                <label
+                  key={k}
+                  className={`cursor-pointer rounded-xl border-(length:--bw) p-3 transition ${selected ? "border-brand shadow-(--shadow-sm)" : "border-line-soft hover:border-line"}`}
+                >
+                  <input
+                    type="radio"
+                    name="designPreset"
+                    value={k}
+                    checked={selected}
+                    onChange={() =>
+                      setS((prev) => ({
+                        ...prev,
+                        designPreset: k,
+                        colorPrimary: p.colors.primary,
+                        colorAccent: p.colors.accent,
+                        colorBackground: p.colors.background,
+                        colorInk: p.colors.ink,
+                        fontHeading: p.fonts.heading,
+                        fontBody: p.fonts.body,
+                      }))
+                    }
+                    className="sr-only"
+                  />
+                  <span className="mb-2 flex h-12 overflow-hidden rounded-md border border-line-soft" aria-hidden="true">
+                    <span className="flex-[3]" style={{ background: p.colors.background }} />
+                    <span className="flex-[2]" style={{ background: p.panel }} />
+                    <span className="flex-1" style={{ background: p.colors.primary }} />
+                    <span className="flex-1" style={{ background: p.colors.accent }} />
+                  </span>
+                  <span className="block font-semibold">{p.label}</span>
+                  <span className="block text-xs text-muted">{p.description}</span>
+                </label>
+              );
+            })}
+          </div>
+          <p className="hint">{t.admin.settings.presetHint}</p>
+          <p className="hint">{t.admin.settings.previewTip}</p>
+        </fieldset>
+      </section>
 
       {section(
         t.admin.settings.branding,

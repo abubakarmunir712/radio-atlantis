@@ -14,21 +14,21 @@ export function NowPlayingCard({ stationName, initial }: { stationName: string; 
   const title = track?.title || stationName;
 
   return (
-    <section aria-labelledby="np-heading" className="grid grid-cols-1 border-2 border-fg md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
-      <div className="relative grid place-items-center overflow-hidden border-b-2 border-fg bg-brand p-6 sm:p-8 md:border-r-2 md:border-b-0">
+    <section aria-labelledby="np-heading" className="grid grid-cols-1 overflow-hidden rounded-xl border-(length:--bw) border-line md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+      <div className="block-fill relative grid place-items-center overflow-hidden border-b-(length:--bw) border-line p-6 sm:p-8 md:border-r-(length:--bw) md:border-b-0">
         {/* Concentric rings echo the record behind it. */}
         <div className="pointer-events-none absolute inset-0 bg-[repeating-radial-gradient(circle_at_50%_50%,transparent_0_22px,color-mix(in_oklab,var(--brand-contrast),transparent_88%)_22px_24px)]" aria-hidden="true" />
         <div className="relative w-[min(100%,17rem)]">
-          <div className="aspect-square w-full overflow-hidden rounded-full border-4 border-fg shadow-[6px_6px_0_var(--fg)]">
+          <div className="aspect-square w-full overflow-hidden rounded-full border-(length:--bw-heavy) border-line shadow-(--shadow-lg) [border-color:var(--portrait-ring)]">
             <AlbumArt src={artOf(data)} alt={track ? fmt(t.nowPlaying.albumArt, { title: track.text }) : ""} size={272} fill />
           </div>
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col justify-between gap-6 bg-bg p-5 sm:p-8">
+      <div className="flex min-w-0 flex-col justify-between gap-6 bg-card p-5 sm:p-8">
         <div>
           <div className="mb-4 flex flex-wrap items-center gap-3">
-            <h2 id="np-heading" className="kicker border-b-2 border-fg pb-0.5">
+            <h2 id="np-heading" className="kicker border-b-(length:--bw) border-line pb-0.5">
               {t.nowPlaying.heading}
             </h2>
             <OnAirBadge />
@@ -49,7 +49,7 @@ export function NowPlayingCard({ stationName, initial }: { stationName: string; 
           {failed && !data?.ok && <p className="mt-3 text-sm text-muted">{t.nowPlaying.offline}</p>}
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 border-t-2 border-fg pt-5">
+        <div className="flex flex-wrap items-center gap-5 border-t-(length:--bw) border-line pt-5">
           <PlayButton size="lg" />
           {data?.ok && (
             <dl className="flex gap-6">

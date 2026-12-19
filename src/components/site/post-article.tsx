@@ -11,7 +11,7 @@ export function PostArticle({ card, contentHtml }: { card: PostCard; contentHtml
       <Link href="/blog" className="kicker text-brand-ink hover:underline">
         ← {t.blog.backToBlog}
       </Link>
-      <header className="mt-6 mb-8 border-b-[6px] border-double border-fg pb-6">
+      <header className="mt-6 mb-8 title-rule pb-6">
         <h1 className="display text-[clamp(2.75rem,8vw,5.5rem)]">{card.title}</h1>
         <p className="kicker mt-5 flex flex-wrap gap-x-5 gap-y-1 text-muted">
           {card.publishedAt && <time dateTime={card.publishedAt.toISOString()}>{fmt(t.blog.publishedOn, { date: formatDate(card.publishedAt) })}</time>}
@@ -33,12 +33,12 @@ export function PostArticle({ card, contentHtml }: { card: PostCard; contentHtml
       )}
       <div className="rt" dangerouslySetInnerHTML={{ __html: renderContent(contentHtml) }} />
       {card.tags.length > 0 && (
-        <footer className="mt-12 border-t-2 border-fg pt-6">
+        <footer className="mt-12 border-t-(length:--bw) border-line pt-6">
           <h2 className="sr-only">{t.blog.tags}</h2>
           <ul className="flex flex-wrap gap-2">
             {card.tags.map((tag) => (
               <li key={tag.slug || tag.name}>
-                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block border-2 border-fg px-3 py-1 hover:bg-fg hover:text-bg">
+                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block border-(length:--bw) border-line px-3 py-1 hover:bg-fg hover:text-bg">
                   {tag.name}
                 </Link>
               </li>

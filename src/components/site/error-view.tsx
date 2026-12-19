@@ -5,7 +5,7 @@ export function ErrorView({ code, title, text, action }: { code: string; title: 
   return (
     <div className="container-page py-12 sm:py-20">
       <div className="frame">
-        <div className="frame-inner grid gap-8 bg-bg p-6 sm:grid-cols-[auto_1fr] sm:items-center sm:p-10">
+        <div className="frame-inner grid gap-8 bg-card p-6 sm:grid-cols-[auto_1fr] sm:items-center sm:p-10">
           {/* A stopped record. */}
           <div className="vinyl mx-auto size-40 sm:size-52" aria-hidden="true">
             <div className="vinyl-label grid place-items-center bg-brand">

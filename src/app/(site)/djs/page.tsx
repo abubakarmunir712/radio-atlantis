@@ -19,12 +19,12 @@ export default function DjsPage() {
         <p>{t.djs.description}</p>
       </PageTitle>
       {djs.length === 0 ? (
-        <p className="border-2 border-dashed border-fg/50 p-10 text-center text-muted">{t.djs.empty}</p>
+        <p className="border-(length:--bw) border-dashed border-line-soft p-10 text-center text-muted">{t.djs.empty}</p>
       ) : (
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {djs.map((dj) => (
-            <li key={dj.id} id={dj.slug} className="scroll-mt-24 border-2 border-fg bg-bg target:shadow-[6px_6px_0_var(--brand)]">
-              <div className="aspect-square overflow-hidden border-b-2 border-fg bg-brand">
+            <li key={dj.id} id={dj.slug} className="scroll-mt-24 overflow-hidden rounded-xl border-(length:--bw) border-line bg-card target:shadow-(--shadow-brand)">
+              <div className="aspect-square overflow-hidden border-b-(length:--bw) border-line bg-brand">
                 {dj.photo && <Image src={dj.photo.url} alt={dj.photo.alt || dj.name} width={dj.photo.width} height={dj.photo.height} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="size-full object-cover grayscale-[35%] contrast-[1.05] transition hover:grayscale-0" />}
               </div>
               <div className="p-5">
@@ -40,7 +40,7 @@ export default function DjsPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={fmt(t.djs.socials, { name: dj.name, network: t.socials[k] })}
-                          className="kicker inline-block border-2 border-fg px-2.5 py-1 hover:bg-fg hover:text-bg"
+                          className="kicker inline-block border-(length:--bw) border-line px-2.5 py-1 hover:bg-fg hover:text-bg"
                         >
                           {t.socials[k]}
                         </a>

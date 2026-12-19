@@ -21,14 +21,14 @@ export function HeroTicker({ initial, tagline }: { initial?: NowPlayingPayload |
       {items.map((it, i) => (
         <Fragment key={i}>
           <span className="whitespace-nowrap">{it}</span>
-          <span className="text-brand">✦</span>
+          <span className="text-brand-on-panel">✦</span>
         </Fragment>
       ))}
     </span>
   );
 
   return (
-    <div className="group overflow-hidden border-t-2 border-fg bg-panel py-2.5 text-on-panel" aria-hidden="true">
+    <div className="group overflow-hidden border-t-(length:--bw) border-line bg-panel py-2.5 text-on-panel" aria-hidden="true">
       <div className="kicker marquee flex w-max group-hover:[animation-play-state:paused]">
         {row}
         {row}

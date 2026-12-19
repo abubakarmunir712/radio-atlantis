@@ -1,12 +1,17 @@
 import { t } from "@/i18n/dictionary";
+import { getSessionUser } from "@/lib/auth/session";
+import { resolveLook } from "@/lib/look";
+import { DesignSwitcher } from "@/components/site/design-switcher";
 import { navPages } from "@/lib/queries/pages";
 import { getSettings } from "@/lib/settings";
 import { PlayerBar } from "@/components/player/player-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader, type NavItem } from "@/components/site/site-header";
 
-export default function SiteLayout({ children }: { children: React.ReactNode }) {
+export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   const s = getSettings();
+  const admin = await getSessionUser();
+  const activePreset = (await resolveLook()).preset;
   const nav: NavItem[] = [
     { href: "/", label: t.nav.home },
     { href: "/blog", label: t.nav.blog },
@@ -17,10 +22,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   ];
 
   return (
-    <div className="flex min-h-dvh flex-col pb-[var(--player-h)]">
+    <div className="site flex min-h-dvh flex-col pb-[var(--player-h)]">
       <a
         href="#main"
-        className="kicker sr-only z-[60] border-2 border-fg bg-brand px-4 py-2 text-brand-contrast focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="kicker sr-only z-[60] border-(length:--bw) border-line bg-brand px-4 py-2 text-brand-contrast focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         {t.common.skipToContent}
       </a>
@@ -30,6 +35,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </main>
       <SiteFooter settings={s} nav={nav} />
       <PlayerBar stationName={s.stationName} />
+      {admin && <DesignSwitcher active={activePreset} siteDefault={s.designPreset} />}
     </div>
   );
 }

@@ -23,13 +23,13 @@ export function SiteHeader({ stationName, logoUrl, nav }: { stationName: string;
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-40 border-b-4 border-brand bg-panel text-on-panel">
+    <header className="sticky top-0 z-40 border-b-(length:--bw-accent) border-brand bg-panel text-on-panel">
       <div className="container-page flex h-16 items-center gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           {logoUrl ? (
             <Image src={logoUrl} alt={stationName} width={240} height={63} className="h-10 w-auto max-w-[170px] object-contain sm:h-12 sm:max-w-[220px]" priority />
           ) : (
-            <span className="display text-2xl text-brand">{stationName}</span>
+            <span className="display text-2xl text-brand-on-panel">{stationName}</span>
           )}
         </Link>
 
@@ -40,8 +40,8 @@ export function SiteHeader({ stationName, logoUrl, nav }: { stationName: string;
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`kicker block border-b-2 px-3 py-2 transition-colors ${
-                    isActive(item.href) ? "border-brand text-brand" : "border-transparent text-on-panel hover:text-brand"
+                  className={`kicker block border-b-(length:--bw) px-3 py-2 transition-colors ${
+                    isActive(item.href) ? "border-brand text-brand-on-panel" : "border-transparent text-on-panel hover:text-brand-on-panel"
                   }`}
                 >
                   {item.label}
@@ -55,7 +55,7 @@ export function SiteHeader({ stationName, logoUrl, nav }: { stationName: string;
         </div>
         <button
           type="button"
-          className="ml-auto grid size-10 place-items-center border-2 border-on-panel/60 hover:border-brand hover:text-brand sm:ml-0 md:hidden"
+          className="ml-auto grid size-10 place-items-center border-(length:--bw) border-on-panel/60 hover:border-brand hover:text-brand-on-panel sm:ml-0 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((o) => !o)}
@@ -64,14 +64,14 @@ export function SiteHeader({ stationName, logoUrl, nav }: { stationName: string;
           <span className="sr-only">{open ? t.common.closeMenu : t.common.menu}</span>
         </button>
       </div>
-      <nav id="mobile-nav" aria-label={t.nav.main} className={`${open ? "block" : "hidden"} border-t-2 border-panel-border md:hidden`}>
+      <nav id="mobile-nav" aria-label={t.nav.main} className={`${open ? "block" : "hidden"} border-t-(length:--bw) border-panel-border md:hidden`}>
         <ul className="container-page py-2">
           {nav.map((item) => (
             <li key={item.href} className="border-b border-panel-border last:border-0">
               <Link
                 href={item.href}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`display block py-3 text-2xl ${isActive(item.href) ? "text-brand" : "text-on-panel"}`}
+                className={`display block py-3 text-2xl ${isActive(item.href) ? "text-brand-on-panel" : "text-on-panel"}`}
               >
                 {item.label}
               </Link>

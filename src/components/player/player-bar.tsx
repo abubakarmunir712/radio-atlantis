@@ -14,15 +14,15 @@ export function PlayerBar({ stationName }: { stationName: string }) {
   const artist = data?.track?.artist || (data?.dj.live ? data.dj.name : t.nowPlaying.unknown);
 
   return (
-    <section aria-label={t.player.label} className="fixed inset-x-0 bottom-0 z-50 h-[var(--player-h)] border-t-4 border-brand bg-panel text-on-panel">
+    <section aria-label={t.player.label} className="fixed inset-x-0 bottom-0 z-50 h-[var(--player-h)] border-t-(length:--bw-accent) border-brand bg-panel text-on-panel">
       <div className="container-page flex h-full items-center gap-3">
         <PlayButton onPanel />
-        <AlbumArt src={artOf(data)} alt="" size={44} className="border-2 border-on-panel" />
+        <AlbumArt src={artOf(data)} alt="" size={44} className="border-(length:--bw) border-on-panel" />
         <div className="min-w-0 flex-1" aria-live="polite" aria-atomic="true">
           <p className="truncate font-condensed text-sm font-semibold tracking-wide uppercase">{title}</p>
           <p className="flex items-center gap-2 truncate text-xs text-panel-muted">
             {status === "playing" && (
-              <span className="eq text-brand" aria-hidden="true">
+              <span className="eq text-brand-on-panel" aria-hidden="true">
                 <span />
                 <span />
                 <span />
@@ -39,7 +39,7 @@ export function PlayerBar({ stationName }: { stationName: string }) {
           <button
             type="button"
             onClick={toggleMute}
-            className="grid size-10 place-items-center text-panel-muted hover:text-brand"
+            className="grid size-10 place-items-center text-panel-muted hover:text-brand-on-panel"
             aria-label={muted ? t.player.unmute : t.player.mute}
             aria-pressed={muted}
           >

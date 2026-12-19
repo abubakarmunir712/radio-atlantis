@@ -7,11 +7,11 @@ import { useNowPlaying } from "./now-playing-context";
 /** "ON AIR: <DJ>" tag (cyan) vs an outlined "AUTODJ" tag. `onPanel` = used on a dark ink bar. */
 export function OnAirBadge({ compact = false, onPanel = false }: { compact?: boolean; onPanel?: boolean }) {
   const { data, loading } = useNowPlaying();
-  const base = "kicker inline-flex items-center gap-2 border-2 px-2.5 py-1 leading-none";
+  const base = "kicker inline-flex items-center gap-2 border-(length:--bw) px-2.5 py-1 leading-none";
   if (loading && !data) return <span className={`inline-block h-7 w-24 animate-pulse ${onPanel ? "bg-panel-border" : "bg-surface-2"}`} aria-hidden="true" />;
   if (!data?.dj.live) {
     return (
-      <span className={`${base} ${onPanel ? "border-panel-muted text-panel-muted" : "border-fg/60 text-muted"}`}>
+      <span className={`${base} ${onPanel ? "border-panel-muted text-panel-muted" : "border-line-soft text-muted"}`}>
         <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
         {t.nowPlaying.autoDj}
       </span>

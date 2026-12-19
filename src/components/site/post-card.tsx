@@ -5,8 +5,8 @@ import type { PostCard as PostCardData } from "@/lib/queries/posts";
 
 export function PostCard({ post, priority = false, as: H = "h3" }: { post: PostCardData; priority?: boolean; as?: "h2" | "h3" }) {
   return (
-    <article className="group flex flex-col border-2 border-fg bg-bg transition-shadow hover:shadow-[6px_6px_0_var(--fg)]">
-      <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/10] overflow-hidden border-b-2 border-fg bg-brand" tabIndex={-1} aria-hidden="true">
+    <article className="group flex flex-col overflow-hidden rounded-xl border-(length:--bw) border-line bg-card transition-shadow hover:shadow-(--shadow-lg)">
+      <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/10] overflow-hidden border-b-(length:--bw) border-line bg-brand" tabIndex={-1} aria-hidden="true">
         {post.cover ? (
           <Image
             src={post.cover.width > 800 ? post.cover.url : post.cover.thumbUrl}
@@ -37,7 +37,7 @@ export function PostCard({ post, priority = false, as: H = "h3" }: { post: PostC
           <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
             {post.tags.map((tag) => (
               <li key={tag.slug}>
-                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block border border-fg px-2 py-0.5 hover:bg-fg hover:text-bg">
+                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block border border-line px-2 py-0.5 hover:bg-fg hover:text-bg">
                   {tag.name}
                 </Link>
               </li>

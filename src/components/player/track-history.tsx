@@ -25,8 +25,8 @@ export function TrackHistory({ initial }: { initial?: NowPlayingPayload | null }
       ) : (
         <ol className="scroll-brand max-h-[31rem] overflow-y-auto pr-2">
           {items.map((tr, i) => (
-            <li key={`${i}-${tr.text}`} className="flex items-center gap-3 border-b border-fg/25 py-2.5 first:pt-0">
-              <AlbumArt src={tr.art ? `${tr.art}?w=96` : null} alt="" size={48} lazy className="border-2 border-fg" />
+            <li key={`${i}-${tr.text}`} className="flex items-center gap-3 border-b border-line-soft py-2.5 first:pt-0">
+              <AlbumArt src={tr.art ? `${tr.art}?w=96` : null} alt="" size={48} lazy className="rounded-md border-(length:--bw) border-line" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-condensed text-[0.95rem] leading-tight font-semibold tracking-wide uppercase">{tr.title}</p>
                 {tr.artist && <p className="truncate text-xs text-muted">{tr.artist}</p>}

@@ -25,14 +25,14 @@ export default function SchedulePage() {
       </PageTitle>
 
       {shows.length === 0 ? (
-        <p className="border-2 border-dashed border-fg/50 p-10 text-center text-muted">{t.schedule.empty}</p>
+        <p className="border-(length:--bw) border-dashed border-line-soft p-10 text-center text-muted">{t.schedule.empty}</p>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7 lg:gap-0 lg:border-2 lg:border-fg">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7 lg:gap-0 lg:overflow-hidden lg:rounded-xl lg:border-(length:--bw) lg:border-line">
           {t.schedule.days.map((day, i) => {
             const list = shows.filter((s) => s.day === i);
             const isToday = i === now.day;
             return (
-              <section key={day} aria-labelledby={`day-${i}`} className="border-2 border-fg bg-bg lg:border-0 lg:border-r-2 lg:last:border-r-0">
+              <section key={day} aria-labelledby={`day-${i}`} className="overflow-hidden rounded-xl border-(length:--bw) border-line bg-card lg:rounded-none lg:border-0 lg:border-r-(length:--bw) lg:last:border-r-0">
                 <h2 id={`day-${i}`} className={`kicker flex items-center justify-between px-3 py-2.5 ${isToday ? "bg-brand text-brand-contrast" : "bg-panel text-on-panel"}`}>
                   <span>
                     <span className="lg:hidden">{day}</span>

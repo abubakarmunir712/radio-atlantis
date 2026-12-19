@@ -59,7 +59,7 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
       </PageTitle>
 
       {posts.length === 0 ? (
-        <p className="border-2 border-dashed border-fg/50 p-10 text-center text-muted">{tag ? t.blog.emptyTag : t.blog.empty}</p>
+        <p className="border-(length:--bw) border-dashed border-line-soft p-10 text-center text-muted">{tag ? t.blog.emptyTag : t.blog.empty}</p>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, i) => (
@@ -69,7 +69,7 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
       )}
 
       {pages > 1 && (
-        <nav aria-label={t.blog.pagination} className="mt-10 flex items-center justify-between border-t-2 border-fg pt-5">
+        <nav aria-label={t.blog.pagination} className="mt-10 flex items-center justify-between border-t-(length:--bw) border-line pt-5">
           {page > 1 ? (
             <Link href={href(page - 1)} rel="prev" className="btn-ghost">
               ← {t.common.previous}

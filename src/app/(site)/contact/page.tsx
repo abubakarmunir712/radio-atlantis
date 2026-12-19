@@ -26,7 +26,7 @@ export default function ContactPage() {
         )}
       </PageTitle>
       <div className="frame">
-        <div className="frame-inner bg-bg p-5 sm:p-8">
+        <div className="frame-inner bg-card p-5 sm:p-8">
           <ContactForm />
         </div>
       </div>

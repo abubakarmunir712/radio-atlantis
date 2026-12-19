@@ -1,4 +1,6 @@
-import { condensedStack, fontStack } from "@/lib/fonts";
+import { fontStack } from "@/lib/fonts";
+import type { FontKey } from "@/lib/fonts-list";
+import { PRESETS, type PresetKey } from "@/lib/presets";
 import type { Settings } from "@/lib/settings";
 
 function luminance(hex: string): number {
@@ -23,32 +25,76 @@ function readable(bg: string, ...candidates: string[]): string {
   return candidates.find((c) => contrast(bg, c) >= 4.5) ?? candidates.reduce((best, c) => pick(bg, best, c));
 }
 
+/** The resolved look: colors + fonts + preset (structural tokens). */
+export type Look = {
+  preset: PresetKey;
+  colorPrimary: string;
+  colorAccent: string;
+  colorBackground: string;
+  colorInk: string;
+  fontHeading: FontKey;
+  fontBody: FontKey;
+};
+
+/** A preset with its own palette and fonts (used for the admin design preview). */
+export function presetLook(key: PresetKey): Look {
+  const p = PRESETS[key];
+  return {
+    preset: key,
+    colorPrimary: p.colors.primary,
+    colorAccent: p.colors.accent,
+    colorBackground: p.colors.background,
+    colorInk: p.colors.ink,
+    fontHeading: p.fonts.heading,
+    fontBody: p.fonts.body,
+  };
+}
+
+/** The site's configured look (preset + colors/fonts from Settings). */
+export function settingsLook(s: Settings): Look {
+  return {
+    preset: s.designPreset,
+    colorPrimary: s.colorPrimary,
+    colorAccent: s.colorAccent,
+    colorBackground: s.colorBackground,
+    colorInk: s.colorInk,
+    fontHeading: s.fontHeading,
+    fontBody: s.fontBody,
+  };
+}
+
 /**
  * CSS custom properties for the brand. Values are validated hex colors from
- * the settings schema, so interpolating them into CSS is safe.
+ * the settings schema / preset table, so interpolating them into CSS is safe.
  *
- * --bg/--fg are the page ("paper") and text ("ink") colors; --panel areas
- * (header, footer, player) invert them. --brand-ink is the brand color when it is readable as text on
- * the page, otherwise the accent (e.g. cyan on cream isn't legible).
+ * --bg/--fg are the page and text colors; --panel is the header/footer/player
+ * color. The *-ink / *-on-panel variants are the brand color where it reads as
+ * text on that surface, otherwise a readable fallback (cyan on cream isn't).
  */
-export function themeCss(s: Settings): string {
-  const lightBg = luminance(s.colorBackground) > 0.4;
-  const fg = lightBg ? s.colorInk : "#f4f1ea";
-  const panel = lightBg ? s.colorInk : "#05080a";
+export function themeCss(l: Look): string {
+  const preset = PRESETS[l.preset];
+  const lightBg = luminance(l.colorBackground) > 0.4;
+  const fg = l.colorInk;
+  const panel = preset.panel;
+  const onPanel = readable(panel, l.colorInk, l.colorBackground, "#ffffff", "#0b0b12");
   const vars: Record<string, string> = {
-    "--brand": s.colorPrimary,
-    "--brand-contrast": readable(s.colorPrimary, s.colorInk, "#0b0b12", "#ffffff"),
-    "--brand-ink": readable(s.colorBackground, s.colorPrimary, s.colorAccent, fg),
-    "--accent": s.colorAccent,
-    "--accent-contrast": readable(s.colorAccent, "#ffffff", s.colorInk),
-    "--bg": s.colorBackground,
+    "--brand": l.colorPrimary,
+    "--brand-contrast": readable(l.colorPrimary, "#0b0b12", l.colorInk, "#ffffff"),
+    "--brand-ink": readable(l.colorBackground, l.colorPrimary, l.colorAccent, fg),
+    "--brand-on-panel": readable(panel, l.colorPrimary, l.colorAccent, onPanel),
+    "--accent": l.colorAccent,
+    "--accent-ink": readable(l.colorBackground, l.colorAccent, l.colorPrimary, fg),
+    "--accent-contrast": readable(l.colorAccent, "#ffffff", "#0b0b12"),
+    "--bg": l.colorBackground,
     "--fg": fg,
     "--panel": panel,
-    "--on-panel": readable(panel, s.colorBackground, "#ffffff"),
-    "--danger": readable(s.colorBackground, "#b42318", "#f97066"),
-    "--font-heading": fontStack(s.fontHeading),
-    "--font-body": fontStack(s.fontBody),
-    "--font-condensed": condensedStack,
+    "--on-panel": onPanel,
+    "--danger": readable(l.colorBackground, "#b42318", "#f97066"),
+    "--font-heading": fontStack(l.fontHeading),
+    "--font-body": fontStack(l.fontBody),
+    "--font-condensed": fontStack(preset.fonts.condensed),
+    "--font-hand": fontStack("caveat"),
+    "--font-mono": fontStack("jetbrains-mono"),
     "color-scheme": lightBg ? "light" : "dark",
   };
   return `:root{${Object.entries(vars)

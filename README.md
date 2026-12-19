@@ -66,6 +66,14 @@ All variables are documented in [`.env.example`](.env.example). The important on
 | `TRUST_PROXY` | `1` behind Caddy/nginx so rate limits use `X-Forwarded-For`. |
 | `SMTP_*`, `CONTACT_TO` | Optional email notification for contact-form messages. |
 
+**Designs:** three complete designs, each with its own home layout and site-wide styling:
+
+- **Poster**: retro record poster with a working turntable.
+- **Sketch**: brutalist hand-drawn style with marker type, a taped polaroid, a setlist and a ticket stub.
+- **Future**: sci-fi HUD with a signal core, telemetry readouts and a terminal log.
+
+While logged in as admin, a **Design** button on the public site previews them in your browser only. Choose the live design in **Admin → Settings → Design**. Each design lives in `src/components/home/<name>-home.tsx` plus its `[data-preset]` section in `src/app/globals.css`, and the list is in `src/lib/presets.ts`.
+
 Branding is done in **Admin → Settings**: station name, tagline, logo, favicon, colors, fonts, hero text, socials and footer. Colors and fonts are applied as CSS variables (`--brand`, `--accent`, `--bg`, `--font-heading`, `--font-body`), and text/surface colors are derived automatically for contrast.
 
 ## Deployment

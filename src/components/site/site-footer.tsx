@@ -8,29 +8,29 @@ import type { NavItem } from "./site-header";
 export function SiteFooter({ settings, nav }: { settings: Settings; nav: NavItem[] }) {
   const socials = SOCIAL_KEYS.filter((k) => settings.socials[k]);
   return (
-    <footer className="mt-20 border-t-4 border-brand bg-panel text-on-panel">
+    <footer className="mt-20 border-t-(length:--bw-accent) border-brand bg-panel text-on-panel">
       <div className="container-page overflow-hidden pt-10">
         {/* Poster-style wordmark, like the "MOTOWN RECORDS" panel. */}
-        <p className="display text-[clamp(3.25rem,13vw,10rem)] text-brand" aria-hidden="true">
+        <p className="display text-[clamp(3.25rem,13vw,10rem)] text-brand-on-panel" aria-hidden="true">
           {settings.stationName}
         </p>
       </div>
-      <div className="container-page grid gap-8 border-t-2 border-panel-border py-10 sm:grid-cols-3">
+      <div className="container-page grid gap-8 border-t-(length:--bw) border-panel-border py-10 sm:grid-cols-3">
         <div>
-          <p className="kicker text-brand">{settings.tagline}</p>
+          <p className="kicker text-brand-on-panel">{settings.tagline}</p>
           {settings.footerText && <p className="mt-3 text-sm whitespace-pre-line text-panel-muted">{settings.footerText}</p>}
         </div>
         <nav aria-label={t.nav.footer}>
           <ul className="grid grid-cols-2 gap-x-4 gap-y-2">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="kicker text-on-panel hover:text-brand">
+                <Link href={item.href} className="kicker text-on-panel hover:text-brand-on-panel">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <a href="/feed.xml" className="kicker inline-flex items-center gap-1.5 text-on-panel hover:text-brand">
+              <a href="/feed.xml" className="kicker inline-flex items-center gap-1.5 text-on-panel hover:text-brand-on-panel">
                 <Icon name="rss" className="size-4" />
                 {t.blog.rss}
               </a>
@@ -47,7 +47,7 @@ export function SiteFooter({ settings, nav }: { settings: Settings; nav: NavItem
                     href={settings.socials[k]}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="kicker inline-block border-2 border-on-panel/50 px-3 py-1.5 hover:border-brand hover:bg-brand hover:text-brand-contrast"
+                    className="kicker inline-block border-(length:--bw) border-on-panel/50 px-3 py-1.5 hover:border-brand hover:bg-brand hover:text-brand-contrast"
                   >
                     {t.socials[k]}
                   </a>
@@ -57,7 +57,7 @@ export function SiteFooter({ settings, nav }: { settings: Settings; nav: NavItem
           </div>
         )}
       </div>
-      <p className="container-page kicker border-t-2 border-panel-border py-5 text-panel-muted">
+      <p className="container-page kicker border-t-(length:--bw) border-panel-border py-5 text-panel-muted">
         {fmt(t.footer.rights, { year: new Date().getFullYear(), name: settings.stationName })}
       </p>
     </footer>

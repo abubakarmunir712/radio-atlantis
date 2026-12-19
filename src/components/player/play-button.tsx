@@ -19,7 +19,7 @@ export function PlayButton({ size = "md", className = "", onPanel = false }: { s
           : t.player.play;
   const dim = size === "lg" ? "size-20" : "size-12";
   const icon = size === "lg" ? "size-8" : "size-5";
-  const ring = onPanel ? "border-on-panel" : "border-fg shadow-[3px_3px_0_var(--fg)] hover:shadow-[4px_4px_0_var(--fg)]";
+  const ring = onPanel ? "border-on-panel" : "border-line shadow-(--shadow-sm) hover:shadow-(--shadow-sm-hover)";
 
   return (
     <button
@@ -29,7 +29,7 @@ export function PlayButton({ size = "md", className = "", onPanel = false }: { s
       aria-label={label}
       title={label}
       aria-pressed={active}
-      className={`relative grid ${dim} shrink-0 place-items-center rounded-full border-2 bg-brand text-brand-contrast transition hover:-translate-y-px disabled:opacity-50 ${ring} ${className}`}
+      className={`relative grid ${dim} shrink-0 place-items-center rounded-full border-(length:--bw) bg-brand text-brand-contrast transition hover:-translate-y-px disabled:opacity-50 ${ring} ${className}`}
     >
       {busy ? (
         <Icon name="spinner" className={`${icon} animate-spin`} />
