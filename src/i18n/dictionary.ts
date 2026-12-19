@@ -129,7 +129,7 @@ export const t = {
     rateLimited: "Too many messages. Please try again later.",
     invalid: "Please check the form and try again.",
     honeypot: "Leave this field empty",
-    emailUs: "Or email us at {email}",
+    emailUs: "Or email us at ",
   },
   footer: {
     rights: "© {year} {name}. All rights reserved.",
