@@ -12,6 +12,12 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // Extra hostnames allowed to use the dev server (e.g. a Cloudflare tunnel).
+  // Comma-separated, no scheme/port, wildcards allowed: "*.trycloudflare.com".
+  allowedDevOrigins: (process.env.ALLOWED_DEV_ORIGINS ?? "")
+    .split(",")
+    .map((h) => h.trim())
+    .filter(Boolean),
   // Every CMS-backed page reads SQLite at request time; there is nothing to
   // prerender at build time (the DB does not exist inside the Docker build).
   cacheComponents: false,
