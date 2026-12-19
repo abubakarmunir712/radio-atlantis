@@ -205,6 +205,7 @@ export const t = {
       noMessages: "Inbox zero. Nice.",
       liveStatus: "Live status",
       upstreamDown: "Can't reach the radio server's now-playing endpoint.",
+      stale: "cached",
       newPost: "New post",
     },
     posts: {
@@ -317,6 +318,7 @@ export const t = {
       fileSize: "File size",
       uploaded: "Uploaded",
       type: "Type",
+      fileName: "File name",
       deleteConfirm: "Delete this file permanently?",
       inUse: "This image is used in: {list}. Deleting it will break those references. Delete anyway?",
       deleted: "File deleted.",
