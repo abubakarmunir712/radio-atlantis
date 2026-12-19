@@ -7,8 +7,10 @@ import { detectImageType } from "@/lib/images";
 // an open proxy.
 
 const MAX_KNOWN = 300;
+export const ART_SIZES = [96, 400] as const;
+export type ArtSize = (typeof ART_SIZES)[number];
 const MAX_CACHED = 120;
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 12 * 1024 * 1024;
 
 type Store = { known: Map<string, string>; cache: Map<string, Buffer> };
 const g = globalThis as unknown as { __art?: Store };
@@ -19,9 +21,26 @@ function trim<K, V>(m: Map<K, V>, max: number) {
   while (m.size > max) m.delete(m.keys().next().value as K);
 }
 
-/** Registers an upstream art URL and returns its local path. Keyed by URL + track, since stations often reuse one URL. */
+// Cache-buster params some panels append on every request (SonicPanel: ?r=123456).
+const BUSTERS = ["r", "_", "t", "ts", "rand", "nocache"];
+
+function stableUrl(url: string): string {
+  try {
+    const u = new URL(url);
+    for (const p of BUSTERS) u.searchParams.delete(p);
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Registers an upstream art URL and returns its local path. Keyed by the URL
+ * without cache-busters + the track, since stations often reuse one file name
+ * (e.g. nowplay_<station>.png) for every song.
+ */
 export function registerArt(url: string, track: string): string {
-  const key = createHash("sha256").update(`${url}\n${track}`).digest("hex").slice(0, 24);
+  const key = createHash("sha256").update(`${stableUrl(url)}\n${track}`).digest("hex").slice(0, 24);
   if (!store.known.has(key)) {
     store.known.set(key, url);
     trim(store.known, MAX_KNOWN);
@@ -29,8 +48,11 @@ export function registerArt(url: string, track: string): string {
   return `/api/now-playing/art/${key}`;
 }
 
-export const ART_SIZES = [96, 400] as const;
-export type ArtSize = (typeof ART_SIZES)[number];
+/** Start downloading/resizing in the background (slow hosts can take tens of seconds). */
+export function prefetchArt(path: string) {
+  const key = path.slice(path.lastIndexOf("/") + 1);
+  for (const size of ART_SIZES) void getArt(key, size);
+}
 
 /** Download + validate the source once per key, shared by every size (and concurrent requests). */
 const sources = new Map<string, Promise<Buffer | null>>();
@@ -39,9 +61,13 @@ function source(key: string, url: string): Promise<Buffer | null> {
   if (!p) {
     p = (async () => {
       try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(8000), redirect: "follow" });
-        if (!res.ok || Number(res.headers.get("content-length") ?? 0) > MAX_BYTES) return null;
+        // Generous timeout: this runs in the background, and some panels serve
+        // multi-megabyte covers from slow hosts.
+        const res = await fetch(url, { signal: AbortSignal.timeout(60_000), redirect: "follow" });
+        const expected = Number(res.headers.get("content-length") ?? 0);
+        if (!res.ok || expected > MAX_BYTES) return null;
         const buf = Buffer.from(await res.arrayBuffer());
+        if (expected && buf.length !== expected) return null; // truncated transfer
         return buf.length <= MAX_BYTES && detectImageType(buf) ? buf : null;
       } catch {
         return null;
@@ -49,7 +75,7 @@ function source(key: string, url: string): Promise<Buffer | null> {
     })();
     sources.set(key, p);
     // Keep briefly so the other size reuses it; drop failures quickly so they retry.
-    p.then((b) => setTimeout(() => sources.delete(key), b ? 60_000 : 5_000));
+    p.then((b) => setTimeout(() => sources.delete(key), b ? 120_000 : 10_000));
   }
   return p;
 }
@@ -63,7 +89,7 @@ export async function getArt(key: string, size: ArtSize = 400): Promise<Buffer |
   const buf = await source(key, url);
   if (!buf) return null;
   try {
-    const out = await sharp(buf, { limitInputPixels: 25_000_000 }).rotate().resize(size, size, { fit: "cover" }).webp({ quality: 78 }).toBuffer();
+    const out = await sharp(buf, { limitInputPixels: 40_000_000 }).rotate().resize(size, size, { fit: "cover" }).webp({ quality: 78 }).toBuffer();
     store.cache.set(cacheKey, out);
     trim(store.cache, MAX_CACHED);
     return out;

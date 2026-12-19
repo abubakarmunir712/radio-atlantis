@@ -1,4 +1,4 @@
-import { registerArt } from "@/lib/art";
+import { prefetchArt, registerArt } from "@/lib/art";
 import { cachedCover, lookupNow, queueLookups, rememberArt } from "@/lib/cover-lookup";
 import { env } from "@/lib/env";
 import { fetchSonic, offline, type NowPlaying, type Track } from "@/lib/sonic";
@@ -34,6 +34,8 @@ async function refresh(): Promise<NowPlaying> {
       else data.art = await lookupNow(data.track);
     }
     queueLookups(data.history);
+    // Warm the cover cache as soon as a track starts.
+    if (data.art) prefetchArt(registerArt(data.art, data.track?.text ?? ""));
     state.lastGood = data;
     return data;
   } catch (err) {

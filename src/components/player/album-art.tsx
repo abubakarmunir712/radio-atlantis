@@ -1,7 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/icons";
+
+const MAX_TRIES = 4;
+const RETRY_MS = 8000;
 
 /** Album art from the radio server (arbitrary host), with a branded fallback. */
 export function AlbumArt({
@@ -19,8 +22,18 @@ export function AlbumArt({
   priority?: boolean;
   lazy?: boolean;
 }) {
-  const [failed, setFailed] = useState<string | null>(null);
-  const show = src && failed !== src;
+  // Covers can still be downloading server-side; retry a few times before giving up.
+  const [err, setErr] = useState<{ src: string; tries: number } | null>(null);
+  const tries = err?.src === src ? err.tries : 0;
+  const [retry, setRetry] = useState(0);
+  const waiting = err?.src === src && tries <= MAX_TRIES && retry < tries;
+  useEffect(() => {
+    if (!waiting) return;
+    const id = setTimeout(() => setRetry(tries), RETRY_MS);
+    return () => clearTimeout(id);
+  }, [waiting, tries]);
+  const show = src && tries <= MAX_TRIES && !waiting;
+  const url = src && tries > 0 ? `${src}${src.includes("?") ? "&" : "?"}try=${tries}` : src;
   return (
     <div
       className={`relative shrink-0 overflow-hidden bg-gradient-to-br from-brand/40 to-accent/40 ${className}`}
@@ -29,15 +42,15 @@ export function AlbumArt({
       {show ? (
         // eslint-disable-next-line @next/next/no-img-element -- upstream host is not known at build time
         <img
-          key={src}
-          src={src}
+          key={url}
+          src={url ?? undefined}
           alt={alt}
           width={size}
           height={size}
           decoding="async"
           loading={lazy ? "lazy" : undefined}
           fetchPriority={priority ? "high" : undefined}
-          onError={() => setFailed(src)}
+          onError={() => setErr({ src: src!, tries: tries + 1 })}
           className="size-full object-cover"
         />
       ) : (
