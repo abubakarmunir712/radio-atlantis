@@ -7,7 +7,9 @@ import { useToast } from "@/components/admin/toast";
 import { Field } from "@/components/admin/ui";
 import { fmt, t } from "@/i18n/dictionary";
 import { api, fieldErrors } from "@/lib/client/api";
+import { Select } from "@/components/ui/select";
 import { FONT_KEYS, FONT_LABELS } from "@/lib/fonts-list";
+import { fontStack } from "@/lib/fonts";
 import { SOCIAL_KEYS, type Settings } from "@/lib/settings-shared";
 
 export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; envStreamUrl: string }) {
@@ -88,13 +90,13 @@ export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; env
           <div className="grid gap-4 sm:grid-cols-2">
             {(["fontHeading", "fontBody"] as const).map((k) => (
               <Field key={k} id={`s-${k}`} label={t.admin.settings[k]}>
-                <select id={`s-${k}`} value={s[k]} onChange={(e) => set(k, e.target.value as Settings[typeof k])} className="input">
-                  {FONT_KEYS.map((f) => (
-                    <option key={f} value={f}>
-                      {FONT_LABELS[f]}
-                    </option>
-                  ))}
-                </select>
+                <Select
+                  id={`s-${k}`}
+                  value={s[k]}
+                  onChange={(v) => set(k, v)}
+                  options={FONT_KEYS.map((f) => ({ value: f, label: FONT_LABELS[f], style: { fontFamily: fontStack(f) } }))}
+                  className="w-full"
+                />
               </Field>
             ))}
           </div>

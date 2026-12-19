@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { t } from "@/i18n/dictionary";
 import { parseEmbedUrl } from "@/lib/embed";
+import { Select } from "@/components/ui/select";
 
 const e = t.admin.editor;
 
@@ -94,20 +95,21 @@ export function Toolbar({ editor, onUpload, onLibrary }: { editor: Editor; onUpl
   return (
     <div className="sticky top-14 z-10 border-b border-border bg-surface lg:top-0">
       <div role="toolbar" aria-label={e.toolbar} className="flex flex-wrap items-center gap-0.5 p-1.5">
-        <select
+        <Select
           aria-label={e.paragraph}
+          size="sm"
+          preventFocusSteal
           value={s.block}
-          onChange={(ev) => {
-            const v = ev.target.value;
+          onChange={(v) => {
             if (v === "p") chain().setParagraph().run();
             else chain().toggleHeading({ level: v === "h2" ? 2 : 3 }).run();
           }}
-          className="h-8 rounded-full bg-surface-2 px-2 text-sm"
-        >
-          <option value="p">{e.paragraph}</option>
-          <option value="h2">{e.h2}</option>
-          <option value="h3">{e.h3}</option>
-        </select>
+          options={[
+            { value: "p", label: e.paragraph },
+            { value: "h2", label: e.h2 },
+            { value: "h3", label: e.h3 },
+          ]}
+        />
         <Sep />
         <Btn label={e.bold} active={s.bold} onClick={() => chain().toggleBold().run()}>
           <b>B</b>

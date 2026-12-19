@@ -9,6 +9,7 @@ import { Icon } from "@/components/icons";
 import { fmt, t } from "@/i18n/dictionary";
 import { api, fieldErrors } from "@/lib/client/api";
 import { overlaps, toMinutes } from "@/lib/schedule";
+import { Select } from "@/components/ui/select";
 
 export type ShowRow = {
   id: number;
@@ -132,13 +133,13 @@ export function ScheduleManager({ shows, djs, timezone }: { shows: ShowRow[]; dj
             </Field>
             <div className="grid grid-cols-3 gap-3">
               <Field id="show-day" label={s.day}>
-                <select id="show-day" value={editing.day} onChange={(e) => setEditing({ ...editing, day: Number(e.target.value) })} className="input">
-                  {t.schedule.days.map((d, i) => (
-                    <option key={d} value={i}>
-                      {d}
-                    </option>
-                  ))}
-                </select>
+                <Select
+                  id="show-day"
+                  value={editing.day}
+                  onChange={(v) => setEditing({ ...editing, day: v })}
+                  options={t.schedule.days.map((d, i) => ({ value: i, label: d }))}
+                  className="w-full"
+                />
               </Field>
               <Field id="show-start" label={s.start} error={errors.startTime}>
                 <input id="show-start" type="time" required value={editing.startTime} onChange={(e) => setEditing({ ...editing, startTime: e.target.value })} className="input" />
@@ -154,14 +155,13 @@ export function ScheduleManager({ shows, djs, timezone }: { shows: ShowRow[]; dj
               </p>
             )}
             <Field id="show-dj" label={s.dj}>
-              <select id="show-dj" value={editing.djId ?? ""} onChange={(e) => setEditing({ ...editing, djId: e.target.value ? Number(e.target.value) : null })} className="input">
-                <option value="">{s.noDj}</option>
-                {djs.map((d) => (
-                  <option key={d.id} value={d.id}>
-                    {d.name}
-                  </option>
-                ))}
-              </select>
+              <Select
+                id="show-dj"
+                value={editing.djId ?? ""}
+                onChange={(v) => setEditing({ ...editing, djId: v === "" ? null : v })}
+                options={[{ value: "" as const, label: s.noDj }, ...djs.map((d) => ({ value: d.id, label: d.name }))]}
+                className="w-full"
+              />
             </Field>
             <Field id="show-desc" label={s.description}>
               <textarea id="show-desc" rows={3} maxLength={1000} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} className="input" />
