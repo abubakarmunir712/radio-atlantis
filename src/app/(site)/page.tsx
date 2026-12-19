@@ -4,7 +4,10 @@ import { latestPosts } from "@/lib/queries/posts";
 import { listShows } from "@/lib/queries/shows";
 import { currentShow, nextShow, nowInZone } from "@/lib/schedule";
 import { getSettings } from "@/lib/settings";
+import { HeroListen } from "@/components/player/hero-listen";
+import { HeroTicker } from "@/components/player/hero-ticker";
 import { NowPlayingCard } from "@/components/player/now-playing-card";
+import { Turntable } from "@/components/player/turntable";
 import { TrackHistory } from "@/components/player/track-history";
 import { PostCard } from "@/components/site/post-card";
 import { JsonLd } from "@/components/site/json-ld";
@@ -34,21 +37,50 @@ export default async function HomePage() {
           sameAs: Object.values(s.socials).filter(Boolean),
         }}
       />
-      {/* Poster hero: double-ruled frame with oversized condensed type. */}
-      <section className="container-page pt-6 sm:pt-10">
+      {/* Poster hero: double-ruled frame, oversized condensed type, a working turntable. */}
+      <section className="container-page pt-6 sm:pt-10" aria-labelledby="hero-title">
         <div className="frame">
-          <div className="frame-inner relative overflow-hidden bg-bg px-5 py-8 sm:px-10 sm:py-12">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-fg pb-3">
+          <div className="frame-inner relative overflow-hidden bg-bg">
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b-2 border-fg px-5 py-3 sm:px-8">
               <p className="kicker">{s.stationName}</p>
-              <p className="kicker text-brand-ink">{s.tagline}</p>
+              <p className="kicker hidden text-brand-ink sm:block">{s.tagline}</p>
+              <p className="kicker flex items-center gap-2">
+                <span className="relative flex size-2" aria-hidden="true">
+                  <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-brand ring-1 ring-fg" />
+                </span>
+                {t.home.live247}
+              </p>
             </div>
-            <h1 className="display mt-6 text-[clamp(4rem,15vw,12.5rem)] break-words">{s.heroTitle}</h1>
-            <div className="mt-6 grid gap-6 border-t-2 border-fg pt-5 sm:grid-cols-[1fr_auto] sm:items-end">
-              <p className="max-w-xl text-base sm:text-lg">{s.heroText}</p>
-              <a href="#np-heading" className="btn-primary self-start">
-                {t.player.listenLive} ↓
-              </a>
+
+            <div className="relative grid gap-10 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-6 lg:py-14">
+              <div className="relative z-10">
+                <h1 id="hero-title" className="display text-[clamp(4.25rem,13vw,10.5rem)] leading-[0.82] break-words">
+                  {s.heroTitle}
+                </h1>
+                <div className="mt-8 grid gap-6 border-t-2 border-fg pt-6">
+                  <HeroListen />
+                  <p className="max-w-md text-base text-muted sm:text-lg">{s.heroText}</p>
+                </div>
+              </div>
+
+              <div className="relative mx-auto mb-2 w-[calc(100%-6px)] max-w-md sm:w-full lg:max-w-none">
+                {/* Antenna rays from the logo, radiating behind the deck. */}
+                <svg viewBox="0 0 400 400" className="pointer-events-none absolute -inset-[18%] -z-0 size-[136%] text-brand" aria-hidden="true">
+                  <g stroke="currentColor" strokeWidth="6" strokeLinecap="round">
+                    {Array.from({ length: 12 }, (_, i) => {
+                      const a = (i / 12) * Math.PI * 2 + 0.26;
+                      return <line key={i} x1={200 + Math.cos(a) * 120} y1={200 + Math.sin(a) * 120} x2={200 + Math.cos(a) * 195} y2={200 + Math.sin(a) * 195} />;
+                    })}
+                  </g>
+                </svg>
+                <div className="relative lg:rotate-[-2deg]">
+                  <Turntable initial={np} />
+                </div>
+              </div>
             </div>
+
+            <HeroTicker initial={np} tagline={s.tagline} />
           </div>
         </div>
       </section>

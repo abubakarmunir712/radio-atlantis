@@ -5,13 +5,11 @@ import type { NowPlayingPayload } from "@/lib/now-playing";
 import { artOf, useNowPlaying } from "./now-playing-context";
 import { OnAirBadge } from "./on-air-badge";
 import { PlayButton } from "./play-button";
-import { usePlayer } from "./player-context";
-import { Vinyl } from "./vinyl";
+import { AlbumArt } from "./album-art";
 
-/** The "record deck": cover on a spinning vinyl (cyan panel) + big track info. */
+/** Now playing: round cover "portrait" on a cyan panel + big track info. */
 export function NowPlayingCard({ stationName, initial }: { stationName: string; initial?: NowPlayingPayload | null }) {
   const { data, loading, failed } = useNowPlaying(initial);
-  const { status } = usePlayer();
   const track = data?.track;
   const title = track?.title || stationName;
 
@@ -21,8 +19,8 @@ export function NowPlayingCard({ stationName, initial }: { stationName: string; 
         {/* Concentric rings echo the record behind it. */}
         <div className="pointer-events-none absolute inset-0 bg-[repeating-radial-gradient(circle_at_50%_50%,transparent_0_22px,color-mix(in_oklab,var(--brand-contrast),transparent_88%)_22px_24px)]" aria-hidden="true" />
         <div className="relative w-[min(100%,17rem)]">
-          <div className="aspect-square w-full">
-            <Vinyl src={artOf(data)} alt={track ? fmt(t.nowPlaying.albumArt, { title: track.text }) : ""} spinning={status === "playing"} priority />
+          <div className="aspect-square w-full overflow-hidden rounded-full border-4 border-fg shadow-[6px_6px_0_var(--fg)]">
+            <AlbumArt src={artOf(data)} alt={track ? fmt(t.nowPlaying.albumArt, { title: track.text }) : ""} size={272} fill />
           </div>
         </div>
       </div>

@@ -56,6 +56,10 @@ export const t = {
     unmute: "Unmute",
     notConfigured: "Stream not configured",
     listenLive: "Listen live",
+    tapToPlay: "Press play to tune in",
+    start: "Start",
+    stop: "Stop",
+    streamSuffix: "live stream",
   },
   nowPlaying: {
     heading: "Now playing",
@@ -76,6 +80,7 @@ export const t = {
   },
   home: {
     latestNews: "Latest news",
+    live247: "Live 24/7",
     allNews: "All news",
     onNow: "On now",
     upNext: "Up next",

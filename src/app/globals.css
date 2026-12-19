@@ -222,6 +222,16 @@ h4,
   }
 }
 
+/* Ticker strip (4 identical rows; scroll by one quarter for a seamless loop). */
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+@keyframes marquee {
+  to {
+    translate: -25% 0;
+  }
+}
+
 /* ---------- Vinyl record ---------- */
 .vinyl {
   position: relative;
