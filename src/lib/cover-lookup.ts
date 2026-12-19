@@ -32,12 +32,21 @@ export function rememberArt(track: Track, url: string) {
   put(keyOf(track), { url, at: Date.now(), source: "upstream" });
 }
 
-/** Cached cover URL, `null` if known to have none, `undefined` if unknown. */
-export function cachedCover(track: Track): string | null | undefined {
+function entry(track: Track): Entry | undefined {
   const e = store.entries.get(keyOf(track));
   if (!e) return undefined;
   if (e.source === "itunes" && Date.now() - e.at > (e.url ? HIT_TTL : MISS_TTL)) return undefined;
-  return e.url;
+  return e;
+}
+
+/** Cached cover URL, `null` if known to have none, `undefined` if unknown. */
+export function cachedCover(track: Track): string | null | undefined {
+  return entry(track)?.url;
+}
+
+/** Where a cached cover came from (the radio server or the iTunes lookup). */
+export function coverSource(track: Track): Entry["source"] | undefined {
+  return entry(track)?.source;
 }
 
 const clean = (s: string) =>

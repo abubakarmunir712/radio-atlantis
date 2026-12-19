@@ -48,10 +48,17 @@ export function registerArt(url: string, track: string): string {
   return `/api/now-playing/art/${key}`;
 }
 
+const keyOfPath = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+
 /** Start downloading/resizing in the background (slow hosts can take tens of seconds). */
 export function prefetchArt(path: string) {
-  const key = path.slice(path.lastIndexOf("/") + 1);
+  const key = keyOfPath(path);
   for (const size of ART_SIZES) void getArt(key, size);
+}
+
+/** True once the resized image is in memory, i.e. it can be served instantly. */
+export function isArtReady(path: string, size: ArtSize = 400): boolean {
+  return store.cache.has(`${keyOfPath(path)}:${size}`);
 }
 
 /** Download + validate the source once per key, shared by every size (and concurrent requests). */
@@ -65,11 +72,14 @@ function source(key: string, url: string): Promise<Buffer | null> {
         // multi-megabyte covers from slow hosts.
         const res = await fetch(url, { signal: AbortSignal.timeout(60_000), redirect: "follow" });
         const expected = Number(res.headers.get("content-length") ?? 0);
-        if (!res.ok || expected > MAX_BYTES) return null;
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (expected > MAX_BYTES) throw new Error(`too large (${expected} bytes)`);
         const buf = Buffer.from(await res.arrayBuffer());
-        if (expected && buf.length !== expected) return null; // truncated transfer
-        return buf.length <= MAX_BYTES && detectImageType(buf) ? buf : null;
-      } catch {
+        if (expected && buf.length !== expected) throw new Error(`truncated ${buf.length}/${expected}`);
+        if (buf.length > MAX_BYTES || !detectImageType(buf)) throw new Error("not an image");
+        return buf;
+      } catch (err) {
+        console.warn(`[art] download failed (${url}):`, (err as Error).message);
         return null;
       }
     })();
@@ -93,7 +103,8 @@ export async function getArt(key: string, size: ArtSize = 400): Promise<Buffer |
     store.cache.set(cacheKey, out);
     trim(store.cache, MAX_CACHED);
     return out;
-  } catch {
+  } catch (err) {
+    console.warn(`[art] resize failed (${key}):`, (err as Error).message);
     return null;
   }
 }

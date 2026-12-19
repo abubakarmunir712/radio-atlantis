@@ -1,5 +1,5 @@
-import { prefetchArt, registerArt } from "@/lib/art";
-import { cachedCover, lookupNow, queueLookups, rememberArt } from "@/lib/cover-lookup";
+import { isArtReady, prefetchArt, registerArt } from "@/lib/art";
+import { cachedCover, coverSource, lookupNow, queueLookups, rememberArt } from "@/lib/cover-lookup";
 import { env } from "@/lib/env";
 import { fetchSonic, offline, type NowPlaying, type Track } from "@/lib/sonic";
 import { findLiveDj } from "@/lib/queries/djs";
@@ -61,13 +61,24 @@ export async function getNowPlaying(): Promise<NowPlaying> {
 
 export async function getNowPlayingPayload(): Promise<NowPlayingPayload> {
   const np = await getNowPlaying();
+  // Covers are only handed to browsers once they're resized and cached, so a
+  // slow radio host never leaves clients requesting images that aren't there.
+  const current = np.art ? registerArt(np.art, np.track?.text ?? "") : null;
+  if (current && !isArtReady(current)) prefetchArt(current);
   return {
     ...np,
     djProfile: np.dj.live ? findLiveDj(np.dj.name) : null,
-    artLocal: np.art ? registerArt(np.art, np.track?.text ?? "") : null,
+    artLocal: current && isArtReady(current) ? current : null,
     history: np.history.map((t) => {
       const url = cachedCover(t);
-      return { ...t, art: url ? registerArt(url, t.text) : null };
+      if (!url) return { ...t, art: null };
+      const path = registerArt(url, t.text);
+      if (isArtReady(path, 96)) return { ...t, art: path };
+      // Radio-server covers are often one file overwritten per song, so they're
+      // only valid if captured while that song was playing. Lookup covers are
+      // per-track URLs and safe to fetch now.
+      if (coverSource(t) === "itunes") prefetchArt(path);
+      return { ...t, art: null };
     }),
   };
 }

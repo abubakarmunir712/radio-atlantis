@@ -133,7 +133,7 @@ export function offline(now = Date.now()): NowPlaying {
   };
 }
 
-export async function fetchSonic(url: string, timeoutMs = 4000): Promise<NowPlaying> {
+export async function fetchSonic(url: string, timeoutMs = 8000): Promise<NowPlaying> {
   const res = await fetch(url, {
     cache: "no-store",
     headers: { Accept: "application/json" },
