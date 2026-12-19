@@ -1,6 +1,8 @@
 import { t } from "@/i18n/dictionary";
 import { getSessionUser } from "@/lib/auth/session";
+import { cookies } from "next/headers";
 import { resolveLook } from "@/lib/look";
+import { PREVIEW_COOKIE } from "@/lib/presets";
 import { DesignSwitcher } from "@/components/site/design-switcher";
 import { navPages } from "@/lib/queries/pages";
 import { getSettings } from "@/lib/settings";
@@ -12,6 +14,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const s = getSettings();
   const admin = await getSessionUser();
   const activePreset = (await resolveLook()).preset;
+  const previewing = (await cookies()).has(PREVIEW_COOKIE);
   const nav: NavItem[] = [
     { href: "/", label: t.nav.home },
     { href: "/blog", label: t.nav.blog },
@@ -35,7 +38,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       </main>
       <SiteFooter settings={s} nav={nav} />
       <PlayerBar stationName={s.stationName} />
-      {admin && <DesignSwitcher active={activePreset} siteDefault={s.designPreset} />}
+      {/* Shown to admins, and to anyone who opened a ?design= preview link. */}
+      {(admin || previewing) && <DesignSwitcher active={activePreset} siteDefault={s.designPreset} admin={!!admin} />}
     </div>
   );
 }

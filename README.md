@@ -72,7 +72,7 @@ All variables are documented in [`.env.example`](.env.example). The important on
 - **Sketch**: brutalist hand-drawn style with marker type, a taped polaroid, a setlist and a ticket stub.
 - **Breeze**: round and airy, with a floating pill nav and player, a spinning play badge, a ribbon ticker and an accordion history.
 
-While logged in as admin, a **Design** button on the public site previews them in your browser only. Choose the live design in **Admin → Settings → Design**. Each design lives in `src/components/home/<name>-home.tsx` plus its `[data-preset]` section in `src/app/globals.css`, and the list is in `src/lib/presets.ts`.
+While logged in as admin, a **Design** button on the public site previews them in your browser only. To let anyone preview without logging in, share a link like `https://your-site/?design=sketch` (or `breeze`, `poster`; `?design=live` resets). Choose the live design in **Admin → Settings → Design**. Each design lives in `src/components/home/<name>-home.tsx` plus its `[data-preset]` section in `src/app/globals.css`, and the list is in `src/lib/presets.ts`.
 
 Branding is done in **Admin → Settings**: station name, tagline, logo, favicon, colors, fonts, hero text, socials and footer. Colors and fonts are applied as CSS variables (`--brand`, `--accent`, `--bg`, `--font-heading`, `--font-body`), and text/surface colors are derived automatically for contrast.
 

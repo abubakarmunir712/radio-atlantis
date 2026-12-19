@@ -13,16 +13,18 @@ function setPreviewCookie(key: PresetKey | null) {
 }
 
 /**
- * Admin-only floating panel to preview the design presets. The choice is a
+ * Floating panel to preview the design presets (admins, or anyone with a
+ * ?design= preview link). The choice is a
  * cookie in this browser only; visitors keep seeing the preset set in Settings.
  */
-export function DesignSwitcher({ active, siteDefault }: { active: PresetKey; siteDefault: PresetKey }) {
+export function DesignSwitcher({ active, siteDefault, admin }: { active: PresetKey; siteDefault: PresetKey; admin: boolean }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const d = t.designSwitcher;
 
   function pick(key: PresetKey) {
-    setPreviewCookie(key === siteDefault ? null : key);
+    // Admins fall back to the live design; link previewers keep the cookie so the switcher stays.
+    setPreviewCookie(admin && key === siteDefault ? null : key);
     router.refresh();
   }
 
@@ -64,9 +66,11 @@ export function DesignSwitcher({ active, siteDefault }: { active: PresetKey; sit
           </ul>
           <p className="mt-2 text-xs text-muted">
             {active === siteDefault ? d.hintLive : fmt(d.hintPreview, { name: PRESETS[active].label })}{" "}
-            <Link href="/admin/settings#design" className="font-semibold text-brand-ink underline">
-              {d.apply}
-            </Link>
+            {admin && (
+              <Link href="/admin/settings#design" className="font-semibold text-brand-ink underline">
+                {d.apply}
+              </Link>
+            )}
           </p>
         </div>
       ) : (

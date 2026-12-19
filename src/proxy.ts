@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE, unsignToken } from "@/lib/auth/token";
 import { isMutating, isSameOrigin } from "@/lib/origin";
+import { isPresetKey, PREVIEW_COOKIE } from "@/lib/presets";
 
 // First line of defence only: verifies the cookie signature and the Origin.
 // Every admin page/handler re-validates the session against the database.
@@ -55,6 +56,26 @@ export function proxy(req: NextRequest) {
   }
 
   if (isApi) return NextResponse.next();
+
+  // Shareable design previews: ?design=sketch sets a preview cookie for this
+  // browser only (visitors without it keep the live design); ?design=live clears it.
+  const design = req.nextUrl.searchParams.get("design");
+  if (design !== null) {
+    const params = new URLSearchParams(req.nextUrl.search);
+    params.delete("design");
+    // Redirect to the public host the visitor used (behind a tunnel or reverse
+    // proxy the server itself may only know localhost).
+    const host = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? req.nextUrl.host).split(",")[0].trim();
+    const proto = (req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "")).split(",")[0].trim();
+    const target = new URL(`${pathname}${params.size ? `?${params}` : ""}`, `${proto}://${host}`);
+    const res = NextResponse.redirect(target, 307);
+    if (isPresetKey(design)) {
+      res.cookies.set(PREVIEW_COOKIE, design, { path: "/", maxAge: 60 * 60 * 24 * 30, sameSite: "lax" });
+    } else {
+      res.cookies.delete(PREVIEW_COOKIE);
+    }
+    return res;
+  }
 
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const csp = buildCsp(nonce);
