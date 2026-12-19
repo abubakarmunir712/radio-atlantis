@@ -88,7 +88,7 @@ export function UploadDropzone({ onUploaded, compact = false }: { onUploaded: (m
                 )}
               </div>
               {j.error ? (
-                <p className="mt-1 text-xs text-red-400" role="alert">
+                <p className="mt-1 text-xs text-danger" role="alert">
                   {j.error}
                 </p>
               ) : (

@@ -20,7 +20,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
     <div className="flex min-h-dvh flex-col pb-[var(--player-h)]">
       <a
         href="#main"
-        className="sr-only z-[60] rounded-lg bg-brand px-4 py-2 text-brand-contrast focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="kicker sr-only z-[60] border-2 border-fg bg-brand px-4 py-2 text-brand-contrast focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         {t.common.skipToContent}
       </a>

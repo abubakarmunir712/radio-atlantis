@@ -114,7 +114,7 @@ export function DjsManager({ djs }: { djs: DjRow[] }) {
               <button type="button" className="btn-ghost py-1" onClick={() => setEditing({ ...dj })}>
                 {t.common.edit}
               </button>
-              <button type="button" className="rounded p-2 text-muted hover:text-red-400" aria-label={`${t.common.delete} ${dj.name}`} onClick={() => remove(dj)}>
+              <button type="button" className="rounded p-2 text-muted hover:text-danger" aria-label={`${t.common.delete} ${dj.name}`} onClick={() => remove(dj)}>
                 <Icon name="trash" className="size-4" />
               </button>
             </li>

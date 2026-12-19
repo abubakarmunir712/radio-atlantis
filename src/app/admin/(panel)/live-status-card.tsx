@@ -17,7 +17,7 @@ export function LiveStatusCard() {
       {loading && !data ? (
         <div className="h-20 animate-pulse rounded bg-surface-2" />
       ) : !data?.ok ? (
-        <p role="status" className="rounded-lg bg-red-500/10 p-3 text-sm text-red-300">
+        <p role="status" className="rounded-lg bg-red-500/10 p-3 text-sm text-danger">
           {t.admin.dashboard.upstreamDown}
         </p>
       ) : (

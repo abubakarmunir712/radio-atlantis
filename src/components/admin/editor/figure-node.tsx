@@ -190,7 +190,7 @@ function FigureView({ node, updateAttributes, deleteNode, selected, editor }: No
                 </button>
               ))}
             </div>
-            <button type="button" onClick={deleteNode} className="ml-auto inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-red-400 hover:bg-red-500/10">
+            <button type="button" onClick={deleteNode} className="ml-auto inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-danger hover:bg-danger/10">
               <Icon name="trash" className="size-3.5" />
               {t.admin.editor.removeImage}
             </button>

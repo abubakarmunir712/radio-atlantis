@@ -14,16 +14,13 @@ export function PlayerBar({ stationName }: { stationName: string }) {
   const artist = data?.track?.artist || (data?.dj.live ? data.dj.name : t.nowPlaying.unknown);
 
   return (
-    <section
-      aria-label={t.player.label}
-      className="fixed inset-x-0 bottom-0 z-50 h-[var(--player-h)] border-t border-border bg-bg/90 backdrop-blur-md supports-[backdrop-filter]:bg-bg/75"
-    >
+    <section aria-label={t.player.label} className="fixed inset-x-0 bottom-0 z-50 h-[var(--player-h)] border-t-4 border-brand bg-panel text-on-panel">
       <div className="container-page flex h-full items-center gap-3">
-        <PlayButton />
-        <AlbumArt src={artOf(data)} alt="" size={44} className="rounded-md" />
+        <PlayButton onPanel />
+        <AlbumArt src={artOf(data)} alt="" size={44} className="border-2 border-on-panel" />
         <div className="min-w-0 flex-1" aria-live="polite" aria-atomic="true">
-          <p className="truncate text-sm font-semibold">{title}</p>
-          <p className="flex items-center gap-2 truncate text-xs text-muted">
+          <p className="truncate font-condensed text-sm font-semibold tracking-wide uppercase">{title}</p>
+          <p className="flex items-center gap-2 truncate text-xs text-panel-muted">
             {status === "playing" && (
               <span className="eq text-brand" aria-hidden="true">
                 <span />
@@ -31,15 +28,21 @@ export function PlayerBar({ stationName }: { stationName: string }) {
                 <span />
               </span>
             )}
-            {status === "error" ? <span className="text-red-400">{t.player.error}</span> : <span className="truncate">{artist}</span>}
+            {status === "error" ? <span className="text-red-300">{t.player.error}</span> : <span className="truncate">{artist}</span>}
           </p>
         </div>
-        <span className="hidden items-center gap-1.5 rounded-full border border-brand/50 px-2 py-0.5 text-[11px] font-bold tracking-wider text-brand uppercase sm:inline-flex">
-          <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
+        <span className="kicker hidden items-center gap-1.5 bg-brand px-2 py-1 text-brand-contrast sm:inline-flex">
+          <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
           {t.player.live}
         </span>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={toggleMute} className="grid size-10 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-fg" aria-label={muted ? t.player.unmute : t.player.mute} aria-pressed={muted}>
+          <button
+            type="button"
+            onClick={toggleMute}
+            className="grid size-10 place-items-center text-panel-muted hover:text-brand"
+            aria-label={muted ? t.player.unmute : t.player.mute}
+            aria-pressed={muted}
+          >
             <Icon name={muted || volume === 0 ? "mute" : "volume"} />
           </button>
           <input

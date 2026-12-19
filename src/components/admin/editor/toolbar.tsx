@@ -214,7 +214,7 @@ export function Toolbar({ editor, onUpload, onLibrary }: { editor: Editor; onUpl
             </button>
           )}
           {err && (
-            <span role="alert" className="text-xs text-red-400">
+            <span role="alert" className="text-xs text-danger">
               {err}
             </span>
           )}

@@ -4,6 +4,7 @@ import { fmt, t } from "@/i18n/dictionary";
 import { currentShow, nowInZone } from "@/lib/schedule";
 import { listShows } from "@/lib/queries/shows";
 import { getSettings } from "@/lib/settings";
+import { PageTitle } from "@/components/site/page-title";
 
 export const metadata: Metadata = {
   title: t.schedule.title,
@@ -19,40 +20,41 @@ export default function SchedulePage() {
 
   return (
     <div className="container-page py-10">
-      <h1 className="text-4xl font-bold">{t.schedule.title}</h1>
-      <p className="mt-2 text-muted">{fmt(t.schedule.timezoneNote, { tz: timezone })}</p>
+      <PageTitle title={t.schedule.title}>
+        <p>{fmt(t.schedule.timezoneNote, { tz: timezone })}</p>
+      </PageTitle>
 
       {shows.length === 0 ? (
-        <p className="card mt-8 p-10 text-center text-muted">{t.schedule.empty}</p>
+        <p className="border-2 border-dashed border-fg/50 p-10 text-center text-muted">{t.schedule.empty}</p>
       ) : (
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-7 lg:gap-2">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7 lg:gap-0 lg:border-2 lg:border-fg">
           {t.schedule.days.map((day, i) => {
             const list = shows.filter((s) => s.day === i);
             const isToday = i === now.day;
             return (
-              <section key={day} aria-labelledby={`day-${i}`} className={`card p-3 ${isToday ? "border-brand/60" : ""}`}>
-                <h2 id={`day-${i}`} className="mb-3 flex items-center justify-between text-sm font-bold">
+              <section key={day} aria-labelledby={`day-${i}`} className="border-2 border-fg bg-bg lg:border-0 lg:border-r-2 lg:last:border-r-0">
+                <h2 id={`day-${i}`} className={`kicker flex items-center justify-between px-3 py-2.5 ${isToday ? "bg-brand text-brand-contrast" : "bg-panel text-on-panel"}`}>
                   <span>
                     <span className="lg:hidden">{day}</span>
                     <span className="hidden lg:inline">{t.schedule.daysShort[i]}</span>
                   </span>
-                  {isToday && <span className="rounded-full bg-brand px-2 py-0.5 text-[10px] text-brand-contrast uppercase">{t.schedule.today}</span>}
+                  {isToday && <span className="border border-current px-1.5 text-[10px]">{t.schedule.today}</span>}
                 </h2>
                 {list.length === 0 ? (
-                  <p className="text-xs text-muted">{t.schedule.dayEmpty}</p>
+                  <p className="kicker p-3 text-muted">{t.schedule.dayEmpty}</p>
                 ) : (
-                  <ol className="space-y-2">
+                  <ol className="divide-y divide-fg/25">
                     {list.map((s) => {
                       const onAir = live?.id === s.id;
                       return (
-                        <li key={s.id} className={`rounded-lg p-2.5 ${onAir ? "bg-brand text-brand-contrast" : "bg-surface-2"}`} aria-current={onAir ? "true" : undefined}>
-                          <p className={`font-mono text-xs tabular-nums ${onAir ? "" : "text-muted"}`}>
+                        <li key={s.id} className={`p-3 ${onAir ? "bg-brand text-brand-contrast" : ""}`} aria-current={onAir ? "true" : undefined}>
+                          <p className={`kicker tabular-nums ${onAir ? "" : "text-muted"}`}>
                             <time>{s.startTime}</time>–<time>{s.endTime}</time>
-                            {onAir && <span className="ml-2 font-sans font-bold uppercase">· {t.schedule.onNow}</span>}
+                            {onAir && <span className="ml-2 font-bold">● {t.schedule.onNow}</span>}
                           </p>
-                          <p className="mt-0.5 text-sm leading-snug font-semibold">{s.name}</p>
+                          <p className="display mt-1 text-xl">{s.name}</p>
                           {s.dj && (
-                            <Link href={`/djs#${s.dj.slug}`} className={`text-xs hover:underline ${onAir ? "" : "text-muted"}`}>
+                            <Link href={`/djs#${s.dj.slug}`} className={`kicker hover:underline ${onAir ? "" : "text-brand-ink"}`}>
                               {fmt(t.schedule.hostedBy, { name: s.dj.name })}
                             </Link>
                           )}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getPublishedPage } from "@/lib/queries/pages";
 import { renderContent, toPlainText } from "@/lib/sanitize";
+import { PageTitle } from "@/components/site/page-title";
 
 export async function generateMetadata({ params }: PageProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -22,7 +23,7 @@ export default async function SimplePage({ params }: PageProps<"/[slug]">) {
   if (!page) notFound();
   return (
     <article className="container-page max-w-3xl py-12">
-      <h1 className="mb-8 text-4xl font-bold">{page.title}</h1>
+      <PageTitle title={page.title} />
       <div className="rt" dangerouslySetInnerHTML={{ __html: renderContent(page.contentHtml) }} />
     </article>
   );

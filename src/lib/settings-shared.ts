@@ -56,13 +56,21 @@ export const settingsSchema = z.object({
         return false;
       }
     }, "Unknown time zone"),
-  colorPrimary: hex.default("#ff3d6e"),
-  colorAccent: hex.default("#7c5cff"),
-  colorBackground: hex.default("#0b0b12"),
-  fontHeading: z.enum(FONT_KEYS).default("space-grotesk"),
-  fontBody: z.enum(FONT_KEYS).default("inter"),
+  // Radio Atlantis: logo cyan on cream "paper" with deep ink panels.
+  colorPrimary: hex.default("#04d8ec"),
+  colorAccent: hex.default("#0a6e7c"),
+  colorBackground: hex.default("#efe7d6"),
+  colorInk: hex.default("#13232b"),
+  fontHeading: z.enum(FONT_KEYS).default("anton"),
+  fontBody: z.enum(FONT_KEYS).default("archivo"),
   socials: socialsSchema.default({}),
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
-export const settingsUpdateSchema = settingsSchema.partial();
+// Partial update: every field optional and WITHOUT defaults, so fields that
+// aren't sent keep their stored value instead of being reset.
+export const settingsUpdateSchema = z.object(
+  Object.fromEntries(
+    Object.entries(settingsSchema.shape).map(([k, v]) => [k, (v instanceof z.ZodDefault ? v.unwrap() : v).optional()]),
+  ),
+) as unknown as z.ZodType<Partial<z.infer<typeof settingsSchema>>>;

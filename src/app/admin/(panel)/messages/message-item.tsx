@@ -53,7 +53,7 @@ export function MessageItem({ msg }: { msg: Msg }) {
             <button type="button" className="btn-ghost" disabled={busy} onClick={() => setRead(!msg.read)}>
               {msg.read ? m.markUnread : m.markRead}
             </button>
-            <button type="button" className="btn-ghost text-red-400" onClick={remove}>
+            <button type="button" className="btn-ghost text-danger" onClick={remove}>
               <Icon name="trash" className="size-4" />
               {t.common.delete}
             </button>

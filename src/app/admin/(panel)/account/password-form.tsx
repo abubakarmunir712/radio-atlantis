@@ -46,7 +46,7 @@ export function PasswordForm() {
         <input id="confirm" name="confirm" type="password" autoComplete="new-password" required className="input" />
       </Field>
       {error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}

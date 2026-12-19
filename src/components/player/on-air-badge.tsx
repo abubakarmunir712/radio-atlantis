@@ -4,13 +4,15 @@ import Link from "next/link";
 import { fmt, t } from "@/i18n/dictionary";
 import { useNowPlaying } from "./now-playing-context";
 
-export function OnAirBadge({ compact = false }: { compact?: boolean }) {
+/** "ON AIR: <DJ>" tag (cyan) vs an outlined "AUTODJ" tag. `onPanel` = used on a dark ink bar. */
+export function OnAirBadge({ compact = false, onPanel = false }: { compact?: boolean; onPanel?: boolean }) {
   const { data, loading } = useNowPlaying();
-  if (loading && !data) return <span className="inline-block h-8 w-24 animate-pulse rounded-full bg-surface-2" aria-hidden="true" />;
+  const base = "kicker inline-flex items-center gap-2 border-2 px-2.5 py-1 leading-none";
+  if (loading && !data) return <span className={`inline-block h-7 w-24 animate-pulse ${onPanel ? "bg-panel-border" : "bg-surface-2"}`} aria-hidden="true" />;
   if (!data?.dj.live) {
     return (
-      <span className="inline-flex items-center gap-2 rounded-full bg-surface-2 px-3 py-1 text-xs font-semibold text-muted">
-        <span className="size-2 rounded-full bg-muted" aria-hidden="true" />
+      <span className={`${base} ${onPanel ? "border-panel-muted text-panel-muted" : "border-fg/60 text-muted"}`}>
+        <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
         {t.nowPlaying.autoDj}
       </span>
     );
@@ -21,10 +23,10 @@ export function OnAirBadge({ compact = false }: { compact?: boolean }) {
     <>
       {photo && !compact ? (
         // eslint-disable-next-line @next/next/no-img-element -- may be an upstream URL
-        <img src={photo} alt={fmt(t.nowPlaying.djPhoto, { name })} width={24} height={24} className="size-6 rounded-full object-cover" />
+        <img src={photo} alt={fmt(t.nowPlaying.djPhoto, { name })} width={20} height={20} className="-my-0.5 size-5 rounded-full border border-brand-contrast object-cover" />
       ) : (
         <span className="relative flex size-2" aria-hidden="true">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-contrast opacity-75" />
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-contrast opacity-60" />
           <span className="relative inline-flex size-2 rounded-full bg-brand-contrast" />
         </span>
       )}
@@ -33,7 +35,7 @@ export function OnAirBadge({ compact = false }: { compact?: boolean }) {
       </span>
     </>
   );
-  const cls = "inline-flex items-center gap-2 rounded-full bg-brand py-1 pr-3 pl-1.5 text-xs font-semibold text-brand-contrast";
+  const cls = `${base} border-brand bg-brand text-brand-contrast`;
   return data.djProfile ? (
     <Link href={`/djs#${data.djProfile.slug}`} className={cls}>
       {inner}

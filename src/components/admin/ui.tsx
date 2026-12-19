@@ -39,7 +39,7 @@ export function Field({
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="mt-1 text-xs text-red-400" role="alert">
+        <p id={`${id}-error`} className="mt-1 text-xs text-danger" role="alert">
           {error}
         </p>
       ) : hint ? (
@@ -53,10 +53,10 @@ export function Field({
 
 export function StatusPill({ kind, children }: { kind: "draft" | "published" | "scheduled" | "muted"; children: React.ReactNode }) {
   const cls = {
-    draft: "bg-amber-500/15 text-amber-300",
-    published: "bg-emerald-500/15 text-emerald-300",
-    scheduled: "bg-sky-500/15 text-sky-300",
-    muted: "bg-surface-2 text-muted",
+    draft: "border-fg text-fg",
+    published: "border-fg bg-brand text-brand-contrast",
+    scheduled: "border-accent bg-accent text-accent-contrast",
+    muted: "border-border text-muted",
   }[kind];
-  return <span className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${cls}`}>{children}</span>;
+  return <span className={`kicker inline-block border-2 px-2 py-0.5 text-[10px] ${cls}`}>{children}</span>;
 }

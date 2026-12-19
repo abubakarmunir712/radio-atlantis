@@ -135,7 +135,7 @@ export function PageEditor({ id, initial }: { id: number | null; initial: PageFo
           </div>
         </details>
         {id && (
-          <button type="button" className="inline-flex items-center gap-1.5 text-sm text-red-400 hover:underline" onClick={remove}>
+          <button type="button" className="inline-flex items-center gap-1.5 text-sm text-danger hover:underline" onClick={remove}>
             <Icon name="trash" className="size-4" />
             {t.common.delete}
           </button>

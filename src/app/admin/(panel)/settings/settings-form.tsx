@@ -75,8 +75,8 @@ export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; env
               <MediaField id="s-favicon" aspect="aspect-square" value={s.faviconUrl ? { url: s.faviconUrl } : null} onChange={(m) => set("faviconUrl", m?.thumbUrl ?? "")} />
             </Field>
           </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {(["colorPrimary", "colorAccent", "colorBackground"] as const).map((k) => (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {(["colorPrimary", "colorAccent", "colorBackground", "colorInk"] as const).map((k) => (
               <Field key={k} id={`s-${k}`} label={t.admin.settings[k]} error={errors[k]}>
                 <div className="flex gap-2">
                   <input type="color" aria-label={t.admin.settings[k]} value={s[k]} onChange={(e) => set(k, e.target.value)} className="h-10 w-12 cursor-pointer rounded border border-border bg-bg" />

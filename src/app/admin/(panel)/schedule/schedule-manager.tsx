@@ -110,7 +110,7 @@ export function ScheduleManager({ shows, djs, timezone }: { shows: ShowRow[]; dj
                           >
                             <Icon name="copy" className="size-4" />
                           </button>
-                          <button type="button" className="rounded p-1 text-muted hover:bg-bg hover:text-red-400" aria-label={`${t.common.delete} ${show.name}`} onClick={() => remove(show)}>
+                          <button type="button" className="rounded p-1 text-muted hover:bg-bg hover:text-danger" aria-label={`${t.common.delete} ${show.name}`} onClick={() => remove(show)}>
                             <Icon name="trash" className="size-4" />
                           </button>
                         </div>
@@ -149,7 +149,7 @@ export function ScheduleManager({ shows, djs, timezone }: { shows: ShowRow[]; dj
             </div>
             {overnight && <p className="hint">{s.overnight}</p>}
             {clash.length > 0 && (
-              <p role="alert" className="rounded bg-amber-500/15 p-2 text-sm text-amber-200">
+              <p role="alert" className="border-2 border-fg bg-brand/25 p-2 text-sm text-fg">
                 {clash.map((c) => fmt(s.overlaps, { name: c.name })).join(" · ")}
               </p>
             )}

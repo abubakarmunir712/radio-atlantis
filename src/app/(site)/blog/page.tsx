@@ -5,6 +5,7 @@ import { fmt, t } from "@/i18n/dictionary";
 import { getTag, listPublishedPosts } from "@/lib/queries/posts";
 import { PostCard } from "@/components/site/post-card";
 import { Icon } from "@/components/icons";
+import { PageTitle } from "@/components/site/page-title";
 
 function parse(sp: Record<string, string | string[] | undefined>) {
   const page = Math.max(1, Math.min(10_000, Number(sp.page) || 1));
@@ -41,25 +42,24 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
 
   return (
     <div className="container-page py-10">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="text-4xl font-bold">{tagInfo ? fmt(t.blog.taggedWith, { tag: tagInfo.name }) : t.blog.title}</h1>
+      <PageTitle title={tagInfo ? fmt(t.blog.taggedWith, { tag: tagInfo.name }) : t.blog.title} kicker={tagInfo ? t.blog.title : undefined}>
+        <div className="flex flex-wrap items-center justify-between gap-4">
           {tagInfo ? (
-            <Link href="/blog" className="mt-2 inline-block text-sm text-muted hover:text-fg">
+            <Link href="/blog" className="kicker text-brand-ink hover:underline">
               ← {t.blog.clearTag}
             </Link>
           ) : (
-            <p className="mt-2 text-muted">{t.blog.description}</p>
+            <p>{t.blog.description}</p>
           )}
+          <a href="/feed.xml" className="kicker inline-flex items-center gap-1.5 text-fg hover:text-brand-ink">
+            <Icon name="rss" className="size-4" />
+            {t.blog.rss}
+          </a>
         </div>
-        <a href="/feed.xml" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg">
-          <Icon name="rss" className="size-4" />
-          {t.blog.rss}
-        </a>
-      </div>
+      </PageTitle>
 
       {posts.length === 0 ? (
-        <p className="card p-10 text-center text-muted">{tag ? t.blog.emptyTag : t.blog.empty}</p>
+        <p className="border-2 border-dashed border-fg/50 p-10 text-center text-muted">{tag ? t.blog.emptyTag : t.blog.empty}</p>
       ) : (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {posts.map((post, i) => (
@@ -69,7 +69,7 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
       )}
 
       {pages > 1 && (
-        <nav aria-label={t.blog.pagination} className="mt-10 flex items-center justify-between">
+        <nav aria-label={t.blog.pagination} className="mt-10 flex items-center justify-between border-t-2 border-fg pt-5">
           {page > 1 ? (
             <Link href={href(page - 1)} rel="prev" className="btn-ghost">
               ← {t.common.previous}
@@ -77,7 +77,7 @@ export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
           ) : (
             <span />
           )}
-          <span className="text-sm text-muted">{fmt(t.common.pageOf, { page, total: pages })}</span>
+          <span className="kicker text-muted">{fmt(t.common.pageOf, { page, total: pages })}</span>
           {page < pages ? (
             <Link href={href(page + 1)} rel="next" className="btn-ghost">
               {t.common.next} →

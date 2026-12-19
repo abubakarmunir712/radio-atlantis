@@ -8,38 +8,38 @@ export function PostArticle({ card, contentHtml }: { card: PostCard; contentHtml
   const updated = card.publishedAt && card.updatedAt.getTime() - card.publishedAt.getTime() > 24 * 3600 * 1000;
   return (
     <article className="container-page max-w-3xl py-10">
-      <Link href="/blog" className="text-sm text-muted hover:text-fg">
+      <Link href="/blog" className="kicker text-brand-ink hover:underline">
         ← {t.blog.backToBlog}
       </Link>
-      <header className="mt-6 mb-8">
-        <h1 className="text-3xl leading-tight font-bold sm:text-5xl">{card.title}</h1>
-        <p className="mt-4 flex flex-wrap gap-x-4 text-sm text-muted">
-          {card.publishedAt && (
-            <time dateTime={card.publishedAt.toISOString()}>{fmt(t.blog.publishedOn, { date: formatDate(card.publishedAt) })}</time>
-          )}
+      <header className="mt-6 mb-8 border-b-[6px] border-double border-fg pb-6">
+        <h1 className="display text-[clamp(2.75rem,8vw,5.5rem)]">{card.title}</h1>
+        <p className="kicker mt-5 flex flex-wrap gap-x-5 gap-y-1 text-muted">
+          {card.publishedAt && <time dateTime={card.publishedAt.toISOString()}>{fmt(t.blog.publishedOn, { date: formatDate(card.publishedAt) })}</time>}
           {updated && <time dateTime={card.updatedAt.toISOString()}>{fmt(t.blog.updatedOn, { date: formatDate(card.updatedAt) })}</time>}
         </p>
       </header>
       {card.cover && (
-        <Image
-          src={card.cover.url}
-          alt={card.cover.alt}
-          width={card.cover.width}
-          height={card.cover.height}
-          priority
-          sizes="(min-width: 768px) 768px, 100vw"
-          className="mb-10 w-full rounded-2xl"
-        />
+        <div className="frame mb-10">
+          <Image
+            src={card.cover.url}
+            alt={card.cover.alt}
+            width={card.cover.width}
+            height={card.cover.height}
+            priority
+            sizes="(min-width: 768px) 768px, 100vw"
+            className="frame-inner w-full"
+          />
+        </div>
       )}
       <div className="rt" dangerouslySetInnerHTML={{ __html: renderContent(contentHtml) }} />
       {card.tags.length > 0 && (
-        <footer className="mt-12 border-t border-border pt-6">
+        <footer className="mt-12 border-t-2 border-fg pt-6">
           <h2 className="sr-only">{t.blog.tags}</h2>
           <ul className="flex flex-wrap gap-2">
             {card.tags.map((tag) => (
-              <li key={tag.slug}>
-                <Link href={`/blog?tag=${tag.slug}`} className="rounded-full bg-surface-2 px-3 py-1 text-sm text-muted hover:text-fg">
-                  #{tag.name}
+              <li key={tag.slug || tag.name}>
+                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block border-2 border-fg px-3 py-1 hover:bg-fg hover:text-bg">
+                  {tag.name}
                 </Link>
               </li>
             ))}

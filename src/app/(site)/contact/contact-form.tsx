@@ -32,7 +32,7 @@ export function ContactForm() {
   if (state === "sent") {
     return (
       <div role="status" className="text-center">
-        <p className="text-lg font-semibold">{c.success}</p>
+        <p className="display text-4xl">{c.success}</p>
         <button type="button" className="btn-ghost mt-4" onClick={() => setState("idle")}>
           {c.send}
         </button>
@@ -47,7 +47,7 @@ export function ContactForm() {
       </label>
       <input id={`c-${name}`} name={name} className="input" aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `c-${name}-err` : undefined} {...props} />
       {errors[name] && (
-        <p id={`c-${name}-err`} className="mt-1 text-xs text-red-400">
+        <p id={`c-${name}-err`} className="mt-1 text-xs text-danger">
           {errors[name]}
         </p>
       )}
@@ -66,7 +66,7 @@ export function ContactForm() {
           {c.message}
         </label>
         <textarea id="c-message" name="message" required minLength={5} maxLength={5000} rows={6} className="input" aria-invalid={!!errors.message} />
-        {errors.message && <p className="mt-1 text-xs text-red-400">{errors.message}</p>}
+        {errors.message && <p className="mt-1 text-xs text-danger">{errors.message}</p>}
       </div>
       {/* Honeypot: hidden from people and assistive tech; bots tend to fill it. */}
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
@@ -74,7 +74,7 @@ export function ContactForm() {
         <input id="c-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       {error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}

@@ -33,7 +33,7 @@ export function MediaLibrary() {
           className="input pl-9"
         />
       </div>
-      {list.error && <p role="alert" className="text-sm text-red-400">{list.error}</p>}
+      {list.error && <p role="alert" className="text-sm text-danger">{list.error}</p>}
       <MediaGrid
         items={list.items}
         loading={list.loading}

@@ -202,7 +202,7 @@ export function PostEditor({ initial }: { initial: EditorInitial }) {
     <div className="grid gap-6 xl:grid-cols-[1fr_20rem]">
       <div className="min-w-0 space-y-4">
         {restore && (
-          <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+          <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg border border-2 border-fg bg-brand/25 p-3 text-sm">
             <span className="flex-1">{fmt(p.restoreAutosave, { time: formatDate(restore.at, { dateStyle: "medium", timeStyle: "short" }) })}</span>
             <button type="button" className="btn-ghost py-1" onClick={applyRestore}>
               {p.restore}
@@ -342,7 +342,7 @@ export function PostEditor({ initial }: { initial: EditorInitial }) {
         </details>
 
         {id && (
-          <button type="button" className="inline-flex items-center gap-1.5 text-sm text-red-400 hover:underline" onClick={remove}>
+          <button type="button" className="inline-flex items-center gap-1.5 text-sm text-danger hover:underline" onClick={remove}>
             <Icon name="trash" className="size-4" />
             {t.common.delete}
           </button>

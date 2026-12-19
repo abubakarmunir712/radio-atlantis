@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { t } from "@/i18n/dictionary";
 import { getSettings } from "@/lib/settings";
+import { PageTitle } from "@/components/site/page-title";
 import { ContactForm } from "./contact-form";
 
 export const metadata: Metadata = {
@@ -13,18 +14,21 @@ export default function ContactPage() {
   const { contactEmail } = getSettings();
   return (
     <div className="container-page max-w-2xl py-10">
-      <h1 className="text-4xl font-bold">{t.contact.title}</h1>
-      <p className="mt-2 text-muted">{t.contact.intro}</p>
-      {contactEmail && (
-        <p className="mt-2 text-sm text-muted">
-          {t.contact.emailUs}
-          <a href={`mailto:${contactEmail}`} className="text-brand underline">
-            {contactEmail}
-          </a>
-        </p>
-      )}
-      <div className="card mt-8 p-6">
-        <ContactForm />
+      <PageTitle title={t.contact.title}>
+        <p>{t.contact.intro}</p>
+        {contactEmail && (
+          <p className="mt-2 text-sm">
+            {t.contact.emailUs}
+            <a href={`mailto:${contactEmail}`} className="font-semibold text-brand-ink underline">
+              {contactEmail}
+            </a>
+          </p>
+        )}
+      </PageTitle>
+      <div className="frame">
+        <div className="frame-inner bg-bg p-5 sm:p-8">
+          <ContactForm />
+        </div>
       </div>
     </div>
   );

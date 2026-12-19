@@ -5,8 +5,8 @@ import type { PostCard as PostCardData } from "@/lib/queries/posts";
 
 export function PostCard({ post, priority = false, as: H = "h3" }: { post: PostCardData; priority?: boolean; as?: "h2" | "h3" }) {
   return (
-    <article className="card group flex flex-col overflow-hidden transition-colors hover:border-muted">
-      <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/9] overflow-hidden bg-surface-2" tabIndex={-1} aria-hidden="true">
+    <article className="group flex flex-col border-2 border-fg bg-bg transition-shadow hover:shadow-[6px_6px_0_var(--fg)]">
+      <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/10] overflow-hidden border-b-2 border-fg bg-brand" tabIndex={-1} aria-hidden="true">
         {post.cover ? (
           <Image
             src={post.cover.width > 800 ? post.cover.url : post.cover.thumbUrl}
@@ -14,30 +14,31 @@ export function PostCard({ post, priority = false, as: H = "h3" }: { post: PostC
             width={post.cover.width}
             height={post.cover.height}
             priority={priority}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="size-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
           />
         ) : (
-          <div className="size-full bg-gradient-to-br from-brand/30 to-accent/30" />
+          <div className="size-full bg-[repeating-radial-gradient(circle_at_50%_120%,transparent_0_14px,color-mix(in_oklab,var(--brand-contrast),transparent_85%)_14px_16px)]" />
         )}
       </Link>
       <div className="flex flex-1 flex-col p-4">
         {post.publishedAt && (
-          <time dateTime={post.publishedAt.toISOString()} className="text-xs text-muted">
+          <time dateTime={post.publishedAt.toISOString()} className="kicker text-muted">
             {formatDate(post.publishedAt)}
           </time>
         )}
-        <H className="mt-1 text-lg leading-snug font-bold">
-          <Link href={`/blog/${post.slug}`} className="hover:text-brand">
+        <H className="display mt-2 text-[1.75rem] leading-[0.95]">
+          <Link href={`/blog/${post.slug}`} className="hover:text-brand-ink">
             {post.title}
           </Link>
         </H>
-        {post.excerpt && <p className="mt-2 line-clamp-3 text-sm text-muted">{post.excerpt}</p>}
+        {post.excerpt && <p className="mt-3 line-clamp-3 text-sm text-muted">{post.excerpt}</p>}
         {post.tags.length > 0 && (
-          <ul className="mt-auto flex flex-wrap gap-1.5 pt-3">
+          <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
             {post.tags.map((tag) => (
               <li key={tag.slug}>
-                <Link href={`/blog?tag=${tag.slug}`} className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs text-muted hover:text-fg">
-                  #{tag.name}
+                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block border border-fg px-2 py-0.5 hover:bg-fg hover:text-bg">
+                  {tag.name}
                 </Link>
               </li>
             ))}

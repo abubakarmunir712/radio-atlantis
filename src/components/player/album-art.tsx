@@ -14,6 +14,7 @@ export function AlbumArt({
   className = "",
   priority = false,
   lazy = false,
+  fill = false,
 }: {
   src: string | null;
   alt: string;
@@ -21,6 +22,8 @@ export function AlbumArt({
   className?: string;
   priority?: boolean;
   lazy?: boolean;
+  /** Fill the parent instead of a fixed square. */
+  fill?: boolean;
 }) {
   // Covers can still be downloading server-side; retry a few times before giving up.
   const [err, setErr] = useState<{ src: string; tries: number } | null>(null);
@@ -36,8 +39,8 @@ export function AlbumArt({
   const url = src && tries > 0 ? `${src}${src.includes("?") ? "&" : "?"}try=${tries}` : src;
   return (
     <div
-      className={`relative shrink-0 overflow-hidden bg-gradient-to-br from-brand/40 to-accent/40 ${className}`}
-      style={{ width: size, height: size }}
+      className={`relative shrink-0 overflow-hidden bg-brand ${fill ? "size-full" : ""} ${className}`}
+      style={fill ? undefined : { width: size, height: size }}
     >
       {show ? (
         // eslint-disable-next-line @next/next/no-img-element -- upstream host is not known at build time
@@ -54,7 +57,7 @@ export function AlbumArt({
           className="size-full object-cover"
         />
       ) : (
-        <div className="grid size-full place-items-center text-fg/70" aria-hidden="true">
+        <div className="grid size-full place-items-center text-brand-contrast/80" aria-hidden="true">
           <Icon name="radio" className="size-1/2 max-h-24 max-w-24 min-w-4" />
         </div>
       )}

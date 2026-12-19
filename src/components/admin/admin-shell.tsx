@@ -80,7 +80,7 @@ export function AdminShell({
                       href={item.href}
                       aria-current={isActive(item.href) ? "page" : undefined}
                       className={`flex items-center gap-3 rounded-lg px-3 py-2 text-sm ${
-                        isActive(item.href) ? "bg-brand/15 font-semibold text-fg" : "text-muted hover:bg-surface-2 hover:text-fg"
+                        isActive(item.href) ? "bg-fg font-semibold text-bg" : "text-muted hover:bg-surface-2 hover:text-fg"
                       }`}
                     >
                       <Icon name={item.icon} className="size-4.5" />

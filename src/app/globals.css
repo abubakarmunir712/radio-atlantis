@@ -2,25 +2,33 @@
 
 /* Defaults; the root layout overrides these from Settings (see lib/theme.ts). */
 :root {
-  --brand: #ff3d6e;
-  --brand-contrast: #0b0b12;
-  --accent: #7c5cff;
+  --brand: #04d8ec;
+  --brand-contrast: #13232b;
+  --brand-ink: #0a6e7c;
+  --accent: #0a6e7c;
   --accent-contrast: #ffffff;
-  --bg: #0b0b12;
-  --fg: #f4f4f8;
-  --muted: #a9a9bc;
-  --font-heading: ui-sans-serif, system-ui, sans-serif;
+  --bg: #efe7d6;
+  --fg: #13232b;
+  --panel: #13232b;
+  --on-panel: #efe7d6;
+  --danger: #b42318;
+  --font-heading: Impact, "Arial Narrow", sans-serif;
   --font-body: ui-sans-serif, system-ui, sans-serif;
-  --surface: color-mix(in oklab, var(--bg), var(--fg) 6%);
-  --surface-2: color-mix(in oklab, var(--bg), var(--fg) 11%);
-  --border: color-mix(in oklab, var(--bg), var(--fg) 16%);
-  --player-h: 4.5rem;
-  color-scheme: dark;
+  --font-condensed: "Arial Narrow", sans-serif;
+  --muted: color-mix(in oklab, var(--fg) 70%, var(--bg));
+  --surface: color-mix(in oklab, var(--bg), var(--fg) 5%);
+  --surface-2: color-mix(in oklab, var(--bg), var(--fg) 10%);
+  --border: color-mix(in oklab, var(--bg), var(--fg) 22%);
+  --panel-muted: color-mix(in oklab, var(--on-panel) 68%, var(--panel));
+  --panel-border: color-mix(in oklab, var(--panel), var(--on-panel) 22%);
+  --player-h: 4.75rem;
+  color-scheme: light;
 }
 
 @theme inline {
   --color-brand: var(--brand);
   --color-brand-contrast: var(--brand-contrast);
+  --color-brand-ink: var(--brand-ink);
   --color-accent: var(--accent);
   --color-accent-contrast: var(--accent-contrast);
   --color-bg: var(--bg);
@@ -29,8 +37,20 @@
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --color-border: var(--border);
+  --color-danger: var(--danger);
+  --color-panel: var(--panel);
+  --color-on-panel: var(--on-panel);
+  --color-panel-muted: var(--panel-muted);
+  --color-panel-border: var(--panel-border);
   --font-sans: var(--font-body);
   --font-heading: var(--font-heading);
+  --font-condensed: var(--font-condensed);
+  /* Print-poster look: near-square corners everywhere (rounded-full stays round). */
+  --radius-sm: 1px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
 }
 
 html {
@@ -38,7 +58,9 @@ html {
 }
 
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  /* Subtle paper grain. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color: var(--fg);
   font-family: var(--font-body);
 }
@@ -49,16 +71,20 @@ h3,
 h4,
 .font-heading {
   font-family: var(--font-heading);
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.05;
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 3px solid var(--brand);
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--fg);
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--brand), transparent 60%);
+  background: var(--brand);
+  color: var(--brand-contrast);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -72,27 +98,75 @@ h4,
   }
 }
 
+/* ---------- Scrollbars ---------- */
+/* Chromium/Safari: chunky ink thumb on a paper track, like a printed rule. */
+::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface-2);
+  border-left: 2px solid var(--fg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fg);
+  border: 3px solid var(--surface-2);
+  border-left-width: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+::-webkit-scrollbar-corner {
+  background: var(--surface-2);
+}
+/* Inner scroll areas: slimmer, cyan thumb. */
+.scroll-brand::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-brand::-webkit-scrollbar-track {
+  background: transparent;
+  border: 0;
+}
+.scroll-brand::-webkit-scrollbar-thumb {
+  background: var(--fg);
+  border: 0;
+  border-radius: 0;
+}
+.scroll-brand::-webkit-scrollbar-thumb:hover {
+  background: var(--brand);
+}
+/* Firefox (only the standard properties; Chromium ignores ::-webkit-scrollbar if these are set). */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-color: var(--fg) var(--surface-2);
+  }
+  .scroll-brand {
+    scrollbar-width: thin;
+    scrollbar-color: var(--fg) transparent;
+  }
+}
+
 /* ---------- Reusable components ---------- */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 border-2 border-fg px-4 py-2 font-condensed text-sm font-semibold tracking-wider uppercase transition-[transform,box-shadow,background-color] disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-brand-contrast hover:brightness-110;
+  @apply btn bg-brand text-brand-contrast shadow-[3px_3px_0_var(--fg)] hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_var(--fg)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none;
 }
 @utility btn-ghost {
-  @apply btn border border-border text-fg hover:bg-surface-2;
+  @apply btn bg-transparent text-fg hover:bg-fg hover:text-bg;
 }
 @utility btn-danger {
-  @apply btn bg-red-600 text-white hover:bg-red-500;
+  @apply btn border-danger bg-danger text-white hover:brightness-110;
 }
 @utility card {
-  @apply rounded-2xl border border-border bg-surface;
+  @apply border-2 border-fg bg-surface;
 }
 @utility input {
-  @apply w-full rounded-lg border border-border bg-bg px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-brand focus:outline-none;
+  @apply w-full border-2 border-fg/50 bg-bg px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-fg focus:outline-none;
 }
 @utility label {
-  @apply mb-1 block text-sm font-medium;
+  @apply mb-1 block font-condensed text-xs font-semibold tracking-wider uppercase;
 }
 @utility hint {
   @apply mt-1 text-xs text-muted;
@@ -100,8 +174,27 @@ h4,
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
 }
+/* Small uppercase condensed label ("NOW PLAYING", dates, tags). */
+@utility kicker {
+  @apply font-condensed text-xs font-semibold tracking-[0.18em] uppercase;
+}
+/* Big poster heading. */
+@utility display {
+  @apply font-heading leading-[0.88] uppercase;
+}
+/* Double-ruled frame from the reference ("MOTOWN RECORDS" box). */
+@utility frame {
+  @apply border-4 border-fg p-1.5 sm:p-2;
+}
+@utility frame-inner {
+  @apply border-2 border-fg;
+}
+/* Section title with a heavy rule underneath. */
+@utility section-title {
+  @apply display mb-5 border-b-4 border-fg pb-2 text-3xl sm:text-4xl;
+}
 
-/* Equalizer bars used in the On Air badge and player. */
+/* Equalizer bars used in the player. */
 .eq {
   display: inline-flex;
   align-items: flex-end;
@@ -111,7 +204,6 @@ h4,
 .eq span {
   width: 3px;
   background: currentColor;
-  border-radius: 1px;
   animation: eq 1s ease-in-out infinite;
 }
 .eq span:nth-child(2) {
@@ -120,10 +212,6 @@ h4,
 .eq span:nth-child(3) {
   animation-delay: -0.7s;
 }
-.eq.paused span {
-  animation-play-state: paused;
-  height: 40%;
-}
 @keyframes eq {
   0%,
   100% {
@@ -131,6 +219,58 @@ h4,
   }
   50% {
     height: 100%;
+  }
+}
+
+/* ---------- Vinyl record ---------- */
+.vinyl {
+  position: relative;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle, transparent 0 31%, rgb(255 255 255 / 0.05) 31.5% 32%, transparent 32.5%),
+    repeating-radial-gradient(circle, #121212 0 1px, #1d1d1d 1.5px 3px),
+    #111;
+  box-shadow:
+    0 0 0 2px var(--fg),
+    6px 8px 0 rgb(0 0 0 / 0.18);
+}
+/* Light sheen across the grooves. */
+.vinyl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(from 30deg, transparent 0 8%, rgb(255 255 255 / 0.12) 12%, transparent 18% 50%, rgb(255 255 255 / 0.08) 58%, transparent 64%);
+  pointer-events: none;
+  z-index: 2;
+}
+.vinyl-label {
+  position: absolute;
+  inset: 30%;
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px #0b0b0b;
+}
+/* Spindle hole. */
+.vinyl::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4.5%;
+  height: 4.5%;
+  translate: -50% -50%;
+  border-radius: 9999px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5);
+  z-index: 3;
+}
+.vinyl-spin {
+  animation: vinyl-spin 2.2s linear infinite;
+}
+@keyframes vinyl-spin {
+  to {
+    rotate: 360deg;
   }
 }
 
@@ -144,19 +284,21 @@ h4,
   margin-top: 1.1em;
 }
 .rt h2 {
-  font-size: 1.6rem;
-  line-height: 1.25;
-  font-weight: 700;
-  margin-top: 1.8em;
+  font-size: 2rem;
+  text-transform: uppercase;
+  margin-top: 1.6em;
 }
 .rt h3 {
-  font-size: 1.25rem;
-  line-height: 1.3;
+  font-size: 1.15rem;
+  font-family: var(--font-condensed);
   font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   margin-top: 1.5em;
 }
 .rt a {
-  color: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -175,22 +317,23 @@ h4,
   margin: 0;
 }
 .rt blockquote {
-  border-left: 3px solid var(--brand);
-  padding-left: 1em;
-  color: var(--muted);
-  font-style: italic;
+  border-left: 6px solid var(--brand);
+  padding: 0.25em 0 0.25em 1em;
+  font-family: var(--font-condensed);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  text-transform: uppercase;
 }
 .rt code {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
   background: var(--surface-2);
-  border-radius: 4px;
   padding: 0.1em 0.35em;
 }
 .rt pre {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: var(--panel);
+  color: var(--on-panel);
+  border: 2px solid var(--fg);
   padding: 1em;
   overflow-x: auto;
   font-size: 0.9rem;
@@ -202,7 +345,7 @@ h4,
 }
 .rt hr {
   border: 0;
-  border-top: 1px solid var(--border);
+  border-top: 4px double var(--fg);
   margin: 2em 0;
 }
 .rt table {
@@ -214,28 +357,35 @@ h4,
 }
 .rt th,
 .rt td {
-  border: 1px solid var(--border);
+  border: 2px solid var(--fg);
   padding: 0.5em 0.75em;
   text-align: left;
   vertical-align: top;
   min-width: 4em;
 }
 .rt th {
-  background: var(--surface-2);
+  background: var(--panel);
+  color: var(--on-panel);
+  font-family: var(--font-condensed);
   font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 .rt figure {
   margin-left: auto;
   margin-right: auto;
 }
 .rt figure img {
-  border-radius: 12px;
+  border: 2px solid var(--fg);
   width: 100%;
   height: auto;
 }
 .rt figcaption {
   margin-top: 0.5em;
-  font-size: 0.875rem;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--muted);
   text-align: center;
 }
@@ -280,7 +430,7 @@ h4,
 .rt .rt-embed {
   position: relative;
   aspect-ratio: 16 / 9;
-  border-radius: 12px;
+  border: 2px solid var(--fg);
   overflow: hidden;
   background: #000;
 }
