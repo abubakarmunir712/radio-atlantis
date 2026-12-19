@@ -1,4 +1,4 @@
-# Radio Station Website
+# Radio Atlantis — website & CMS
 
 Public website + CMS for an internet radio station whose audio runs on SonicPanel (Shoutcast/Icecast) on a separate server. This app is only the frontend and admin panel; it never touches the audio server's controls.
 
@@ -97,7 +97,7 @@ npm ci && npm run build
 npm i -g pm2 && pm2 start ecosystem.config.cjs && pm2 save && pm2 startup
 sudo cp deploy/nginx.conf /etc/nginx/sites-available/radio   # edit server_name / cert paths
 sudo ln -s /etc/nginx/sites-available/radio /etc/nginx/sites-enabled/
-sudo certbot --nginx -d radio.example.com && sudo nginx -t && sudo systemctl reload nginx
+sudo certbot --nginx -d radio-atlantis.nl && sudo nginx -t && sudo systemctl reload nginx
 ```
 
 `ecosystem.config.cjs` starts `.next/standalone/server.js` and loads `.env` via `--env-file`. **Update:** `git pull && npm ci && npm run build && pm2 restart radio-site`.

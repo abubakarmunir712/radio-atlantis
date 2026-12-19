@@ -27,7 +27,7 @@ export function SiteHeader({ stationName, logoUrl, nav }: { stationName: string;
       <div className="container-page flex h-16 items-center gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2 font-heading text-lg font-bold">
           {logoUrl ? (
-            <Image src={logoUrl} alt={stationName} width={140} height={40} className="h-9 w-auto max-w-[140px] object-contain" priority />
+            <Image src={logoUrl} alt={stationName} width={240} height={63} className="h-11 w-auto max-w-[170px] object-contain sm:h-13 sm:max-w-[240px]" priority />
           ) : (
             <>
               <span className="grid size-8 place-items-center rounded-lg bg-brand text-brand-contrast" aria-hidden="true">

@@ -11,13 +11,12 @@ const httpUrl = z
   .refine((v) => v === "" || /^https?:\/\/[^\s"'<>]+$/i.test(v), "Must be an http(s) URL")
   .default("");
 
-// Local upload URL (/uploads/...) or an absolute https URL.
+// Local upload (/uploads/...), bundled brand asset (/brand/...) or an absolute https URL.
 const imageUrl = z
   .string()
   .trim()
   .max(500)
-  .refine((v) => v === "" || /^\/uploads\/[\w/.-]+$/.test(v) || /^https:\/\/[^\s"'<>]+$/i.test(v), "Invalid image URL")
-  .default("");
+  .refine((v) => v === "" || /^\/(uploads|brand)\/[\w/.-]+$/.test(v) || /^https:\/\/[^\s"'<>]+$/i.test(v), "Invalid image URL");
 
 export const SOCIAL_KEYS = [
   "facebook",
@@ -36,10 +35,10 @@ export const socialsSchema = z
   .partial();
 
 export const settingsSchema = z.object({
-  stationName: z.string().trim().min(1).max(80).default("Radio Station"),
+  stationName: z.string().trim().min(1).max(80).default("Radio Atlantis"),
   tagline: z.string().trim().max(160).default("Your music, live 24/7"),
-  logoUrl: imageUrl,
-  faviconUrl: imageUrl,
+  logoUrl: imageUrl.default("/brand/radio-atlantis-logo.webp"),
+  faviconUrl: imageUrl.default(""),
   streamUrl: httpUrl,
   contactEmail: z.union([z.literal(""), z.email().max(200)]).default(""),
   footerText: z.string().trim().max(500).default(""),
