@@ -291,3 +291,33 @@ h4,
   height: 100%;
   border: 0;
 }
+
+/* ---------- Editor (Tiptap) ---------- */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--muted);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.ProseMirror .rt-selected img,
+.ProseMirror .ProseMirror-selectednode.rt-embed,
+.ProseMirror div[data-embed].ProseMirror-selectednode {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+.ProseMirror .rt-embed iframe {
+  pointer-events: none;
+}
+.ProseMirror .selectedCell {
+  background: color-mix(in oklab, var(--brand), transparent 85%);
+}
+.ProseMirror figure {
+  cursor: grab;
+}
+.ProseMirror figure input {
+  cursor: text;
+}
+.ProseMirror-gapcursor::after {
+  border-top-color: var(--fg);
+}

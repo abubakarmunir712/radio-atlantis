@@ -76,7 +76,9 @@ const base: sanitizeHtml.IOptions = {
 
 /** Sanitize editor HTML before storing it. */
 export function sanitizeContent(html: string): string {
-  return sanitizeHtml(html, base).trim();
+  return sanitizeHtml(html, base)
+    .replace(/<p>(?:\s|<br \/>)*<\/p>/g, "")
+    .trim();
 }
 
 const renderOptions: sanitizeHtml.IOptions = {
@@ -112,7 +114,8 @@ export function renderContent(html: string): string {
 
 /** Plain-text version for excerpts, meta descriptions and RSS. */
 export function toPlainText(html: string, max = 300): string {
-  const text = sanitizeHtml(html, { allowedTags: [], allowedAttributes: {} })
+  const spaced = html.replace(/<\/(?:p|h2|h3|li|figcaption|blockquote|pre|td|th)>|<br\s*\/?>/gi, "$& ");
+  const text = sanitizeHtml(spaced, { allowedTags: [], allowedAttributes: {} })
     .replace(/&nbsp;/g, " ")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")

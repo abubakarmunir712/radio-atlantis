@@ -303,6 +303,7 @@ export const t = {
       uploading: "Uploading {pct}%",
       uploadFailed: "Upload failed: {error}",
       apply: "Apply",
+      words: "{n} words",
     },
     media: {
       title: "Media library",
