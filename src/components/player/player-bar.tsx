@@ -19,7 +19,7 @@ export function PlayerBar({ stationName }: { stationName: string }) {
         <PlayButton onPanel />
         <AlbumArt src={artOf(data)} alt="" size={44} className="border-(length:--bw) border-on-panel" />
         <div className="min-w-0 flex-1" aria-live="polite" aria-atomic="true">
-          <p className="truncate font-condensed text-sm font-semibold tracking-wide uppercase">{title}</p>
+          <p className="truncate font-condensed text-sm font-semibold">{title}</p>
           <p className="flex items-center gap-2 truncate text-xs text-panel-muted">
             {status === "playing" && (
               <span className="eq text-brand-on-panel" aria-hidden="true">

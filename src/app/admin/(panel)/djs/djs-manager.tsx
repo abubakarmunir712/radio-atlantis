@@ -95,10 +95,10 @@ export function DjsManager({ djs }: { djs: DjRow[] }) {
           {order.map((dj, i) => (
             <li key={dj.id} className="flex items-center gap-3 p-3">
               <div className="flex flex-col">
-                <button type="button" className="rounded p-0.5 text-muted hover:text-fg disabled:opacity-30" disabled={i === 0} aria-label={`${d.moveUp}: ${dj.name}`} onClick={() => move(i, -1)}>
+                <button type="button" className="rounded-full p-0.5 text-muted hover:text-fg disabled:opacity-30" disabled={i === 0} aria-label={`${d.moveUp}: ${dj.name}`} onClick={() => move(i, -1)}>
                   <Icon name="chevronUp" className="size-4" />
                 </button>
-                <button type="button" className="rounded p-0.5 text-muted hover:text-fg disabled:opacity-30" disabled={i === order.length - 1} aria-label={`${d.moveDown}: ${dj.name}`} onClick={() => move(i, 1)}>
+                <button type="button" className="rounded-full p-0.5 text-muted hover:text-fg disabled:opacity-30" disabled={i === order.length - 1} aria-label={`${d.moveDown}: ${dj.name}`} onClick={() => move(i, 1)}>
                   <Icon name="chevronDown" className="size-4" />
                 </button>
               </div>
@@ -114,7 +114,7 @@ export function DjsManager({ djs }: { djs: DjRow[] }) {
               <button type="button" className="btn-ghost py-1" onClick={() => setEditing({ ...dj })}>
                 {t.common.edit}
               </button>
-              <button type="button" className="rounded p-2 text-muted hover:text-danger" aria-label={`${t.common.delete} ${dj.name}`} onClick={() => remove(dj)}>
+              <button type="button" className="rounded-full p-2 text-muted hover:text-danger" aria-label={`${t.common.delete} ${dj.name}`} onClick={() => remove(dj)}>
                 <Icon name="trash" className="size-4" />
               </button>
             </li>

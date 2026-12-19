@@ -37,7 +37,7 @@ export function PostCard({ post, priority = false, as: H = "h3" }: { post: PostC
           <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
             {post.tags.map((tag) => (
               <li key={tag.slug}>
-                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block border border-line px-2 py-0.5 hover:bg-fg hover:text-bg">
+                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block rounded-full bg-surface-2 px-3 py-1 transition-colors hover:bg-fg hover:text-bg">
                   {tag.name}
                 </Link>
               </li>

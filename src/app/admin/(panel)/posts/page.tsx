@@ -87,7 +87,7 @@ export default async function PostsPage({ searchParams }: PageProps<"/admin/post
       ) : (
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b border-border text-left text-xs text-muted uppercase">
+            <thead className="border-b border-border text-left text-xs font-semibold text-muted">
               <tr>
                 <th className="px-4 py-3 font-medium">{p.colTitle}</th>
                 <th className="px-4 py-3 font-medium">{p.colStatus}</th>

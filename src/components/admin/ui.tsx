@@ -53,10 +53,10 @@ export function Field({
 
 export function StatusPill({ kind, children }: { kind: "draft" | "published" | "scheduled" | "muted"; children: React.ReactNode }) {
   const cls = {
-    draft: "border-fg text-fg",
-    published: "border-fg bg-brand text-brand-contrast",
-    scheduled: "border-accent bg-accent text-accent-contrast",
-    muted: "border-border text-muted",
+    draft: "bg-surface-2 text-fg",
+    published: "bg-brand text-brand-contrast",
+    scheduled: "bg-accent text-accent-contrast",
+    muted: "bg-surface-2 text-muted",
   }[kind];
-  return <span className={`kicker inline-block border-2 px-2 py-0.5 text-[10px] ${cls}`}>{children}</span>;
+  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${cls}`}>{children}</span>;
 }

@@ -202,7 +202,7 @@ export function PostEditor({ initial }: { initial: EditorInitial }) {
     <div className="grid gap-6 xl:grid-cols-[1fr_20rem]">
       <div className="min-w-0 space-y-4">
         {restore && (
-          <div role="status" className="flex flex-wrap items-center gap-3 rounded-lg border border-2 border-fg bg-brand/25 p-3 text-sm">
+          <div role="status" className="flex flex-wrap items-center gap-3 rounded-xl bg-brand/15 p-3 text-sm">
             <span className="flex-1">{fmt(p.restoreAutosave, { time: formatDate(restore.at, { dateStyle: "medium", timeStyle: "short" }) })}</span>
             <button type="button" className="btn-ghost py-1" onClick={applyRestore}>
               {p.restore}

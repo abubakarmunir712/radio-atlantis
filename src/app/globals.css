@@ -48,7 +48,7 @@
   --display-weight: 800;
   --display-leading: 1;
   --display-tracking: -0.04em;
-  --kicker-tracking: 0.06em;
+  --kicker-tracking: 0.01em;
   --block: radial-gradient(circle at 50% 100%, var(--brand) 0 48%, transparent 48.5%), var(--surface);
   --block-rings: transparent;
   --portrait-ring: #ffffff;
@@ -191,7 +191,7 @@
 
 /* ---------- Reusable components ---------- */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 border-(length:--bw) border-line px-4 py-2 font-condensed text-sm font-semibold tracking-wider uppercase transition-[transform,box-shadow,background-color,color] disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 border-(length:--bw) border-line px-4 py-2 font-condensed text-sm font-semibold transition-[transform,box-shadow,background-color,color] disabled:cursor-not-allowed disabled:opacity-60;
   border-radius: var(--r-btn);
 }
 @utility btn-primary {
@@ -210,7 +210,7 @@
   @apply w-full rounded-lg border-(length:--bw) border-line bg-card px-3 py-2 text-sm text-fg placeholder:text-muted focus:border-brand focus:outline-none;
 }
 @utility label {
-  @apply mb-1 block font-condensed text-xs font-semibold tracking-wider uppercase;
+  @apply mb-1 block font-condensed text-sm font-semibold;
 }
 @utility hint {
   @apply mt-1 text-xs text-muted;
@@ -218,9 +218,10 @@
 @utility container-page {
   @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
 }
-/* Small uppercase label ("NOW PLAYING", dates, tags). */
+/* Small label ("Now playing", dates, tags). */
 @utility kicker {
-  @apply font-condensed text-xs font-semibold uppercase;
+  @apply font-condensed font-semibold;
+  font-size: 0.8rem;
   letter-spacing: var(--kicker-tracking);
 }
 /* Big display heading. */
@@ -231,14 +232,13 @@
   letter-spacing: var(--display-tracking);
   text-transform: var(--case);
 }
-/* Framed panel. */
+/* Framed panel: a soft rounded card (frame is just the wrapper). */
 @utility frame {
-  @apply border-(length:--bw-heavy) border-line p-1.5 sm:p-2;
   border-radius: var(--r-lg);
 }
 @utility frame-inner {
-  @apply border-(length:--bw) border-line;
-  border-radius: calc(var(--r-lg) - 2px);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
 }
 @utility section-title {
   @apply display mb-5 border-b-(length:--bw-heavy) border-line pb-2 text-3xl sm:text-4xl;
@@ -301,7 +301,6 @@
   }
 }
 .site > header .kicker {
-  text-transform: none;
   letter-spacing: 0;
   font-size: 0.9rem;
 }
@@ -342,11 +341,6 @@
 }
 .site .deck {
   box-shadow: var(--shadow-lg);
-}
-.site .kicker {
-  text-transform: none;
-  letter-spacing: 0.01em;
-  font-size: 0.8rem;
 }
 .site .section-title {
   border-bottom: 0;
@@ -457,11 +451,8 @@
   margin-top: 1.6em;
 }
 .rt h3 {
-  font-size: 1.15rem;
-  font-family: var(--font-condensed);
+  font-size: 1.25rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   margin-top: 1.5em;
 }
 .rt a {
@@ -485,7 +476,8 @@
   margin: 0;
 }
 .rt blockquote {
-  border-left: max(3px, var(--bw-heavy)) solid var(--brand);
+  border-left: 4px solid var(--brand);
+  border-radius: 2px;
   padding: 0.25em 0 0.25em 1em;
   font-family: var(--font-heading);
   font-size: 1.35rem;
@@ -496,13 +488,14 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.9em;
   background: var(--surface-2);
-  padding: 0.1em 0.35em;
+  padding: 0.1em 0.4em;
+  border-radius: 6px;
 }
 .rt pre {
   background: var(--panel);
   color: var(--on-panel);
-  border: var(--bw) solid var(--line);
-  padding: 1em;
+  border-radius: var(--r);
+  padding: 1em 1.25em;
   overflow-x: auto;
   font-size: 0.9rem;
   line-height: 1.6;
@@ -513,7 +506,7 @@
 }
 .rt hr {
   border: 0;
-  border-top: var(--title-rule);
+  border-top: 1px solid var(--line);
   margin: 2em 0;
 }
 .rt table {
@@ -522,29 +515,26 @@
   font-size: 0.95rem;
   display: block;
   overflow-x: auto;
+  border-radius: var(--r);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .rt th,
 .rt td {
-  border: var(--bw) solid var(--line);
+  border-bottom: 1px solid var(--line);
   padding: 0.5em 0.75em;
   text-align: left;
   vertical-align: top;
   min-width: 4em;
 }
 .rt th {
-  background: var(--panel);
-  color: var(--on-panel);
-  font-family: var(--font-condensed);
+  background: var(--surface);
   font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 .rt figure {
   margin-left: auto;
   margin-right: auto;
 }
 .rt figure img {
-  border: var(--bw) solid var(--line);
   border-radius: var(--r);
   width: 100%;
   height: auto;
@@ -552,9 +542,7 @@
 .rt figcaption {
   margin-top: 0.5em;
   font-family: var(--font-condensed);
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.85rem;
   color: var(--muted);
   text-align: center;
 }
@@ -599,7 +587,7 @@
 .rt .rt-embed {
   position: relative;
   aspect-ratio: 16 / 9;
-  border: var(--bw) solid var(--line);
+  border-radius: var(--r);
   overflow: hidden;
   background: #000;
 }

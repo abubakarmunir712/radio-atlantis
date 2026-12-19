@@ -36,9 +36,9 @@ export function MediaGrid({
               aria-label={m.alt || m.originalName}
             >
               <Image src={m.thumbUrl} alt="" width={400} height={Math.round((400 * m.height) / Math.max(m.width, 1))} className="size-full object-cover" />
-              {m.mime === "image/gif" && <span className="absolute top-1.5 left-1.5 rounded bg-black/70 px-1.5 text-[10px] font-bold text-white">GIF</span>}
+              {m.mime === "image/gif" && <span className="absolute top-1.5 left-1.5 rounded-full bg-black/70 px-1.5 text-[10px] font-bold text-white">GIF</span>}
               {!m.alt && (
-                <span className="absolute right-1.5 bottom-1.5 rounded bg-amber-500/90 px-1.5 text-[10px] font-bold text-black" title={t.admin.editor.altMissing}>
+                <span className="absolute right-1.5 bottom-1.5 rounded-full bg-amber-500/90 px-1.5 text-[10px] font-bold text-black" title={t.admin.editor.altMissing}>
                   ALT
                 </span>
               )}

@@ -49,7 +49,7 @@ export function AdminShell({
 
   return (
     <ToastProvider>
-      <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
+      <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
         <header className="sticky top-0 z-40 flex items-center justify-between border-b border-border bg-bg/95 px-4 py-3 backdrop-blur lg:hidden">
           <span className="font-heading font-bold">{stationName}</span>
           <button

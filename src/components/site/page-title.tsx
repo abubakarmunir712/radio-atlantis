@@ -1,4 +1,4 @@
-/** Poster-style page heading: kicker, huge condensed title, heavy double rule. */
+/** Page heading: kicker, big display title and intro text. */
 export function PageTitle({ title, kicker, children }: { title: string; kicker?: string; children?: React.ReactNode }) {
   return (
     <header className="mb-10 title-rule pb-5">

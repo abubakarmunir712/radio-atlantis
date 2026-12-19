@@ -42,7 +42,7 @@ export function PostArticle({ card, contentHtml }: { card: PostCard; contentHtml
           <ul className="flex flex-wrap gap-2">
             {card.tags.map((tag) => (
               <li key={tag.slug || tag.name}>
-                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block border-(length:--bw) border-line px-3 py-1 hover:bg-fg hover:text-bg">
+                <Link href={`/blog?tag=${tag.slug}`} className="kicker inline-block rounded-full bg-surface-2 px-3.5 py-1.5 transition-colors hover:bg-fg hover:text-bg">
                   {tag.name}
                 </Link>
               </li>

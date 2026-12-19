@@ -79,7 +79,7 @@ export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; env
             {(["colorPrimary", "colorAccent", "colorBackground", "colorInk"] as const).map((k) => (
               <Field key={k} id={`s-${k}`} label={t.admin.settings[k]} error={errors[k]}>
                 <div className="flex gap-2">
-                  <input type="color" aria-label={t.admin.settings[k]} value={s[k]} onChange={(e) => set(k, e.target.value)} className="h-10 w-12 cursor-pointer rounded border border-border bg-bg" />
+                  <input type="color" aria-label={t.admin.settings[k]} value={s[k]} onChange={(e) => set(k, e.target.value)} className="h-10 w-12 cursor-pointer rounded-full border border-border bg-bg" />
                   <input id={`s-${k}`} value={s[k]} onChange={(e) => set(k, e.target.value)} pattern="#[0-9a-fA-F]{6}" className="input font-mono" />
                 </div>
               </Field>

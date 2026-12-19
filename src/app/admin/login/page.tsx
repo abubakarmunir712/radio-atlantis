@@ -25,7 +25,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/admin/logi
         <p className="text-sm text-muted">{s.stationName}</p>
         <h1 className="mb-6 text-2xl font-bold">{t.admin.login.title}</h1>
         {n === 0 ? (
-          <p role="alert" className="rounded-lg border-2 border-fg bg-brand/25 p-3 text-sm text-fg">
+          <p role="alert" className="rounded-xl bg-brand/15 p-3 text-sm text-fg">
             {t.admin.login.noAdmin}
           </p>
         ) : (

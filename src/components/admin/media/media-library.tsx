@@ -126,7 +126,7 @@ function MediaDetails({
       {media && (
         <div className="grid gap-6 md:grid-cols-[1fr_20rem]">
           <div className="grid place-items-center rounded-lg bg-bg p-2">
-            <Image src={media.url} alt={media.alt} width={media.width} height={media.height} className="max-h-[60dvh] w-auto rounded object-contain" />
+            <Image src={media.url} alt={media.alt} width={media.width} height={media.height} className="max-h-[60dvh] w-auto rounded-lg object-contain" />
           </div>
           <div className="space-y-4">
             <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">

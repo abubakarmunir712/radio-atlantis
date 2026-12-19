@@ -40,7 +40,7 @@ export default function DjsPage() {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={fmt(t.djs.socials, { name: dj.name, network: t.socials[k] })}
-                          className="kicker inline-block border-(length:--bw) border-line px-2.5 py-1 hover:bg-fg hover:text-bg"
+                          className="kicker inline-block rounded-full bg-surface-2 px-3 py-1 transition-colors hover:bg-fg hover:text-bg"
                         >
                           {t.socials[k]}
                         </a>

@@ -30,7 +30,7 @@ function Btn({
       disabled={disabled}
       onMouseDown={(ev) => ev.preventDefault()} // keep the editor selection
       onClick={onClick}
-      className={`grid h-8 min-w-8 place-items-center rounded px-1.5 text-sm transition-colors disabled:opacity-40 ${
+      className={`grid h-8 min-w-8 place-items-center rounded-full px-1.5 text-sm transition-colors disabled:opacity-40 ${
         active ? "bg-brand/20 text-fg" : "text-muted hover:bg-surface-2 hover:text-fg"
       }`}
     >
@@ -102,7 +102,7 @@ export function Toolbar({ editor, onUpload, onLibrary }: { editor: Editor; onUpl
             if (v === "p") chain().setParagraph().run();
             else chain().toggleHeading({ level: v === "h2" ? 2 : 3 }).run();
           }}
-          className="h-8 rounded bg-surface-2 px-2 text-sm"
+          className="h-8 rounded-full bg-surface-2 px-2 text-sm"
         >
           <option value="p">{e.paragraph}</option>
           <option value="h2">{e.h2}</option>
@@ -181,7 +181,7 @@ export function Toolbar({ editor, onUpload, onLibrary }: { editor: Editor; onUpl
             [e.delCol, () => chain().deleteColumn().run()],
             [e.delTable, () => chain().deleteTable().run()],
           ].map(([label, fn]) => (
-            <button key={label as string} type="button" onMouseDown={(ev) => ev.preventDefault()} onClick={fn as () => void} className="rounded px-2 py-1 text-muted hover:bg-surface-2 hover:text-fg">
+            <button key={label as string} type="button" onMouseDown={(ev) => ev.preventDefault()} onClick={fn as () => void} className="rounded-full px-2 py-1 text-muted hover:bg-surface-2 hover:text-fg">
               {label as string}
             </button>
           ))}

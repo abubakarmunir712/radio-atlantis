@@ -98,19 +98,19 @@ export function ScheduleManager({ shows, djs, timezone }: { shows: ShowRow[]; dj
                           {show.djName && <p className="truncate text-xs text-muted">{show.djName}</p>}
                         </div>
                         <div className="flex shrink-0 gap-1">
-                          <button type="button" className="rounded p-1 text-muted hover:bg-bg hover:text-fg" aria-label={`${t.common.edit} ${show.name}`} onClick={() => setEditing({ ...show })}>
+                          <button type="button" className="rounded-full p-1 text-muted hover:bg-bg hover:text-fg" aria-label={`${t.common.edit} ${show.name}`} onClick={() => setEditing({ ...show })}>
                             <Icon name="pen" className="size-4" />
                           </button>
                           <button
                             type="button"
-                            className="rounded p-1 text-muted hover:bg-bg hover:text-fg"
+                            className="rounded-full p-1 text-muted hover:bg-bg hover:text-fg"
                             aria-label={`${s.duplicate} ${show.name}`}
                             title={s.duplicate}
                             onClick={() => setEditing({ ...show, id: undefined, day: (show.day + 1) % 7 })}
                           >
                             <Icon name="copy" className="size-4" />
                           </button>
-                          <button type="button" className="rounded p-1 text-muted hover:bg-bg hover:text-danger" aria-label={`${t.common.delete} ${show.name}`} onClick={() => remove(show)}>
+                          <button type="button" className="rounded-full p-1 text-muted hover:bg-bg hover:text-danger" aria-label={`${t.common.delete} ${show.name}`} onClick={() => remove(show)}>
                             <Icon name="trash" className="size-4" />
                           </button>
                         </div>
@@ -149,7 +149,7 @@ export function ScheduleManager({ shows, djs, timezone }: { shows: ShowRow[]; dj
             </div>
             {overnight && <p className="hint">{s.overnight}</p>}
             {clash.length > 0 && (
-              <p role="alert" className="border-2 border-fg bg-brand/25 p-2 text-sm text-fg">
+              <p role="alert" className="rounded-xl bg-brand/15 p-3 text-sm text-fg">
                 {clash.map((c) => fmt(s.overlaps, { name: c.name })).join(" · ")}
               </p>
             )}

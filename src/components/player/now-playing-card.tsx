@@ -41,7 +41,7 @@ export function NowPlayingCard({ stationName, initial }: { stationName: string; 
           ) : (
             <>
               <p className="display text-[clamp(2.2rem,5.5vw,4rem)] break-words">{title}</p>
-              <p className="mt-3 font-condensed text-lg font-semibold tracking-wide text-muted uppercase">
+              <p className="mt-3 font-condensed text-lg font-semibold text-muted">
                 {track?.artist || (data?.dj.live ? data.dj.name : t.nowPlaying.autoDjLong)}
               </p>
             </>

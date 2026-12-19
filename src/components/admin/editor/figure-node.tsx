@@ -147,7 +147,7 @@ function FigureView({ node, updateAttributes, deleteNode, selected, editor }: No
           </div>
         )}
         {!a.alt && !uploading && (
-          <span className="absolute top-2 left-2 rounded bg-amber-500 px-2 py-0.5 text-xs font-semibold text-black">{t.admin.editor.altMissing}</span>
+          <span className="absolute top-2 left-2 rounded-full bg-amber-500 px-2 py-0.5 text-xs font-semibold text-black">{t.admin.editor.altMissing}</span>
         )}
       </div>
       {a.caption && !selected && <figcaption>{a.caption}</figcaption>}
@@ -171,7 +171,7 @@ function FigureView({ node, updateAttributes, deleteNode, selected, editor }: No
                   aria-pressed={a.align === al}
                   title={alignLabel[al]}
                   onClick={() => updateAttributes({ align: al })}
-                  className={`rounded px-2 py-1 text-xs ${a.align === al ? "bg-brand text-brand-contrast" : "bg-surface-2"}`}
+                  className={`rounded-full px-2 py-1 text-xs ${a.align === al ? "bg-brand text-brand-contrast" : "bg-surface-2"}`}
                 >
                   {alignLabel[al]}
                 </button>
@@ -184,13 +184,13 @@ function FigureView({ node, updateAttributes, deleteNode, selected, editor }: No
                   type="button"
                   aria-pressed={a.size === s.v}
                   onClick={() => updateAttributes({ size: s.v })}
-                  className={`rounded px-2 py-1 text-xs ${a.size === s.v ? "bg-brand text-brand-contrast" : "bg-surface-2"}`}
+                  className={`rounded-full px-2 py-1 text-xs ${a.size === s.v ? "bg-brand text-brand-contrast" : "bg-surface-2"}`}
                 >
                   {s.label}
                 </button>
               ))}
             </div>
-            <button type="button" onClick={deleteNode} className="ml-auto inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-danger hover:bg-danger/10">
+            <button type="button" onClick={deleteNode} className="ml-auto inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs text-danger hover:bg-danger/10">
               <Icon name="trash" className="size-3.5" />
               {t.admin.editor.removeImage}
             </button>

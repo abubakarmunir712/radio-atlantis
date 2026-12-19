@@ -20,7 +20,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <div className="site flex min-h-dvh flex-col pb-[var(--player-h)]">
       <a
         href="#main"
-        className="kicker sr-only z-[60] border-(length:--bw) border-line bg-brand px-4 py-2 text-brand-contrast focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        className="kicker sr-only z-[60] rounded-full bg-brand px-4 py-2 text-brand-contrast focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
       >
         {t.common.skipToContent}
       </a>

@@ -15,7 +15,7 @@ export function LiveStatusCard() {
         <OnAirBadge />
       </div>
       {loading && !data ? (
-        <div className="h-20 animate-pulse rounded bg-surface-2" />
+        <div className="h-20 animate-pulse rounded-xl bg-surface-2" />
       ) : !data?.ok ? (
         <p role="status" className="rounded-lg bg-red-500/10 p-3 text-sm text-danger">
           {t.admin.dashboard.upstreamDown}
