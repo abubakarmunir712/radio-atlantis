@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Icon } from "@/components/icons";
 import { OnAirBadge } from "@/components/player/on-air-badge";
 import { t } from "@/i18n/dictionary";
@@ -55,30 +56,98 @@ export function SiteHeader({ stationName, logoUrl, nav }: { stationName: string;
         </div>
         <button
           type="button"
-          className="ml-auto grid size-10 place-items-center border-(length:--bw) border-on-panel/60 hover:border-brand hover:text-brand-on-panel sm:ml-0 md:hidden"
+          className="ml-auto grid size-11 place-items-center rounded-full transition-colors hover:bg-on-panel/10 hover:text-brand-on-panel sm:ml-0 md:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
-          onClick={() => setOpen((o) => !o)}
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
         >
-          <Icon name={open ? "x" : "menu"} />
-          <span className="sr-only">{open ? t.common.closeMenu : t.common.menu}</span>
+          <Icon name="menu" />
+          <span className="sr-only">{t.common.menu}</span>
         </button>
       </div>
-      <nav id="mobile-nav" aria-label={t.nav.main} className={`${open ? "block" : "hidden"} border-t-(length:--bw) border-panel-border md:hidden`}>
-        <ul className="container-page py-2">
-          {nav.map((item) => (
+      {open && (
+        <MobileMenu
+          nav={nav}
+          isActive={isActive}
+          stationName={stationName}
+          logoUrl={logoUrl}
+          onClose={() => setOpen(false)}
+        />
+      )}
+    </header>
+  );
+}
+
+/**
+ * Full-screen mobile menu. Rendered into <body> so it covers the whole page
+ * in every design (the header itself may be a floating pill).
+ */
+function MobileMenu({
+  nav,
+  isActive,
+  stationName,
+  logoUrl,
+  onClose,
+}: {
+  nav: NavItem[];
+  isActive: (href: string) => boolean;
+  stationName: string;
+  logoUrl: string;
+  onClose: () => void;
+}) {
+  const firstLink = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    // Lock background scroll, close on Escape, move focus into the menu.
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", onKey);
+    firstLink.current?.focus();
+    return () => {
+      document.body.style.overflow = prev;
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <div id="mobile-nav" role="dialog" aria-modal="true" aria-label={t.nav.main} className="mobile-menu fixed inset-0 z-[90] flex flex-col overflow-y-auto bg-panel text-on-panel md:hidden">
+      <div className="container-page flex h-16 shrink-0 items-center justify-between">
+        <Link href="/" onClick={onClose} className="flex items-center">
+          {logoUrl ? (
+            <Image src={logoUrl} alt={stationName} width={240} height={63} className="h-10 w-auto max-w-[170px] object-contain" />
+          ) : (
+            <span className="display text-2xl text-brand-on-panel">{stationName}</span>
+          )}
+        </Link>
+        <button type="button" onClick={onClose} className="grid size-11 place-items-center rounded-full transition-colors hover:bg-on-panel/10 hover:text-brand-on-panel">
+          <Icon name="x" />
+          <span className="sr-only">{t.common.closeMenu}</span>
+        </button>
+      </div>
+      <nav aria-label={t.nav.main} className="container-page flex-1 py-6">
+        <ul>
+          {nav.map((item, i) => (
             <li key={item.href} className="border-b border-panel-border last:border-0">
               <Link
+                ref={i === 0 ? firstLink : undefined}
                 href={item.href}
+                onClick={onClose}
                 aria-current={isActive(item.href) ? "page" : undefined}
-                className={`display block py-3 text-2xl ${isActive(item.href) ? "text-brand-on-panel" : "text-on-panel"}`}
+                className={`display flex items-center justify-between py-4 text-4xl ${isActive(item.href) ? "text-brand-on-panel" : "text-on-panel"}`}
               >
                 {item.label}
+                <Icon name="chevronRight" className="size-6 opacity-50" />
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-    </header>
+      <div className="container-page pb-[calc(var(--player-h)+2rem)]">
+        <OnAirBadge onPanel />
+      </div>
+    </div>,
+    document.body,
   );
 }
