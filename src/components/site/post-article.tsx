@@ -19,17 +19,21 @@ export function PostArticle({ card, contentHtml }: { card: PostCard; contentHtml
         </p>
       </header>
       {card.cover && (
-        <div className="frame mb-10">
-          <Image
-            src={card.cover.url}
-            alt={card.cover.alt}
-            width={card.cover.width}
-            height={card.cover.height}
-            priority
-            sizes="(min-width: 768px) 768px, 100vw"
-            className="frame-inner w-full"
-          />
-        </div>
+        <figure className="mb-10">
+          <div className="frame">
+            <Image
+              src={card.cover.url}
+              alt={card.cover.alt}
+              width={card.cover.width}
+              height={card.cover.height}
+              priority
+              sizes="(min-width: 768px) 768px, 100vw"
+              className="frame-inner w-full"
+            />
+          </div>
+          {/* The media caption holds the photo credit (required for CC BY images). */}
+          {card.cover.caption && <figcaption className="kicker mt-2 text-center text-muted normal-case">{card.cover.caption}</figcaption>}
+        </figure>
       )}
       <div className="rt" dangerouslySetInnerHTML={{ __html: renderContent(contentHtml) }} />
       {card.tags.length > 0 && (

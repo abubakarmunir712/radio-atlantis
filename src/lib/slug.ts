@@ -3,6 +3,7 @@ export function slugify(input: string, max = 80): string {
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
     .toLowerCase()
+    .replace(/['’]/g, "") // "one's" -> "ones", not "one-s"
     .replace(/&/g, " and ")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
