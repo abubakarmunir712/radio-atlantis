@@ -70,7 +70,7 @@ All variables are documented in [`.env.example`](.env.example). The important on
 
 - **Poster**: retro record poster with a working turntable.
 - **Sketch**: brutalist hand-drawn style with marker type, a taped polaroid, a setlist and a ticket stub.
-- **Future**: sci-fi HUD with a signal core, telemetry readouts and a terminal log.
+- **Breeze**: round and airy, with a floating pill nav and player, a spinning play badge, a ribbon ticker and an accordion history.
 
 While logged in as admin, a **Design** button on the public site previews them in your browser only. Choose the live design in **Admin → Settings → Design**. Each design lives in `src/components/home/<name>-home.tsx` plus its `[data-preset]` section in `src/app/globals.css`, and the list is in `src/lib/presets.ts`.
 

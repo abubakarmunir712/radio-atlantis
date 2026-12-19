@@ -6,12 +6,12 @@ import { siteUrl } from "@/lib/env";
 import { resolveLook } from "@/lib/look";
 import { getNowPlayingFast } from "@/lib/now-playing";
 import { JsonLd } from "@/components/site/json-ld";
-import { FutureHome } from "@/components/home/future-home";
+import { BreezeHome } from "@/components/home/breeze-home";
 import { PosterHome } from "@/components/home/poster-home";
 import { SketchHome } from "@/components/home/sketch-home";
 import type { HomeData } from "@/components/home/types";
 
-const LAYOUTS = { poster: PosterHome, sketch: SketchHome, future: FutureHome };
+const LAYOUTS = { poster: PosterHome, sketch: SketchHome, breeze: BreezeHome };
 
 export default async function HomePage() {
   const s = getSettings();

@@ -94,7 +94,6 @@ export function themeCss(l: Look): string {
     "--font-body": fontStack(l.fontBody),
     "--font-condensed": fontStack(preset.fonts.condensed),
     "--font-hand": fontStack("caveat"),
-    "--font-mono": fontStack("jetbrains-mono"),
     "color-scheme": lightBg ? "light" : "dark",
   };
   return `:root{${Object.entries(vars)

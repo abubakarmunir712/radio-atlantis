@@ -100,41 +100,41 @@
   --sb-radius: 999px;
 }
 
-/* Future: sci-fi HUD. Hairline cyan, clipped corners, glow, grid space and scanlines. */
-[data-preset="future"] {
+/* Breeze: round and airy. Pills, generous radii, soft shadows, lots of white space. */
+[data-preset="breeze"] {
   --bw: 1px;
   --bw-heavy: 1px;
-  --bw-accent: 1px;
-  --r-sm: 0;
-  --r: 0;
-  --r-lg: 0;
-  --r-btn: 0;
-  --line: color-mix(in oklab, var(--brand) 34%, transparent);
-  --line-soft: color-mix(in oklab, var(--brand) 14%, transparent);
-  --card: color-mix(in oklab, #0b2430 55%, transparent);
-  --surface: color-mix(in oklab, var(--bg), var(--brand) 6%);
-  --surface-2: color-mix(in oklab, var(--bg), var(--brand) 11%);
-  --shadow-sm: 0 0 0 1px color-mix(in oklab, var(--brand) 55%, transparent), 0 0 18px color-mix(in oklab, var(--brand) 35%, transparent);
-  --shadow-sm-hover: 0 0 0 1px var(--brand), 0 0 30px color-mix(in oklab, var(--brand) 60%, transparent);
-  --shadow-lg: 0 0 0 1px var(--line), 0 0 60px -10px color-mix(in oklab, var(--brand) 40%, transparent);
-  --shadow-brand: 0 0 0 1px var(--brand), 0 0 40px color-mix(in oklab, var(--brand) 45%, transparent);
-  --case: uppercase;
+  --bw-accent: 0px;
+  --r-sm: 10px;
+  --r: 18px;
+  --r-lg: 28px;
+  --r-btn: 999px;
+  --line: color-mix(in oklab, var(--fg) 10%, transparent);
+  --line-soft: color-mix(in oklab, var(--fg) 6%, transparent);
+  --card: #ffffff;
+  --surface: color-mix(in oklab, var(--bg), var(--fg) 4%);
+  --surface-2: color-mix(in oklab, var(--bg), var(--fg) 7%);
+  --shadow-sm: 0 1px 2px rgb(16 24 32 / 0.04), 0 8px 24px -10px rgb(16 24 32 / 0.18);
+  --shadow-sm-hover: 0 2px 4px rgb(16 24 32 / 0.06), 0 14px 32px -12px rgb(16 24 32 / 0.25);
+  --shadow-lg: 0 2px 6px rgb(16 24 32 / 0.05), 0 30px 60px -28px rgb(16 24 32 / 0.35);
+  --shadow-brand: 0 0 0 3px var(--brand);
+  --case: none;
   --display-weight: 800;
   --display-leading: 1;
-  --display-tracking: 0.04em;
-  --kicker-tracking: 0.22em;
-  --block: radial-gradient(circle at 50% 50%, color-mix(in oklab, var(--brand) 40%, transparent), transparent 70%), color-mix(in oklab, var(--brand) 6%, transparent);
-  --block-rings: color-mix(in oklab, var(--brand) 18%, transparent);
-  --portrait-ring: var(--brand);
-  --title-rule: 1px solid var(--line);
-  --texture: linear-gradient(color-mix(in oklab, var(--brand) 7%, transparent) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, color-mix(in oklab, var(--brand) 7%, transparent) 1px, transparent 1px) 0 0 / 44px 44px, radial-gradient(1200px 700px at 80% -10%, color-mix(in oklab, var(--brand) 14%, transparent), transparent 60%), radial-gradient(900px 600px at -10% 30%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 60%);
-  --vinyl-shadow: 0 0 0 1px var(--brand), 0 0 50px color-mix(in oklab, var(--brand) 40%, transparent);
-  --ray-width: 2px;
-  --ray-opacity: 0.8;
-  --sb-size: 8px;
-  --sb-thumb: color-mix(in oklab, var(--brand) 60%, transparent);
+  --display-tracking: -0.04em;
+  --kicker-tracking: 0.06em;
+  --block: radial-gradient(circle at 50% 100%, var(--brand) 0 48%, transparent 48.5%), var(--surface);
+  --block-rings: transparent;
+  --portrait-ring: #ffffff;
+  --title-rule: 0 solid transparent;
+  --texture: radial-gradient(900px 500px at 90% -10%, color-mix(in oklab, var(--brand) 14%, transparent), transparent 60%), radial-gradient(700px 500px at -10% 40%, color-mix(in oklab, var(--brand) 8%, transparent), transparent 60%);
+  --vinyl-shadow: 0 20px 50px -20px rgb(0 0 0 / 0.5);
+  --ray-width: 3px;
+  --ray-opacity: 0.6;
+  --sb-size: 10px;
+  --sb-thumb: color-mix(in oklab, var(--fg) 25%, transparent);
   --sb-track: transparent;
-  --sb-radius: 0;
+  --sb-radius: 999px;
 }
 
 @theme inline {
@@ -440,178 +440,104 @@
   border-width: 3px;
 }
 
-/* ===================== Future design ===================== */
-.fx-mono {
-  font-family: var(--font-mono);
+/* ===================== Breeze design ===================== */
+.bz-spin {
+  animation: vinyl-spin 18s linear infinite;
 }
-.fx-cut {
-  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
-}
-.fx-panel {
-  position: relative;
-  background:
-    linear-gradient(135deg, var(--brand) 0 11px, transparent 11px) top left / 22px 22px no-repeat,
-    linear-gradient(315deg, var(--brand) 0 11px, transparent 11px) bottom right / 22px 22px no-repeat,
-    var(--card);
-  border: 1px solid var(--line);
-  backdrop-filter: blur(8px);
-}
-.fx-brackets {
-  background:
-    linear-gradient(var(--brand), var(--brand)) top left / 26px 2px no-repeat,
-    linear-gradient(var(--brand), var(--brand)) top left / 2px 26px no-repeat,
-    linear-gradient(var(--brand), var(--brand)) top right / 26px 2px no-repeat,
-    linear-gradient(var(--brand), var(--brand)) top right / 2px 26px no-repeat,
-    linear-gradient(var(--brand), var(--brand)) bottom left / 26px 2px no-repeat,
-    linear-gradient(var(--brand), var(--brand)) bottom left / 2px 26px no-repeat,
-    linear-gradient(var(--brand), var(--brand)) bottom right / 26px 2px no-repeat,
-    linear-gradient(var(--brand), var(--brand)) bottom right / 2px 26px no-repeat;
-}
-.fx-glitch {
-  position: relative;
-  color: var(--fg);
-  text-shadow: 0 0 18px color-mix(in oklab, var(--brand) 55%, transparent);
-}
-.fx-glitch::before,
-.fx-glitch::after {
-  content: attr(data-text);
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.fx-glitch::before {
-  color: var(--brand);
-  mix-blend-mode: screen;
-  animation: fx-glitch-a 3.2s steps(1) infinite;
-}
-.fx-glitch::after {
-  color: var(--accent);
-  mix-blend-mode: screen;
-  animation: fx-glitch-b 3.2s steps(1) infinite;
-}
-@keyframes fx-glitch-a {
-  0%, 86%, 100% { clip-path: inset(0 0 100% 0); translate: 0; }
-  88% { clip-path: inset(12% 0 58% 0); translate: -4px 0; }
-  92% { clip-path: inset(62% 0 8% 0); translate: 3px 0; }
-}
-@keyframes fx-glitch-b {
-  0%, 89%, 100% { clip-path: inset(0 0 100% 0); translate: 0; }
-  90% { clip-path: inset(40% 0 30% 0); translate: 4px 0; }
-  94% { clip-path: inset(5% 0 80% 0); translate: -3px 0; }
-}
-.fx-transmit {
-  background: var(--brand);
-  color: var(--brand-contrast);
-  transition: filter 0.2s, transform 0.2s;
-}
-.fx-transmit:hover {
-  filter: brightness(1.15);
-  transform: translateY(-1px);
-}
-.fx-transmit[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--accent-contrast);
-}
-.fx-cursor {
-  display: inline-block;
-  width: 0.6em;
-  height: 1em;
-  margin-left: 0.25em;
-  vertical-align: -0.15em;
-  background: var(--brand);
-  animation: fx-blink 1s steps(1) infinite;
-}
-@keyframes fx-blink {
-  50% { opacity: 0; }
-}
-.fx-spin-slow {
-  animation: vinyl-spin 40s linear infinite;
-}
-.fx-spin-rev {
-  animation: vinyl-spin 24s linear infinite reverse;
-}
-.fx-core.is-playing .fx-spin-slow {
-  animation-duration: 10s;
-}
-.fx-core.is-playing .fx-spin-rev {
+.bz-spin.is-playing {
   animation-duration: 6s;
 }
-.fx-sweep {
-  opacity: 0;
-  background: conic-gradient(from 0deg, transparent 0 75%, color-mix(in oklab, var(--brand) 45%, transparent) 100%);
-  transition: opacity 0.5s;
+.bz-chip {
+  animation: bz-float 6s ease-in-out infinite;
 }
-.fx-core.is-playing .fx-sweep {
-  opacity: 1;
-  animation: vinyl-spin 3s linear infinite;
+.bz-chip:nth-of-type(2) {
+  animation-delay: -2s;
 }
-.fx-scan {
-  background: linear-gradient(to bottom, transparent 0 45%, color-mix(in oklab, var(--brand) 30%, transparent) 50%, transparent 55%);
-  background-size: 100% 220%;
-  animation: fx-scan 3.5s linear infinite;
-  mix-blend-mode: screen;
+.bz-chip:nth-of-type(3) {
+  animation-delay: -4s;
 }
-@keyframes fx-scan {
-  from { background-position: 0 -110%; }
-  to { background-position: 0 110%; }
+@keyframes bz-float {
+  50% {
+    translate: 0 -6px;
+  }
 }
-.fx-floor {
-  position: absolute;
-  left: -50%;
-  right: -50%;
-  bottom: -10%;
-  height: 55%;
-  background:
-    linear-gradient(color-mix(in oklab, var(--brand) 35%, transparent) 1px, transparent 1px) 0 0 / 60px 60px,
-    linear-gradient(90deg, color-mix(in oklab, var(--brand) 35%, transparent) 1px, transparent 1px) 0 0 / 60px 60px;
-  transform: perspective(500px) rotateX(68deg);
-  transform-origin: bottom;
-  -webkit-mask: linear-gradient(to top, #000 10%, transparent 85%);
-  mask: linear-gradient(to top, #000 10%, transparent 85%);
-  animation: fx-floor 4s linear infinite;
-  opacity: 0.7;
+/* Soft cyan marker behind a word. */
+.bz-mark {
+  background: linear-gradient(transparent 58%, color-mix(in oklab, var(--brand) 65%, transparent) 58% 92%, transparent 92%);
+  border-radius: 6px;
+  padding: 0 0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
-@keyframes fx-floor {
-  to { background-position: 0 60px, 0 0; }
-}
-.fx-holo {
-  transition: transform 0.25s, box-shadow 0.25s;
-}
-.fx-holo:hover {
-  transform: translateY(-3px);
-}
-/* Faint CRT scanlines over the whole page. */
-[data-preset="future"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  pointer-events: none;
-  background: repeating-linear-gradient(to bottom, rgb(255 255 255 / 0.025) 0 1px, transparent 1px 3px);
-}
-/* Site-wide future styling for every page. */
-[data-preset="future"] .site .rounded-xl,
-[data-preset="future"] .site .frame-inner,
-[data-preset="future"] .site .btn {
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-}
-[data-preset="future"] .site .frame {
+/* Floating white pill header. */
+[data-preset="breeze"] .site > header {
+  --panel: var(--card);
+  --on-panel: var(--fg);
+  --brand-on-panel: var(--brand-ink);
+  --panel-muted: var(--muted);
+  --panel-border: var(--line);
+  top: 0.75rem;
+  margin: 0.75rem 0.75rem 0;
   border: 0;
-  padding: 0;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
 }
-[data-preset="future"] .site .title-rule h1,
-[data-preset="future"] .site > footer .display {
-  text-shadow: 0 0 22px color-mix(in oklab, var(--brand) 50%, transparent);
+@media (min-width: 1200px) {
+  [data-preset="breeze"] .site > header {
+    margin-inline: auto;
+    max-width: 72rem;
+  }
 }
-[data-preset="future"] .site > header,
-[data-preset="future"] .site > footer,
-[data-preset="future"] .site > section[aria-label] {
-  border-color: var(--brand);
-  box-shadow: 0 0 24px -6px color-mix(in oklab, var(--brand) 60%, transparent);
+[data-preset="breeze"] .site > header .kicker {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.9rem;
 }
-[data-preset="future"] .site > header .kicker,
-[data-preset="future"] .site > footer .kicker {
-  font-family: var(--font-mono);
+[data-preset="breeze"] .site > header nav a[aria-current="page"] {
+  border-color: transparent;
+  background: var(--fg);
+  color: var(--bg);
+  border-radius: 999px;
+}
+/* Floating dark pill player. */
+[data-preset="breeze"] .site {
+  padding-bottom: calc(var(--player-h) + 1.5rem);
+}
+[data-preset="breeze"] .site > section[aria-label] {
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+}
+@media (min-width: 1200px) {
+  [data-preset="breeze"] .site > section[aria-label] {
+    left: 50%;
+    right: auto;
+    width: 72rem;
+    translate: -50% 0;
+  }
+}
+[data-preset="breeze"] .site > footer {
+  margin: 5rem 0.75rem 0;
+  border: 0;
+  border-radius: 40px;
+}
+[data-preset="breeze"] .site .rounded-xl {
+  box-shadow: var(--shadow-sm);
+  border-color: transparent;
+}
+[data-preset="breeze"] .site .kicker {
+  text-transform: none;
+  letter-spacing: 0.01em;
+  font-size: 0.8rem;
+}
+[data-preset="breeze"] .site .section-title {
+  border-bottom: 0;
+}
+[data-preset="breeze"] .btn {
+  border-width: 2px;
 }
 
 /* Hero bits */

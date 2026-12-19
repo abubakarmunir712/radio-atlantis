@@ -31,7 +31,7 @@ export function PlayerBar({ stationName }: { stationName: string }) {
             {status === "error" ? <span className="text-red-300">{t.player.error}</span> : <span className="truncate">{artist}</span>}
           </p>
         </div>
-        <span className="kicker hidden items-center gap-1.5 bg-brand px-2 py-1 text-brand-contrast sm:inline-flex">
+        <span className="kicker hidden items-center gap-1.5 rounded-(--r-btn) bg-brand px-2.5 py-1 text-brand-contrast sm:inline-flex">
           <span className="size-1.5 rounded-full bg-current" aria-hidden="true" />
           {t.player.live}
         </span>

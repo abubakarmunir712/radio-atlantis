@@ -5,7 +5,7 @@ import type { FontKey } from "./fonts-list";
 // per-design styling in globals.css for every other page.
 // Shared by server and client (no imports with side effects).
 
-export const PRESET_KEYS = ["poster", "sketch", "future"] as const;
+export const PRESET_KEYS = ["poster", "sketch", "breeze"] as const;
 export type PresetKey = (typeof PRESET_KEYS)[number];
 
 export type Preset = {
@@ -32,12 +32,12 @@ export const PRESETS: Record<PresetKey, Preset> = {
     panel: "#111111",
     fonts: { heading: "permanent-marker", body: "space-mono", condensed: "space-mono" },
   },
-  future: {
-    label: "Future",
-    description: "Sci-fi HUD: grid space, glowing telemetry, clipped panels, signal core.",
-    colors: { primary: "#04d8ec", accent: "#ff3b6b", background: "#02070b", ink: "#d8f6fa" },
-    panel: "#010407",
-    fonts: { heading: "orbitron", body: "exo-2", condensed: "jetbrains-mono" },
+  breeze: {
+    label: "Breeze",
+    description: "Round and airy: pill shapes, soft shadows, big friendly type, floating player.",
+    colors: { primary: "#04d8ec", accent: "#0a6e7c", background: "#f6f4ef", ink: "#15181c" },
+    panel: "#15181c",
+    fonts: { heading: "urbanist", body: "inter", condensed: "urbanist" },
   },
 };
 
