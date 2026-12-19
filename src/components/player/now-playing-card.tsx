@@ -14,7 +14,7 @@ export function NowPlayingCard({ stationName, initial }: { stationName: string; 
   const title = track?.title || stationName;
 
   return (
-    <section aria-labelledby="np-heading" className="grid border-2 border-fg md:grid-cols-[minmax(0,22rem)_1fr]">
+    <section aria-labelledby="np-heading" className="grid grid-cols-1 border-2 border-fg md:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
       <div className="relative grid place-items-center overflow-hidden border-b-2 border-fg bg-brand p-6 sm:p-8 md:border-r-2 md:border-b-0">
         {/* Concentric rings echo the record behind it. */}
         <div className="pointer-events-none absolute inset-0 bg-[repeating-radial-gradient(circle_at_50%_50%,transparent_0_22px,color-mix(in_oklab,var(--brand-contrast),transparent_88%)_22px_24px)]" aria-hidden="true" />

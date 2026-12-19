@@ -53,12 +53,12 @@ export default async function HomePage() {
               </p>
             </div>
 
-            <div className="relative grid gap-10 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[1.1fr_1fr] lg:items-center lg:gap-6 lg:py-14">
+            <div className="relative grid grid-cols-1 gap-10 px-5 py-8 sm:px-8 sm:py-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-6 lg:py-14">
               <div className="relative z-10">
                 <h1 id="hero-title" className="display text-[clamp(4.25rem,13vw,10.5rem)] leading-[0.82] break-words">
                   {s.heroTitle}
                 </h1>
-                <div className="mt-8 grid gap-6 border-t-2 border-fg pt-6">
+                <div className="mt-8 grid grid-cols-1 gap-6 border-t-2 border-fg pt-6">
                   <HeroListen />
                   <p className="max-w-md text-base text-muted sm:text-lg">{s.heroText}</p>
                 </div>
@@ -89,7 +89,7 @@ export default async function HomePage() {
         <NowPlayingCard stationName={s.stationName} initial={np} />
       </div>
 
-      <div className="container-page mt-12 grid gap-10 lg:grid-cols-[1fr_22rem]">
+      <div className="container-page mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <TrackHistory initial={np} />
 
         <section aria-labelledby="on-now" className="self-start border-2 border-fg bg-panel p-6 text-on-panel">

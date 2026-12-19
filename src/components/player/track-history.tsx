@@ -10,7 +10,7 @@ export function TrackHistory({ initial }: { initial?: NowPlayingPayload | null }
   const items = data?.history ?? [];
 
   return (
-    <section aria-labelledby="history-heading" className="flex flex-col">
+    <section aria-labelledby="history-heading" className="flex min-w-0 flex-col">
       <h2 id="history-heading" className="section-title">
         {t.nowPlaying.history}
       </h2>
