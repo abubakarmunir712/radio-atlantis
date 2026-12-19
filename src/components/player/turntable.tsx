@@ -19,7 +19,7 @@ export function Turntable({ initial }: { initial?: NowPlayingPayload | null }) {
   const track = data?.track;
 
   return (
-    <div className="relative w-full border-(length:--bw) border-line bg-panel shadow-(--shadow-lg) ">
+    <div className="deck relative w-full overflow-hidden rounded-xl border-(length:--bw) border-line bg-panel shadow-(--shadow-lg)">
       {/* Plinth */}
       <div className="relative aspect-[1.18/1] w-full">
         {/* Platter + record */}

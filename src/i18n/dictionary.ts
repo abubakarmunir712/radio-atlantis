@@ -161,6 +161,9 @@ export const t = {
     ticket: "Admit one",
     onAirStamp: "On air",
     newsNote: "fresh from the studio",
+    deck: "Turntable",
+    dropNeedle: "drop the needle!",
+    deckNote: "Hit start and the record spins with whatever is on air right now.",
   },
   breeze: {
     hello: "Hey, you're tuned in to",

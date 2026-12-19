@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { fmt, formatDate, t } from "@/i18n/dictionary";
 import { SketchNote, SketchPlay, SketchPolaroid, SketchSetlist } from "./sketch-live";
-import { Squiggle, StarDoodle, Tape } from "./sketch-doodles";
+import { Turntable } from "@/components/player/turntable";
+import { ArrowDoodle, Squiggle, StarDoodle, Tape } from "./sketch-doodles";
 import type { HomeData } from "./types";
 
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1"];
@@ -35,6 +36,18 @@ export function SketchHome({ s, np, onNow, upNext, posts }: HomeData) {
           <div className="relative px-4 pt-6 pb-8">
             <SketchPolaroid initial={np} />
           </div>
+        </div>
+      </section>
+
+      {/* The deck: same working turntable as Poster, drawn in marker. */}
+      <section className="container-page mt-16 grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]" aria-label={t.sketch.deck}>
+        <div className="relative mx-auto w-[calc(100%-8px)] max-w-xl -rotate-1 md:w-full">
+          <Turntable initial={np} />
+        </div>
+        <div className="relative -rotate-2 md:pl-6">
+          <ArrowDoodle className="mb-2 h-12 w-24 text-fg max-md:rotate-90 md:mb-0" />
+          <p className="sk-hand text-4xl leading-tight">{t.sketch.dropNeedle}</p>
+          <p className="mt-3 max-w-xs text-sm text-muted">{t.sketch.deckNote}</p>
         </div>
       </section>
 

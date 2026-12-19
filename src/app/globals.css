@@ -528,6 +528,9 @@
   box-shadow: var(--shadow-sm);
   border-color: transparent;
 }
+[data-preset="breeze"] .site .deck {
+  box-shadow: var(--shadow-lg);
+}
 [data-preset="breeze"] .site .kicker {
   text-transform: none;
   letter-spacing: 0.01em;

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { fmt, formatDate, t } from "@/i18n/dictionary";
 import { SOCIAL_KEYS } from "@/lib/settings-shared";
+import { Turntable } from "@/components/player/turntable";
 import { BreezeHistory, BreezeListen, BreezeListeners, BreezeRibbon, BreezeStage } from "./breeze-live";
 import type { HomeData } from "./types";
 
@@ -75,6 +76,10 @@ export function BreezeHome({ s, np, onNow, upNext, posts }: HomeData) {
             {b.recently} <span className="bz-mark">{b.played}</span>
           </h2>
           <p className="mt-4 max-w-sm text-muted">{b.historyIntro}</p>
+          {/* Same working turntable as Poster, in Breeze's soft rounded style. */}
+          <div className="mx-auto mt-10 max-w-md lg:mx-0">
+            <Turntable initial={np} />
+          </div>
         </div>
         <BreezeHistory initial={np} />
       </section>
