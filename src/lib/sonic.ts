@@ -95,7 +95,7 @@ function parseHistory(v: unknown): Track[] {
 }
 
 function isPlaceholderArt(url: string | null): boolean {
-  return !url || /\/(nocover|noart|default)[^/]*\.(png|jpe?g|gif|webp)$/i.test(url);
+  return !url || /\/(nocover|noart|nodj|default)[^/]*\.(png|jpe?g|gif|webp)$/i.test(url);
 }
 
 export function normalize(raw: unknown, now = Date.now()): NowPlaying {
@@ -104,6 +104,7 @@ export function normalize(raw: unknown, now = Date.now()): NowPlaying {
   const djName = cleanText(r.djusername, 80);
   const live = djName !== "" && djName.toLowerCase() !== "no dj";
   const art = toUrl(r.art);
+  const djPhoto = toUrl(r.djprofile);
   return {
     ok: true,
     stale: false,
@@ -112,7 +113,7 @@ export function normalize(raw: unknown, now = Date.now()): NowPlaying {
     listeners: toInt(r.listeners),
     uniqueListeners: toInt(r.ulistener),
     bitrate: toInt(r.bitrate),
-    dj: { live, name: live ? djName : "", photo: live ? toUrl(r.djprofile) : null },
+    dj: { live, name: live ? djName : "", photo: live && !isPlaceholderArt(djPhoto) ? djPhoto : null },
     history: parseHistory(r.history),
     fetchedAt: now,
   };
