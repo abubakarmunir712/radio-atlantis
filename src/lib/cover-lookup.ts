@@ -58,10 +58,29 @@ const clean = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-async function itunes(track: Track): Promise<string | null> {
-  const artist = clean(track.artist);
-  const title = clean(track.title);
-  if (!artist || !title) return null;
+/**
+ * Artist/title pairs to search for. Some stations tag songs as
+ * "Uploader 06-12345678 - 0006 Song Title - Artist", so besides the fields as
+ * given, also try the "Title - Artist" (or "Artist - Title") hidden in the
+ * title, without leading track numbers.
+ */
+export function searchCandidates(track: Track): { artist: string; title: string }[] {
+  const out: { artist: string; title: string }[] = [];
+  // An "artist" with a phone number or long digit run is an uploader, not the artist.
+  if (track.artist && !/\d[\d\s-]{5,}\d/.test(track.artist)) out.push({ artist: track.artist, title: track.title });
+  const title = track.title.replace(/^\s*\d+[\s.)-]+/, "").trim();
+  const i = title.lastIndexOf(" - ");
+  if (i > 0) {
+    const a = title.slice(0, i).trim();
+    const b = title.slice(i + 3).trim();
+    out.push({ artist: b, title: a }, { artist: a, title: b });
+  }
+  return out.filter((c) => clean(c.artist) && clean(c.title));
+}
+
+async function itunesSearch(artistRaw: string, titleRaw: string): Promise<string | null> {
+  const artist = clean(artistRaw);
+  const title = clean(titleRaw);
   const url = `https://itunes.apple.com/search?${new URLSearchParams({ term: `${artist} ${title}`, media: "music", entity: "song", limit: "5" })}`;
   const res = await fetch(url, { signal: AbortSignal.timeout(4000), headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`iTunes HTTP ${res.status}`);
@@ -74,10 +93,22 @@ async function itunes(track: Track): Promise<string | null> {
   return hit?.artworkUrl100 ? hit.artworkUrl100.replace(/\/\d+x\d+bb\./, "/600x600bb.") : null;
 }
 
-async function lookup(track: Track): Promise<string | null> {
+async function throttle() {
   const wait = store.lastRequest + MIN_INTERVAL_MS - Date.now();
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   store.lastRequest = Date.now();
+}
+
+async function itunes(track: Track): Promise<string | null> {
+  for (const c of searchCandidates(track)) {
+    await throttle();
+    const url = await itunesSearch(c.artist, c.title);
+    if (url) return url;
+  }
+  return null;
+}
+
+async function lookup(track: Track): Promise<string | null> {
   try {
     const url = await itunes(track);
     put(keyOf(track), { url, at: Date.now(), source: "itunes" });
@@ -108,7 +139,7 @@ export function queueLookups(tracks: Track[]) {
   if (!coverLookupEnabled()) return;
   for (const t of tracks) {
     const k = keyOf(t);
-    if (!t.artist || store.queued.has(k) || cachedCover(t) !== undefined) continue;
+    if (!searchCandidates(t).length || store.queued.has(k) || cachedCover(t) !== undefined) continue;
     store.queued.add(k);
     store.queue.push(t);
   }
@@ -119,6 +150,6 @@ export function queueLookups(tracks: Track[]) {
 export async function lookupNow(track: Track, timeoutMs = 2000): Promise<string | null> {
   const cached = cachedCover(track);
   if (cached !== undefined) return cached;
-  if (!coverLookupEnabled() || !track.artist) return null;
+  if (!coverLookupEnabled() || !searchCandidates(track).length) return null;
   return Promise.race([lookup(track), new Promise<null>((r) => setTimeout(() => r(null), timeoutMs))]);
 }
