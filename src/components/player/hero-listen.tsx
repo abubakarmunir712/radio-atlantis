@@ -1,11 +1,13 @@
 "use client";
 
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { PlayButton } from "./play-button";
 import { usePlayer } from "./player-context";
 
 /** Big play control with a status line, for the hero. */
 export function HeroListen() {
+  const t = useT();
   const { status, attempt } = usePlayer();
   const line =
     status === "playing"

@@ -1,4 +1,4 @@
-import { getSettings } from "@/lib/settings";
+import { getLocalizedSettings } from "@/lib/settings";
 import { latestPosts } from "@/lib/queries/posts";
 import { listShows } from "@/lib/queries/shows";
 import { currentShow, nextShow, nowInZone } from "@/lib/schedule";
@@ -9,7 +9,7 @@ import { BreezeHome } from "@/components/home/breeze-home";
 import type { HomeData } from "@/components/home/types";
 
 export default async function HomePage() {
-  const s = getSettings();
+  const s = await getLocalizedSettings();
   // Server-render the current track so the album art is in the initial HTML (LCP).
   const np = await getNowPlayingFast();
   const shows = listShows();

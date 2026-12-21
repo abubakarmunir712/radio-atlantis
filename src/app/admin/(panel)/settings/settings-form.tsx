@@ -5,7 +5,8 @@ import { useState } from "react";
 import { MediaField } from "@/components/admin/media/media-picker";
 import { useToast } from "@/components/admin/toast";
 import { Field } from "@/components/admin/ui";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { api, fieldErrors } from "@/lib/client/api";
 import { Select } from "@/components/ui/select";
 import { FONT_KEYS, FONT_LABELS } from "@/lib/fonts-list";
@@ -13,6 +14,7 @@ import { fontStack } from "@/lib/fonts";
 import { SOCIAL_KEYS, type Settings } from "@/lib/settings-shared";
 
 export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; envStreamUrl: string }) {
+  const t = useT();
   const router = useRouter();
   const toast = useToast();
   const [s, setS] = useState<Settings>(initial);
@@ -21,10 +23,11 @@ export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; env
 
   const set = <K extends keyof Settings>(k: K, v: Settings[K]) => setS((prev) => ({ ...prev, [k]: v }));
 
-  const text = (k: keyof Settings, label: string, opts: { hint?: string; type?: string; textarea?: boolean; max?: number } = {}) => (
+  const st = t.admin.settings;
+  const text = (k: keyof Settings, label: string, opts: { hint?: string; type?: string; textarea?: boolean; max?: number; rows?: number } = {}) => (
     <Field id={`s-${k}`} label={label} hint={opts.hint} error={errors[k]}>
       {opts.textarea ? (
-        <textarea id={`s-${k}`} rows={3} maxLength={opts.max} value={String(s[k] ?? "")} onChange={(e) => set(k, e.target.value as never)} className="input" />
+        <textarea id={`s-${k}`} rows={opts.rows ?? 3} maxLength={opts.max} value={String(s[k] ?? "")} onChange={(e) => set(k, e.target.value as never)} className="input" />
       ) : (
         <input id={`s-${k}`} type={opts.type ?? "text"} maxLength={opts.max} value={String(s[k] ?? "")} onChange={(e) => set(k, e.target.value as never)} className="input" />
       )}
@@ -114,8 +117,77 @@ export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; env
       {section(
         t.admin.settings.homepage,
         <>
+          {text("slogan", st.slogan, { max: 120, hint: st.sloganHint })}
           {text("heroTitle", t.admin.settings.heroTitle, { max: 120 })}
           {text("heroText", t.admin.settings.heroText, { textarea: true, max: 400 })}
+        </>,
+      )}
+
+      {section(
+        st.dutch,
+        <>
+          <p className="-mt-2 text-sm text-muted">{st.dutchHint}</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {text("taglineNl", st.tagline, { max: 160 })}
+            {text("heroTitleNl", st.heroTitle, { max: 120 })}
+          </div>
+          {text("heroTextNl", st.heroText, { textarea: true, max: 400 })}
+          {text("footerTextNl", st.footerText, { textarea: true, max: 500 })}
+        </>,
+      )}
+
+      {section(
+        st.listeners,
+        <>
+          <Field id="s-listenerMode" label={st.listenerMode}>
+            <Select
+              id="s-listenerMode"
+              value={s.listenerMode}
+              onChange={(v) => set("listenerMode", v)}
+              options={[
+                { value: "real", label: st.listenerReal },
+                { value: "range", label: st.listenerRange },
+              ]}
+              className="w-full"
+            />
+          </Field>
+          {s.listenerMode === "range" && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              {(["listenerMin", "listenerMax"] as const).map((k) => (
+                <Field key={k} id={`s-${k}`} label={st[k]} error={errors[k]} hint={k === "listenerMax" ? st.listenerRangeHint : undefined}>
+                  <input
+                    id={`s-${k}`}
+                    type="number"
+                    min={0}
+                    max={100000}
+                    value={s[k]}
+                    onChange={(e) => set(k, Math.max(0, Math.floor(Number(e.target.value) || 0)))}
+                    className="input"
+                  />
+                </Field>
+              ))}
+            </div>
+          )}
+        </>,
+      )}
+
+      {section(
+        st.ticker,
+        <>
+          <Field id="s-tickerMode" label={st.tickerMode}>
+            <Select
+              id="s-tickerMode"
+              value={s.tickerMode}
+              onChange={(v) => set("tickerMode", v)}
+              options={[
+                { value: "tracks", label: st.tickerTracks },
+                { value: "custom", label: st.tickerCustom },
+                { value: "both", label: st.tickerBoth },
+              ]}
+              className="w-full"
+            />
+          </Field>
+          {s.tickerMode !== "tracks" && text("tickerText", st.tickerText, { textarea: true, rows: 5, max: 1000, hint: st.tickerTextHint })}
         </>,
       )}
 

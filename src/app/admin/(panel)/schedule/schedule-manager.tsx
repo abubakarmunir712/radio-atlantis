@@ -6,7 +6,8 @@ import { Modal } from "@/components/admin/modal";
 import { useToast } from "@/components/admin/toast";
 import { EmptyState, Field } from "@/components/admin/ui";
 import { Icon } from "@/components/icons";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { api, fieldErrors } from "@/lib/client/api";
 import { overlaps, toMinutes } from "@/lib/schedule";
 import { Select } from "@/components/ui/select";
@@ -24,10 +25,11 @@ export type ShowRow = {
 
 type Draft = Omit<ShowRow, "id" | "djName"> & { id?: number };
 
-const s = t.admin.schedule;
 const blank: Draft = { day: 0, startTime: "20:00", endTime: "22:00", name: "", description: "", djId: null };
 
 export function ScheduleManager({ shows, djs, timezone }: { shows: ShowRow[]; djs: { id: number; name: string }[]; timezone: string }) {
+  const t = useT();
+  const s = t.admin.schedule;
   const router = useRouter();
   const toast = useToast();
   const [editing, setEditing] = useState<Draft | null>(null);

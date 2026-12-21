@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { listDjs } from "@/lib/queries/djs";
 import { PageHeader } from "@/components/admin/ui";
 import { DjsManager, type DjRow } from "./djs-manager";
 
-export const metadata: Metadata = { title: t.admin.djs.title };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.djs.title };
+}
 
-export default function DjsPage() {
+export default async function DjsPage() {
+  const t = await getT();
   const djs: DjRow[] = listDjs({ activeOnly: false }).map((d) => ({
     id: d.id,
     name: d.name,

@@ -4,9 +4,12 @@ import { AlbumArt } from "@/components/player/album-art";
 import { artOf, useNowPlaying } from "@/components/player/now-playing-context";
 import { OnAirBadge } from "@/components/player/on-air-badge";
 import { PlayButton } from "@/components/player/play-button";
-import { fmt, formatDate, t } from "@/i18n/dictionary";
+import { fmt, formatDate } from "@/i18n/dictionary";
+import { useLocale, useT } from "@/i18n/client";
 
 export function LiveStatusCard() {
+  const t = useT();
+  const locale = useLocale();
   const { data, loading } = useNowPlaying();
   return (
     <section className="card p-5">
@@ -28,7 +31,7 @@ export function LiveStatusCard() {
             <p className="truncate text-sm text-muted">{data.track?.artist}</p>
             <p className="mt-1 text-xs text-muted">
               {fmt(t.nowPlaying.listeners, { n: data.listeners })} · {fmt(t.nowPlaying.bitrate, { n: data.bitrate })} ·{" "}
-              {formatDate(data.fetchedAt, { timeStyle: "medium" })}
+              {formatDate(data.fetchedAt, locale, { timeStyle: "medium" })}
               {data.stale && ` (${t.admin.dashboard.stale})`}
             </p>
           </div>

@@ -44,6 +44,21 @@ export const settingsSchema = z.object({
   footerText: z.string().trim().max(500).default(""),
   heroTitle: z.string().trim().max(120).default("Turn it up."),
   heroText: z.string().trim().max(400).default("Non-stop music, live shows and the best DJs — streaming around the clock."),
+  // Dutch versions of the texts above; empty falls back to the English one.
+  taglineNl: z.string().trim().max(160).default(""),
+  heroTitleNl: z.string().trim().max(120).default(""),
+  heroTextNl: z.string().trim().max(400).default(""),
+  footerTextNl: z.string().trim().max(500).default(""),
+  // Station slogan, shown in the pill at the top of the home page.
+  slogan: z.string().trim().max(120).default("De Hardnekkige Doorbijter"),
+  // Listener count shown to visitors: the real number, or a number that
+  // drifts smoothly between min and max.
+  listenerMode: z.enum(["real", "range"]).default("real"),
+  listenerMin: z.number().int().min(0).max(100_000).default(2),
+  listenerMax: z.number().int().min(0).max(100_000).default(45),
+  // The moving ribbon on the home page: recent tracks, custom lines, or both.
+  tickerMode: z.enum(["tracks", "custom", "both"]).default("tracks"),
+  tickerText: z.string().trim().max(1000).default(""),
   timezone: z
     .string()
     .trim()
@@ -67,6 +82,18 @@ export const settingsSchema = z.object({
 });
 
 export type Settings = z.infer<typeof settingsSchema>;
+
+/** Settings with the Dutch texts swapped in for Dutch visitors (falling back to English). */
+export function localizeSettings(s: Settings, locale: string): Settings {
+  if (locale !== "nl") return s;
+  return {
+    ...s,
+    tagline: s.taglineNl || s.tagline,
+    heroTitle: s.heroTitleNl || s.heroTitle,
+    heroText: s.heroTextNl || s.heroText,
+    footerText: s.footerTextNl || s.footerText,
+  };
+}
 // Partial update: every field optional and WITHOUT defaults, so fields that
 // aren't sent keep their stored value instead of being reset.
 export const settingsUpdateSchema = z.object(

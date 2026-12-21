@@ -13,6 +13,8 @@ const schema = z.object({
   STREAM_URL: z.string().default(""),
   TRUST_PROXY: z.enum(["0", "1", "true", "false"]).default("1"),
   COVER_LOOKUP: z.enum(["itunes", "off"]).default("itunes"),
+  // Shared secret for RadioDJ pushing now-playing data (empty disables it).
+  RADIODJ_TOKEN: z.string().default(""),
   SMTP_HOST: z.string().default(""),
   SMTP_PORT: z.coerce.number().int().default(587),
   SMTP_SECURE: z.enum(["0", "1", "true", "false"]).default("0"),

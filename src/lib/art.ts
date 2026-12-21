@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import sharp from "sharp";
 import { detectImageType } from "@/lib/images";
+import { pushedCover } from "@/lib/radiodj";
 
 // Same-origin, resized copies of upstream album art. Only URLs that appeared
 // in a now-playing response can be fetched (looked up by key), so this is not
@@ -64,6 +65,8 @@ export function isArtReady(path: string, size: ArtSize = 400): boolean {
 /** Download + validate the source once per key, shared by every size (and concurrent requests). */
 const sources = new Map<string, Promise<Buffer | null>>();
 function source(key: string, url: string): Promise<Buffer | null> {
+  // Covers RadioDJ uploaded to us are already in memory.
+  if (url.startsWith("radiodj:")) return Promise.resolve(pushedCover(url));
   let p = sources.get(key);
   if (!p) {
     p = (async () => {

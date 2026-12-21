@@ -4,20 +4,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Icon, type IconName } from "@/components/icons";
-import { t } from "@/i18n/dictionary";
+import { LanguageSwitch } from "@/components/language-switch";
+import type { Dict } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { api } from "@/lib/client/api";
 import { ToastProvider } from "./toast";
 
-const NAV: { href: string; label: string; icon: IconName }[] = [
-  { href: "/admin", label: t.admin.nav.dashboard, icon: "home" },
-  { href: "/admin/posts", label: t.admin.nav.posts, icon: "pen" },
-  { href: "/admin/media", label: t.admin.nav.media, icon: "image" },
-  { href: "/admin/schedule", label: t.admin.nav.schedule, icon: "calendar" },
-  { href: "/admin/djs", label: t.admin.nav.djs, icon: "users" },
-  { href: "/admin/pages", label: t.admin.nav.pages, icon: "file" },
-  { href: "/admin/messages", label: t.admin.nav.messages, icon: "inbox" },
-  { href: "/admin/settings", label: t.admin.nav.settings, icon: "settings" },
-  { href: "/admin/account", label: t.admin.nav.account, icon: "user" },
+// `labelKey` points into t.admin.nav.
+const NAV: { href: string; labelKey: keyof Dict["admin"]["nav"]; icon: IconName }[] = [
+  { href: "/admin", labelKey: "dashboard", icon: "home" },
+  { href: "/admin/posts", labelKey: "posts", icon: "pen" },
+  { href: "/admin/media", labelKey: "media", icon: "image" },
+  { href: "/admin/schedule", labelKey: "schedule", icon: "calendar" },
+  { href: "/admin/djs", labelKey: "djs", icon: "users" },
+  { href: "/admin/pages", labelKey: "pages", icon: "file" },
+  { href: "/admin/messages", labelKey: "messages", icon: "inbox" },
+  { href: "/admin/settings", labelKey: "settings", icon: "settings" },
+  { href: "/admin/account", labelKey: "account", icon: "user" },
 ];
 
 export function AdminShell({
@@ -29,6 +32,7 @@ export function AdminShell({
   stationName: string;
   unread: number;
 }) {
+  const t = useT();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   // Close the mobile menu when the route changes.
@@ -84,7 +88,7 @@ export function AdminShell({
                       }`}
                     >
                       <Icon name={item.icon} className="size-4.5" />
-                      <span className="flex-1">{item.label}</span>
+                      <span className="flex-1">{t.admin.nav[item.labelKey]}</span>
                       {item.href === "/admin/messages" && unread > 0 && (
                         <span className="rounded-full bg-brand px-2 text-xs font-bold text-brand-contrast">{unread}</span>
                       )}
@@ -94,6 +98,7 @@ export function AdminShell({
               </ul>
             </nav>
             <div className="mt-6 space-y-1 border-t border-border pt-4">
+              <LanguageSwitch className="mb-2 ml-3" />
               <a href="/" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-muted hover:bg-surface-2 hover:text-fg">
                 <Icon name="external" className="size-4.5" />
                 {t.admin.viewSite}

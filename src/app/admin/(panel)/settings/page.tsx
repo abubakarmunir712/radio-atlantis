@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { env } from "@/lib/env";
 import { getSettings } from "@/lib/settings";
 import { PageHeader } from "@/components/admin/ui";
 import { SettingsForm } from "./settings-form";
 
-export const metadata: Metadata = { title: t.admin.settings.title };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.settings.title };
+}
 
-export default function SettingsPage() {
+export default async function SettingsPage() {
+  const t = await getT();
   return (
     <>
       <PageHeader title={t.admin.settings.title} />

@@ -8,7 +8,8 @@ import { Modal } from "@/components/admin/modal";
 import { useToast } from "@/components/admin/toast";
 import { EmptyState, Field, StatusPill } from "@/components/admin/ui";
 import { Icon } from "@/components/icons";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { api, ApiError, fieldErrors } from "@/lib/client/api";
 import { DJ_SOCIALS } from "@/lib/validators";
 
@@ -28,10 +29,11 @@ export type DjRow = {
 };
 
 type Draft = Omit<DjRow, "id"> & { id?: number };
-const d = t.admin.djs;
 const blank: Draft = { name: "", slug: "", sonicUsername: "", role: "", bio: "", photoMediaId: null, photo: null, socials: {}, active: true };
 
 export function DjsManager({ djs }: { djs: DjRow[] }) {
+  const t = useT();
+  const d = t.admin.djs;
   const router = useRouter();
   const toast = useToast();
   const [order, setOrder] = useState(djs);

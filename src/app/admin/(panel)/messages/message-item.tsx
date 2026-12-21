@@ -3,13 +3,16 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import { formatDate, t } from "@/i18n/dictionary";
+import { formatDate } from "@/i18n/dictionary";
+import { useLocale, useT } from "@/i18n/client";
 import { api } from "@/lib/client/api";
 
 type Msg = { id: number; name: string; email: string; subject: string; message: string; read: boolean; createdAt: number };
-const m = t.admin.messages;
 
 export function MessageItem({ msg }: { msg: Msg }) {
+  const t = useT();
+  const locale = useLocale();
+  const m = t.admin.messages;
   const router = useRouter();
   const [open, setOpen] = useState(!msg.read);
   const [busy, setBusy] = useState(false);
@@ -38,7 +41,7 @@ export function MessageItem({ msg }: { msg: Msg }) {
           <p className="truncate text-sm text-muted">{msg.subject || msg.message}</p>
         </div>
         <time className="shrink-0 text-xs text-muted" dateTime={new Date(msg.createdAt).toISOString()}>
-          {formatDate(msg.createdAt, { dateStyle: "medium", timeStyle: "short" })}
+          {formatDate(msg.createdAt, locale, { dateStyle: "medium", timeStyle: "short" })}
         </time>
       </button>
       {open && (

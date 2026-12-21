@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { fmt, formatDate, t } from "@/i18n/dictionary";
+import { fmt, formatDate } from "@/i18n/dictionary";
+import { getLocale, getT } from "@/i18n/server";
 import type { PostCard } from "@/lib/queries/posts";
 import { renderContent } from "@/lib/sanitize";
 
-export function PostArticle({ card, contentHtml }: { card: PostCard; contentHtml: string }) {
+export async function PostArticle({ card, contentHtml }: { card: PostCard; contentHtml: string }) {
+  const t = await getT();
+  const locale = await getLocale();
   const updated = card.publishedAt && card.updatedAt.getTime() - card.publishedAt.getTime() > 24 * 3600 * 1000;
   return (
     <article className="container-page max-w-3xl py-10">
@@ -14,8 +17,8 @@ export function PostArticle({ card, contentHtml }: { card: PostCard; contentHtml
       <header className="mt-6 mb-8 title-rule pb-6">
         <h1 className="display text-[clamp(2.75rem,8vw,5.5rem)]">{card.title}</h1>
         <p className="kicker mt-5 flex flex-wrap gap-x-5 gap-y-1 text-muted">
-          {card.publishedAt && <time dateTime={card.publishedAt.toISOString()}>{fmt(t.blog.publishedOn, { date: formatDate(card.publishedAt) })}</time>}
-          {updated && <time dateTime={card.updatedAt.toISOString()}>{fmt(t.blog.updatedOn, { date: formatDate(card.updatedAt) })}</time>}
+          {card.publishedAt && <time dateTime={card.publishedAt.toISOString()}>{fmt(t.blog.publishedOn, { date: formatDate(card.publishedAt, locale) })}</time>}
+          {updated && <time dateTime={card.updatedAt.toISOString()}>{fmt(t.blog.updatedOn, { date: formatDate(card.updatedAt, locale) })}</time>}
         </p>
       </header>
       {card.cover && (

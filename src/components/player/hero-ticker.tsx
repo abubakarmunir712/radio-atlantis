@@ -1,12 +1,14 @@
 "use client";
 
 import { Fragment } from "react";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import type { NowPlayingPayload } from "@/lib/now-playing";
 import { useNowPlaying } from "./now-playing-context";
 
 /** Scrolling "on air" strip under the hero. Decorative: the same info is announced by the player bar. */
 export function HeroTicker({ initial, tagline }: { initial?: NowPlayingPayload | null; tagline: string }) {
+  const t = useT();
   const { data } = useNowPlaying(initial);
   const items = [
     data?.dj.live ? `${t.nowPlaying.onAir}: ${data.djProfile?.name ?? data.dj.name}` : `${t.nowPlaying.onAir} · ${t.nowPlaying.autoDj}`,

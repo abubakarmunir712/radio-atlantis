@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { count, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { requireAdmin } from "@/lib/auth/session";
 import { getSettings } from "@/lib/settings";
 import { AdminShell } from "@/components/admin/admin-shell";
 
-export const metadata: Metadata = {
-  title: { default: t.admin.title, template: `%s · ${t.admin.title}` },
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: { default: t.admin.title, template: `%s · ${t.admin.title}` },
+    robots: { index: false, follow: false },
+  };
+}
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   await requireAdmin();

@@ -7,7 +7,8 @@ import { RichEditor } from "@/components/admin/editor/rich-editor";
 import { useToast } from "@/components/admin/toast";
 import { Field } from "@/components/admin/ui";
 import { Icon } from "@/components/icons";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { api, ApiError, fieldErrors } from "@/lib/client/api";
 import { slugify } from "@/lib/slug";
 
@@ -22,9 +23,9 @@ export type PageForm = {
   sortOrder: number;
 };
 
-const pg = t.admin.pages;
-
 export function PageEditor({ id, initial }: { id: number | null; initial: PageForm }) {
+  const t = useT();
+  const pg = t.admin.pages;
   const router = useRouter();
   const toast = useToast();
   const [form, setForm] = useState(initial);

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { listDjs } from "@/lib/queries/djs";
 import { listShows } from "@/lib/queries/shows";
 import { getSettings } from "@/lib/settings";
 import { PageHeader } from "@/components/admin/ui";
 import { ScheduleManager } from "./schedule-manager";
 
-export const metadata: Metadata = { title: t.admin.schedule.title };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.schedule.title };
+}
 
-export default function SchedulePage() {
+export default async function SchedulePage() {
+  const t = await getT();
   const shows = listShows().map((s) => ({
     id: s.id,
     day: s.day,

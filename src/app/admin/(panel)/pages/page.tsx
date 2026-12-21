@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { asc } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { Icon } from "@/components/icons";
 import { EmptyState, PageHeader, StatusPill } from "@/components/admin/ui";
 
-export const metadata: Metadata = { title: t.admin.pages.title };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.pages.title };
+}
 
-export default function PagesPage() {
+export default async function PagesPage() {
+  const t = await getT();
   const pages = db().select().from(schema.pages).orderBy(asc(schema.pages.sortOrder), asc(schema.pages.title)).all();
   const pg = t.admin.pages;
   return (

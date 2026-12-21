@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { getSettings } from "@/lib/settings";
 import { PageTitle } from "@/components/site/page-title";
 import { ContactForm } from "./contact-form";
 
-export const metadata: Metadata = {
-  title: t.contact.title,
-  description: t.contact.description,
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t.contact.title,
+    description: t.contact.description,
+    alternates: { canonical: "/contact" },
+  };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const t = await getT();
   const { contactEmail } = getSettings();
   return (
     <div className="container-page max-w-2xl py-10">

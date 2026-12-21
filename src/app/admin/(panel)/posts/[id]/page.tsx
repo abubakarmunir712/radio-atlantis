@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { requireAdmin } from "@/lib/auth/session";
 import { postInput, tagNamesForPost } from "@/lib/posts";
 import { mediaById } from "@/lib/queries/media";
@@ -10,9 +10,13 @@ import { slugify } from "@/lib/slug";
 import { PageHeader } from "@/components/admin/ui";
 import { PostEditor, type PostForm } from "../post-editor";
 
-export const metadata: Metadata = { title: t.admin.posts.edit };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.posts.edit };
+}
 
 export default async function EditPostPage({ params }: PageProps<"/admin/posts/[id]">) {
+  const t = await getT();
   await requireAdmin();
   const id = Number((await params).id);
   if (!Number.isSafeInteger(id)) notFound();

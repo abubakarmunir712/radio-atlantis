@@ -1,17 +1,22 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { listDjs } from "@/lib/queries/djs";
 import { DJ_SOCIALS } from "@/lib/validators";
 import { PageTitle } from "@/components/site/page-title";
 
-export const metadata: Metadata = {
-  title: t.djs.title,
-  description: t.djs.description,
-  alternates: { canonical: "/djs" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t.djs.title,
+    description: t.djs.description,
+    alternates: { canonical: "/djs" },
+  };
+}
 
-export default function DjsPage() {
+export default async function DjsPage() {
+  const t = await getT();
   const djs = listDjs();
   return (
     <div className="container-page py-10">

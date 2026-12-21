@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { LOCALE } from "@/i18n/dictionary";
+import { I18nProvider } from "@/i18n/client";
+import { getLocale } from "@/i18n/server";
 import { siteUrl } from "@/lib/env";
 import { fontVariables } from "@/lib/fonts";
-import { effectiveStreamUrl, getSettings } from "@/lib/settings";
+import { effectiveStreamUrl, getLocalizedSettings, getSettings } from "@/lib/settings";
 import { themeCss } from "@/lib/theme";
 import { RadioProviders } from "@/components/player/radio-providers";
 import "./globals.css";
@@ -11,7 +12,7 @@ import "./globals.css";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const s = getSettings();
+  const s = await getLocalizedSettings();
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: `${s.stationName} — ${s.tagline}`, template: `%s · ${s.stationName}` },
@@ -36,15 +37,18 @@ export async function generateViewport(): Promise<Viewport> {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const s = getSettings();
+  const locale = await getLocale();
   return (
-    <html lang={LOCALE} className={fontVariables}>
+    <html lang={locale} className={fontVariables}>
       <head>
         <style id="theme" dangerouslySetInnerHTML={{ __html: themeCss(s) }} />
       </head>
       <body className="min-h-dvh antialiased">
-        <RadioProviders streamUrl={effectiveStreamUrl(s)} stationName={s.stationName} artwork={s.logoUrl}>
-          {children}
-        </RadioProviders>
+        <I18nProvider locale={locale}>
+          <RadioProviders streamUrl={effectiveStreamUrl(s)} stationName={s.stationName} artwork={s.logoUrl}>
+            {children}
+          </RadioProviders>
+        </I18nProvider>
       </body>
     </html>
   );

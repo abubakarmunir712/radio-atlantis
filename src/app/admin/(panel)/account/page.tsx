@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { requireAdmin } from "@/lib/auth/session";
 import { PageHeader } from "@/components/admin/ui";
 import { PasswordForm } from "./password-form";
 
-export const metadata: Metadata = { title: t.admin.account.title };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.account.title };
+}
 
 export default async function AccountPage() {
+  const t = await getT();
   const user = await requireAdmin();
   return (
     <div className="max-w-lg">

@@ -1,15 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { fmt, formatDate, t } from "@/i18n/dictionary";
+import { fmt, formatDate } from "@/i18n/dictionary";
+import { getLocale, getT } from "@/i18n/server";
 import { SOCIAL_KEYS } from "@/lib/settings-shared";
 import { Turntable } from "@/components/player/turntable";
-import { BreezeHistory, BreezeListen, BreezeListeners, BreezeRibbon, BreezeStage } from "./breeze-live";
+import { BreezeAdded, BreezeHistory, BreezeListen, BreezeListeners, BreezePlaylistLink, BreezeRibbon, BreezeStage, BreezeUpNext } from "./breeze-live";
 import type { HomeData } from "./types";
 
-const b = t.breeze;
 
 /** Breeze: round, airy home — pill shapes, soft shadows, big friendly type. */
-export function BreezeHome({ s, np, onNow, upNext, posts }: HomeData) {
+export async function BreezeHome({ s, np, onNow, upNext, posts }: HomeData) {
+  const t = await getT();
+  const b = t.breeze;
+  const locale = await getLocale();
   const socials = SOCIAL_KEYS.filter((k) => s.socials[k]).slice(0, 4);
   const badge = `${s.stationName} • ${b.badge} • `;
 
@@ -19,7 +22,7 @@ export function BreezeHome({ s, np, onNow, upNext, posts }: HomeData) {
         <div className="text-center">
           <p className="inline-flex items-center gap-2 rounded-full bg-card py-1.5 pr-4 pl-1.5 text-sm font-semibold shadow-(--shadow-sm)">
             <span className="rounded-full bg-fg px-2.5 py-0.5 text-xs text-bg">● {b.badge}</span>
-            {s.tagline}
+            {s.slogan || s.tagline}
           </p>
           <p className="mt-6 text-lg text-muted">
             {b.hello} <span className="font-semibold text-fg">{s.stationName}</span>
@@ -64,7 +67,7 @@ export function BreezeHome({ s, np, onNow, upNext, posts }: HomeData) {
         </div>
       </section>
 
-      <BreezeRibbon initial={np} />
+      <BreezeRibbon initial={np} mode={s.tickerMode} custom={s.tickerText.split("\n").map((l) => l.trim()).filter(Boolean)} />
 
       <section className="container-page grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]" aria-labelledby="history-heading">
         <div>
@@ -81,8 +84,14 @@ export function BreezeHome({ s, np, onNow, upNext, posts }: HomeData) {
             <Turntable initial={np} />
           </div>
         </div>
-        <BreezeHistory initial={np} />
+        <div>
+          <BreezeUpNext initial={np} />
+          <BreezeHistory initial={np} />
+          <BreezePlaylistLink />
+        </div>
       </section>
+
+      <BreezeAdded initial={np} />
 
       <section className="container-page mt-20" aria-labelledby="on-now">
         <div className="grid grid-cols-1 items-center gap-8 rounded-[40px] bg-fg p-8 text-bg sm:p-12 lg:grid-cols-[auto_1fr]">
@@ -137,7 +146,7 @@ export function BreezeHome({ s, np, onNow, upNext, posts }: HomeData) {
                     {p.cover && <Image src={p.cover.width > 800 ? p.cover.url : p.cover.thumbUrl} alt="" width={p.cover.width} height={p.cover.height} className="size-full object-cover transition duration-500 group-hover:scale-105" />}
                   </div>
                   <div className="p-3 pt-4">
-                    {p.publishedAt && <p className="text-xs font-semibold text-muted">{formatDate(p.publishedAt)}</p>}
+                    {p.publishedAt && <p className="text-xs font-semibold text-muted">{formatDate(p.publishedAt, locale)}</p>}
                     <h3 className="mt-1 font-heading text-xl leading-snug font-bold">{p.title}</h3>
                     {p.tags.length > 0 && (
                       <p className="mt-3 flex flex-wrap gap-1.5">

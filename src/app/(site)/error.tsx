@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { ErrorView } from "@/components/site/error-view";
 
 export default function SiteError({ error, reset }: { error: Error & { digest?: string }; reset: () => void }) {
+  const t = useT();
   useEffect(() => console.error(error), [error]);
   return (
     <ErrorView

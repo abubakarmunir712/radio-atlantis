@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { and, count, desc, eq, sql } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { fmt, formatDate, t } from "@/i18n/dictionary";
+import { fmt, formatDate } from "@/i18n/dictionary";
+import { getLocale, getT } from "@/i18n/server";
 import { Icon } from "@/components/icons";
 import { EmptyState, PageHeader, StatusPill } from "@/components/admin/ui";
 
-export const metadata: Metadata = { title: t.admin.posts.title };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.posts.title };
+}
 
 const PER_PAGE = 25;
 
 export default async function PostsPage({ searchParams }: PageProps<"/admin/posts">) {
+  const t = await getT();
+  const locale = await getLocale();
   const sp = await searchParams;
   const status = sp.status === "draft" || sp.status === "published" ? sp.status : undefined;
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 100) : "";
@@ -111,7 +117,7 @@ export default async function PostsPage({ searchParams }: PageProps<"/admin/post
                       </StatusPill>
                     </td>
                     <td className="hidden px-4 py-3 text-muted sm:table-cell">
-                      {formatDate(post.publishedAt ?? post.updatedAt, { dateStyle: "medium" })}
+                      {formatDate(post.publishedAt ?? post.updatedAt, locale, { dateStyle: "medium" })}
                     </td>
                   </tr>
                 );

@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { useNowPlaying } from "./now-playing-context";
 
 /** "ON AIR: <DJ>" tag (cyan) vs an outlined "AUTODJ" tag. `onPanel` = used on a dark ink bar. */
 export function OnAirBadge({ compact = false, onPanel = false }: { compact?: boolean; onPanel?: boolean }) {
+  const t = useT();
   const { data, loading } = useNowPlaying();
   const base = "kicker inline-flex items-center gap-2 rounded-(--r-btn) border-(length:--bw) px-2.5 py-1 leading-none";
   if (loading && !data) return <span className={`inline-block h-7 w-24 animate-pulse ${onPanel ? "bg-panel-border" : "bg-surface-2"}`} aria-hidden="true" />;

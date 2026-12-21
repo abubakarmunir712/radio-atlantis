@@ -69,3 +69,29 @@ export function overlaps<T extends ShowLike>(shows: T[], s: Pick<ShowLike, "day"
     return false;
   });
 }
+
+/** Calendar date ("YYYY-MM-DD") of an instant in a time zone. */
+export function dateInZone(timeZone: string, at = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
+}
+
+/** The instant a calendar date ("YYYY-MM-DD") starts in a time zone. */
+export function startOfDayInZone(date: string, timeZone: string): Date {
+  const [y, m, d] = date.split("-").map(Number);
+  const guess = Date.UTC(y, m - 1, d);
+  // Offset of the zone at a given instant, in ms (positive east of UTC).
+  const offset = (at: number) => {
+    const p = new Intl.DateTimeFormat("en-US", { timeZone, hourCycle: "h23", year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", second: "numeric" }).formatToParts(at);
+    const n = (t: string) => Number(p.find((x) => x.type === t)?.value);
+    return Date.UTC(n("year"), n("month") - 1, n("day"), n("hour"), n("minute"), n("second")) - at;
+  };
+  // Twice, so a DST change between the guess and the result is accounted for.
+  const first = guess - offset(guess);
+  return new Date(guess - offset(first));
+}
+
+/** Shifts a calendar date ("YYYY-MM-DD") by whole days. */
+export function addDays(date: string, days: number): string {
+  const [y, m, d] = date.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
+}

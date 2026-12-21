@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
-import { fmt, t } from "@/i18n/dictionary";
+import { LanguageSwitch } from "@/components/language-switch";
+import { fmt } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import type { Settings } from "@/lib/settings";
 import { SOCIAL_KEYS } from "@/lib/settings";
 import type { NavItem } from "./site-header";
 
-export function SiteFooter({ settings, nav }: { settings: Settings; nav: NavItem[] }) {
+export async function SiteFooter({ settings, nav }: { settings: Settings; nav: NavItem[] }) {
+  const t = await getT();
   const socials = SOCIAL_KEYS.filter((k) => settings.socials[k]);
   return (
     <footer className="mt-20 border-t-(length:--bw-accent) border-brand bg-panel text-on-panel">
@@ -59,9 +62,12 @@ export function SiteFooter({ settings, nav }: { settings: Settings; nav: NavItem
           )}
         </div>
       </div>
-      <p className="container-page kicker border-t-(length:--bw) border-panel-border py-5 text-panel-muted">
-        {fmt(t.footer.rights, { year: new Date().getFullYear(), name: settings.stationName })}
-      </p>
+      <div className="container-page flex flex-wrap items-center justify-between gap-4 border-t-(length:--bw) border-panel-border py-5">
+        <p className="kicker text-panel-muted">{fmt(t.footer.rights, { year: new Date().getFullYear(), name: settings.stationName })}</p>
+        <div className="lg:hidden">
+          <LanguageSwitch />
+        </div>
+      </div>
     </footer>
   );
 }

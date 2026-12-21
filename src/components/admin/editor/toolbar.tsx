@@ -3,11 +3,9 @@
 import { useEditorState, type Editor } from "@tiptap/react";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { parseEmbedUrl } from "@/lib/embed";
 import { Select } from "@/components/ui/select";
-
-const e = t.admin.editor;
 
 function Btn({
   label,
@@ -43,6 +41,7 @@ function Btn({
 const Sep = () => <span className="mx-1 h-5 w-px bg-border" aria-hidden="true" />;
 
 export function Toolbar({ editor, onUpload, onLibrary }: { editor: Editor; onUpload: () => void; onLibrary: () => void }) {
+  const e = useT().admin.editor;
   const [popover, setPopover] = useState<null | "link" | "embed">(null);
   const [url, setUrl] = useState("");
   const [err, setErr] = useState("");

@@ -1,6 +1,7 @@
 "use client";
 
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import type { NowPlayingPayload } from "@/lib/now-playing";
 import { artOf, useNowPlaying } from "./now-playing-context";
 import { OnAirBadge } from "./on-air-badge";
@@ -9,6 +10,7 @@ import { AlbumArt } from "./album-art";
 
 /** Now playing: round cover "portrait" on a cyan panel + big track info. */
 export function NowPlayingCard({ stationName, initial }: { stationName: string; initial?: NowPlayingPayload | null }) {
+  const t = useT();
   const { data, loading, failed } = useNowPlaying(initial);
   const track = data?.track;
   const title = track?.title || stationName;

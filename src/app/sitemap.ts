@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: siteUrl("/"), changeFrequency: "daily", priority: 1 },
     { url: siteUrl("/blog"), lastModified: latest, changeFrequency: "daily", priority: 0.8 },
     { url: siteUrl("/schedule"), changeFrequency: "weekly", priority: 0.7 },
+    { url: siteUrl("/playlist"), changeFrequency: "hourly", priority: 0.5 },
     { url: siteUrl("/djs"), changeFrequency: "monthly", priority: 0.6 },
     { url: siteUrl("/contact"), changeFrequency: "yearly", priority: 0.3 },
     ...pages.map((p) => ({ url: siteUrl(`/${p.slug}`), lastModified: p.updatedAt, changeFrequency: "monthly" as const, priority: 0.5 })),

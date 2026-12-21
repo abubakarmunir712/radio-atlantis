@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { Fragment, useState } from "react";
 import { Icon } from "@/components/icons";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import type { NowPlayingPayload } from "@/lib/now-playing";
 import { AlbumArt } from "@/components/player/album-art";
 import { artOf, useNowPlaying } from "@/components/player/now-playing-context";
@@ -36,6 +38,7 @@ function Chip({ className = "", children }: { className?: string; children: Reac
 
 /** Big round cover with a soft half-circle behind it, floating chips and the spinning play badge. */
 export function BreezeStage({ initial, badge }: { initial?: NowPlayingPayload | null; badge: string }) {
+  const t = useT();
   const { data } = useNowPlaying(initial);
   const track = data?.track;
   return (
@@ -77,6 +80,7 @@ export function BreezeStage({ initial, badge }: { initial?: NowPlayingPayload | 
 
 /** Live listener count with avatar-style dots. */
 export function BreezeListeners({ initial }: { initial?: NowPlayingPayload | null }) {
+  const t = useT();
   const { data } = useNowPlaying(initial);
   return (
     <div className="flex items-center gap-3">
@@ -92,11 +96,13 @@ export function BreezeListeners({ initial }: { initial?: NowPlayingPayload | nul
   );
 }
 
-/** Dark slanted ribbon scrolling the recently played titles. */
-export function BreezeRibbon({ initial }: { initial?: NowPlayingPayload | null }) {
+/** Dark slanted ribbon scrolling the recently played titles and/or the admin's own lines. */
+export function BreezeRibbon({ initial, mode = "tracks", custom = [] }: { initial?: NowPlayingPayload | null; mode?: "tracks" | "custom" | "both"; custom?: string[] }) {
+  const t = useT();
   const { data } = useNowPlaying(initial);
-  const titles = (data?.history ?? []).slice(0, 8).map((h) => h.title);
-  const items = titles.length ? titles : [t.nowPlaying.unknown];
+  const titles = mode === "custom" && custom.length ? [] : (data?.history ?? []).slice(0, 8).map((h) => h.title);
+  const lines = mode === "tracks" ? [] : custom;
+  const items = [...lines, ...titles].length ? [...lines, ...titles] : [t.nowPlaying.unknown];
   const row = (
     <span className="flex shrink-0 items-center gap-8 pr-8">
       {items.map((it, i) => (
@@ -124,6 +130,7 @@ export function BreezeRibbon({ initial }: { initial?: NowPlayingPayload | null }
 
 /** Track history as a rounded accordion; the current track is the open dark row. */
 export function BreezeHistory({ initial }: { initial?: NowPlayingPayload | null }) {
+  const t = useT();
   const { data } = useNowPlaying(initial);
   const [open, setOpen] = useState(0);
   const items = data?.history ?? [];
@@ -165,8 +172,80 @@ export function BreezeHistory({ initial }: { initial?: NowPlayingPayload | null 
   );
 }
 
+/** The next tracks in RadioDJ's queue as numbered white bars; hidden without RadioDJ. */
+export function BreezeUpNext({ initial }: { initial?: NowPlayingPayload | null }) {
+  const t = useT();
+  const { data } = useNowPlaying(initial);
+  const items = (data?.upNext ?? []).slice(0, 3);
+  if (!items.length) return null;
+  return (
+    <div className="mb-8">
+      <p className="mb-3 inline-flex items-center gap-2 text-sm font-semibold">
+        <span className="size-2 animate-pulse rounded-full bg-accent" aria-hidden="true" />
+        {t.breeze.comingUp}
+      </p>
+      <ol className="space-y-3">
+        {items.map((tr, i) => (
+          <li key={`${i}-${tr.text}`} className="flex items-center gap-4 rounded-[28px] bg-card px-4 py-3 shadow-(--shadow-sm) sm:px-5">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-brand text-sm font-bold text-brand-contrast">{i + 1}</span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate font-heading text-base font-bold sm:text-lg">{tr.title}</span>
+              {tr.artist && <span className="block truncate text-xs text-muted">{tr.artist}</span>}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** Link under the history to the full playlist page. */
+export function BreezePlaylistLink() {
+  const t = useT();
+  return (
+    <Link href="/playlist" className="mt-4 inline-flex items-center gap-2 rounded-full bg-card px-4 py-2 text-sm font-semibold shadow-(--shadow-sm) hover:bg-fg hover:text-bg">
+      {t.breeze.fullPlaylist} →
+    </Link>
+  );
+}
+
+/** Songs newly added to the RadioDJ library; hidden without RadioDJ. */
+export function BreezeAdded({ initial }: { initial?: NowPlayingPayload | null }) {
+  const t = useT();
+  const { data } = useNowPlaying(initial);
+  const items = (data?.added ?? []).slice(0, 8);
+  if (!items.length) return null;
+  const b = t.breeze;
+  return (
+    <section className="container-page mt-20" aria-labelledby="added-heading">
+      <p className="inline-flex items-center gap-2 text-sm font-semibold">
+        <span className="size-2 rounded-full bg-brand" aria-hidden="true" />
+        {b.addedKicker}
+      </p>
+      <h2 id="added-heading" className="display mt-3 text-4xl sm:text-5xl">
+        {b.addedTitle} <span className="bz-mark">{b.addedTitle2}</span>
+      </h2>
+      <p className="mt-3 max-w-md text-muted">{b.addedIntro}</p>
+      <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {items.map((tr, i) => (
+          <li key={`${i}-${tr.text}`} className="flex min-w-0 items-center gap-3 rounded-[28px] bg-card px-4 py-3 shadow-(--shadow-sm)">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full bg-surface-2" aria-hidden="true">
+              <Icon name="headphones" className="size-4" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate font-heading font-bold">{tr.title}</span>
+              {tr.artist && <span className="block truncate text-xs text-muted">{tr.artist}</span>}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** "Listen live" pill that toggles the stream. */
 export function BreezeListen() {
+  const t = useT();
   const { status, toggle, hasStream } = usePlayer();
   const on = status === "playing" || status === "loading" || status === "retrying";
   return (

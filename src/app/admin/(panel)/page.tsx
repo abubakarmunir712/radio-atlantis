@@ -2,18 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { and, count, desc, eq, gt } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { formatDate, t } from "@/i18n/dictionary";
+import { formatDate } from "@/i18n/dictionary";
+import { getLocale, getT } from "@/i18n/server";
 import { Icon } from "@/components/icons";
 import { EmptyState, PageHeader, StatusPill } from "@/components/admin/ui";
 import { LiveStatusCard } from "./live-status-card";
 
-export const metadata: Metadata = { title: t.admin.dashboard.title };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.dashboard.title };
+}
 
 function n(q: { n: number }[]) {
   return q[0]?.n ?? 0;
 }
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const t = await getT();
+  const locale = await getLocale();
   const d = db();
   const now = new Date();
   const published = n(d.select({ n: count() }).from(schema.posts).where(eq(schema.posts.status, "published")).all());
@@ -86,7 +92,7 @@ export default function DashboardPage() {
                         {p.title || "—"}
                       </Link>
                       <div className="flex shrink-0 items-center gap-3 text-xs text-muted">
-                        <span className="hidden sm:inline">{formatDate(p.updatedAt, { dateStyle: "medium" })}</span>
+                        <span className="hidden sm:inline">{formatDate(p.updatedAt, locale, { dateStyle: "medium" })}</span>
                         <StatusPill kind={scheduled ? "scheduled" : p.status}>
                           {scheduled ? t.admin.posts.scheduled : p.status === "published" ? t.admin.posts.published : t.admin.posts.draft}
                         </StatusPill>

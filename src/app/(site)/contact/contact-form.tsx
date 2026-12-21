@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { api, ApiError, fieldErrors } from "@/lib/client/api";
 
-const c = t.contact;
-
 export function ContactForm() {
+  const t = useT();
+  const c = t.contact;
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});

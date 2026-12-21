@@ -6,7 +6,8 @@ import { Icon } from "@/components/icons";
 import { Modal } from "@/components/admin/modal";
 import { useToast } from "@/components/admin/toast";
 import { Field } from "@/components/admin/ui";
-import { fmt, formatDate, t } from "@/i18n/dictionary";
+import { fmt, formatDate } from "@/i18n/dictionary";
+import { useLocale, useT } from "@/i18n/client";
 import { api, ApiError } from "@/lib/client/api";
 import { formatBytes } from "@/lib/client/upload";
 import type { MediaView } from "@/lib/queries/media";
@@ -15,6 +16,7 @@ import { UploadDropzone } from "./upload-dropzone";
 import { useMediaList } from "./use-media-list";
 
 export function MediaLibrary() {
+  const t = useT();
   const [q, setQ] = useState("");
   const list = useMediaList(q);
   const [selected, setSelected] = useState<MediaView | null>(null);
@@ -69,6 +71,8 @@ function MediaDetails({
   onSaved: (m: MediaView) => void;
   onDeleted: (id: number) => void;
 }) {
+  const t = useT();
+  const locale = useLocale();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -139,7 +143,7 @@ function MediaDetails({
               <dt className="text-muted">{t.admin.media.type}</dt>
               <dd>{media.mime}</dd>
               <dt className="text-muted">{t.admin.media.uploaded}</dt>
-              <dd>{formatDate(media.createdAt, { dateStyle: "medium", timeStyle: "short" })}</dd>
+              <dd>{formatDate(media.createdAt, locale, { dateStyle: "medium", timeStyle: "short" })}</dd>
               <dt className="sr-only">{t.admin.media.fileName}</dt>
               <dd className="col-span-2 truncate text-xs text-muted">{media.originalName}</dd>
             </dl>

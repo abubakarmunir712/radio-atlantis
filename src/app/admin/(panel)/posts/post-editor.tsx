@@ -9,7 +9,8 @@ import { TagInput } from "@/components/admin/tag-input";
 import { useToast } from "@/components/admin/toast";
 import { Field, StatusPill } from "@/components/admin/ui";
 import { Icon } from "@/components/icons";
-import { fmt, formatDate, t } from "@/i18n/dictionary";
+import { fmt, formatDate } from "@/i18n/dictionary";
+import { useLocale, useT } from "@/i18n/client";
 import { api, ApiError, fieldErrors } from "@/lib/client/api";
 import type { MediaView } from "@/lib/queries/media";
 import { slugify } from "@/lib/slug";
@@ -35,7 +36,6 @@ export type EditorInitial = {
   autosave: { form: PostForm; at: number } | null;
 };
 
-const p = t.admin.posts;
 const AUTOSAVE_MS = 3000;
 
 function toLocalInput(ms: number | null): string {
@@ -46,6 +46,9 @@ function toLocalInput(ms: number | null): string {
 }
 
 export function PostEditor({ initial }: { initial: EditorInitial }) {
+  const t = useT();
+  const locale = useLocale();
+  const p = t.admin.posts;
   const router = useRouter();
   const toast = useToast();
   const [id, setId] = useState(initial.id);
@@ -113,7 +116,7 @@ export function PostEditor({ initial }: { initial: EditorInitial }) {
     })();
     inflight.current = run;
     await run;
-  }, []);
+  }, [p.slugTaken]);
 
   // Debounced autosave after edits.
   useEffect(() => {
@@ -203,7 +206,7 @@ export function PostEditor({ initial }: { initial: EditorInitial }) {
       <div className="min-w-0 space-y-4">
         {restore && (
           <div role="status" className="flex flex-wrap items-center gap-3 rounded-xl bg-brand/15 p-3 text-sm">
-            <span className="flex-1">{fmt(p.restoreAutosave, { time: formatDate(restore.at, { dateStyle: "medium", timeStyle: "short" }) })}</span>
+            <span className="flex-1">{fmt(p.restoreAutosave, { time: formatDate(restore.at, locale, { dateStyle: "medium", timeStyle: "short" }) })}</span>
             <button type="button" className="btn-ghost py-1" onClick={applyRestore}>
               {p.restore}
             </button>
@@ -257,7 +260,7 @@ export function PostEditor({ initial }: { initial: EditorInitial }) {
               {autoState.kind === "saving"
                 ? p.autosaving
                 : autoState.kind === "saved" && autoState.at
-                  ? fmt(p.autosaved, { time: formatDate(autoState.at, { timeStyle: "short" }) })
+                  ? fmt(p.autosaved, { time: formatDate(autoState.at, locale, { timeStyle: "short" }) })
                   : autoState.kind === "dirty"
                     ? p.unsaved
                     : ""}

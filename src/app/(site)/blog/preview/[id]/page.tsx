@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { requireAdmin } from "@/lib/auth/session";
 import { postInput } from "@/lib/posts";
 import { getPostForPreview } from "@/lib/queries/posts";
 import { mediaById } from "@/lib/queries/media";
 import { PostArticle } from "@/components/site/post-article";
 
-export const metadata: Metadata = { title: t.blog.preview, robots: { index: false, follow: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.blog.preview, robots: { index: false, follow: false } };
+}
 
 // Admin-only (also guarded by proxy.ts). Shows unsaved autosaved edits when newer.
 export default async function PreviewPage({ params }: PageProps<"/blog/preview/[id]">) {
+  const t = await getT();
   await requireAdmin();
   const id = Number((await params).id);
   if (!Number.isSafeInteger(id)) notFound();

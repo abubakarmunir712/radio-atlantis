@@ -2,13 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { EmptyState, PageHeader } from "@/components/admin/ui";
 import { MessageItem } from "./message-item";
 
-export const metadata: Metadata = { title: t.admin.messages.title };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.messages.title };
+}
 
 export default async function MessagesPage({ searchParams }: PageProps<"/admin/messages">) {
+  const t = await getT();
   const unreadOnly = (await searchParams).filter === "unread";
   const q = db().select().from(schema.contactMessages);
   const rows = (unreadOnly ? q.where(eq(schema.contactMessages.read, false)) : q).orderBy(desc(schema.contactMessages.createdAt)).limit(200).all();

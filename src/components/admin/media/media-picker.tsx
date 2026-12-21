@@ -4,13 +4,14 @@ import Image from "next/image";
 import { useState } from "react";
 import { Icon } from "@/components/icons";
 import { Modal } from "@/components/admin/modal";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import type { MediaView } from "@/lib/queries/media";
 import { MediaGrid } from "./media-grid";
 import { UploadDropzone } from "./upload-dropzone";
 import { useMediaList } from "./use-media-list";
 
 export function MediaPicker({ open, onClose, onSelect }: { open: boolean; onClose: () => void; onSelect: (m: MediaView) => void }) {
+  const t = useT();
   return (
     <Modal open={open} onClose={onClose} title={t.admin.media.pickerTitle} wide>
       {open && <PickerBody onSelect={onSelect} />}
@@ -19,6 +20,7 @@ export function MediaPicker({ open, onClose, onSelect }: { open: boolean; onClos
 }
 
 function PickerBody({ onSelect }: { onSelect: (m: MediaView) => void }) {
+  const t = useT();
   const [q, setQ] = useState("");
   const list = useMediaList(q);
   return (
@@ -49,6 +51,7 @@ export function MediaField({
   onChange: (m: MediaView | null) => void;
   aspect?: string;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   return (
     <div id={id}>

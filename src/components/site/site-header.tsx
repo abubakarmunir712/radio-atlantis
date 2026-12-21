@@ -6,12 +6,14 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/icons";
+import { LanguageSwitch } from "@/components/language-switch";
 import { OnAirBadge } from "@/components/player/on-air-badge";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 
 export type NavItem = { href: string; label: string };
 
 export function SiteHeader({ stationName, logoUrl, nav }: { stationName: string; logoUrl: string; nav: NavItem[] }) {
+  const t = useT();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   // Close the mobile menu when the route changes.
@@ -53,6 +55,10 @@ export function SiteHeader({ stationName, logoUrl, nav }: { stationName: string;
         </nav>
         <div className="ml-auto hidden sm:block md:ml-3">
           <OnAirBadge compact onPanel />
+        </div>
+        {/* Between md and lg the nav fills the pill; the footer has the switch there. */}
+        <div className="hidden lg:block">
+          <LanguageSwitch />
         </div>
         <button
           type="button"
@@ -96,6 +102,7 @@ function MobileMenu({
   logoUrl: string;
   onClose: () => void;
 }) {
+  const t = useT();
   const firstLink = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -144,8 +151,9 @@ function MobileMenu({
           ))}
         </ul>
       </nav>
-      <div className="container-page pb-[calc(var(--player-h)+2rem)]">
+      <div className="container-page flex flex-wrap items-center justify-between gap-4 pb-[calc(var(--player-h)+2rem)]">
         <OnAirBadge onPanel />
+        <LanguageSwitch />
       </div>
     </div>,
     document.body,

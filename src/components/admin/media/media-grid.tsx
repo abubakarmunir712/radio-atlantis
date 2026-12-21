@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import type { MediaView } from "@/lib/queries/media";
 
 export function MediaGrid({
@@ -21,6 +21,7 @@ export function MediaGrid({
   emptyText: string;
   selectedId?: number | null;
 }) {
+  const t = useT();
   if (!loading && items.length === 0) return <p className="py-10 text-center text-sm text-muted">{emptyText}</p>;
   return (
     <div>

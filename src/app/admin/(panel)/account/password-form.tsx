@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { Field } from "@/components/admin/ui";
 import { useToast } from "@/components/admin/toast";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { api, ApiError } from "@/lib/client/api";
 
 export function PasswordForm() {
+  const t = useT();
   const toast = useToast();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);

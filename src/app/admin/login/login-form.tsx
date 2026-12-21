@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { api, ApiError } from "@/lib/client/api";
 
 export function LoginForm({ next }: { next: string }) {
+  const t = useT();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 

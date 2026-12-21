@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { PageHeader } from "@/components/admin/ui";
 import { MediaLibrary } from "@/components/admin/media/media-library";
 
-export const metadata: Metadata = { title: t.admin.media.title };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.media.title };
+}
 
-export default function MediaPage() {
+export default async function MediaPage() {
+  const t = await getT();
   return (
     <>
       <PageHeader title={t.admin.media.title} />

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { getTag, listPublishedPosts } from "@/lib/queries/posts";
 import { PostCard } from "@/components/site/post-card";
 import { Icon } from "@/components/icons";
@@ -14,6 +15,7 @@ function parse(sp: Record<string, string | string[] | undefined>) {
 }
 
 export async function generateMetadata({ searchParams }: PageProps<"/blog">): Promise<Metadata> {
+  const t = await getT();
   const { page, tag } = parse(await searchParams);
   const tagInfo = tag ? getTag(tag) : null;
   const title = tagInfo ? fmt(t.blog.taggedWith, { tag: tagInfo.name }) : t.blog.title;
@@ -27,6 +29,7 @@ export async function generateMetadata({ searchParams }: PageProps<"/blog">): Pr
 }
 
 export default async function BlogPage({ searchParams }: PageProps<"/blog">) {
+  const t = await getT();
   const { page, tag } = parse(await searchParams);
   const tagInfo = tag ? getTag(tag) : null;
   if (tag && !tagInfo) notFound();

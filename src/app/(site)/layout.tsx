@@ -1,16 +1,18 @@
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { navPages } from "@/lib/queries/pages";
-import { getSettings } from "@/lib/settings";
+import { getLocalizedSettings } from "@/lib/settings";
 import { PlayerBar } from "@/components/player/player-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader, type NavItem } from "@/components/site/site-header";
 
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const s = getSettings();
+  const t = await getT();
+  const s = await getLocalizedSettings();
   const nav: NavItem[] = [
     { href: "/", label: t.nav.home },
     { href: "/blog", label: t.nav.blog },
     { href: "/schedule", label: t.nav.schedule },
+    { href: "/playlist", label: t.nav.playlist },
     { href: "/djs", label: t.nav.djs },
     ...navPages().map((p) => ({ href: `/${p.slug}`, label: p.title })),
     { href: "/contact", label: t.nav.contact },

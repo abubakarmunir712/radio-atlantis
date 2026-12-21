@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { Icon } from "@/components/icons";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 
 /** Native <dialog> modal: focus trapping, Esc to close and inert background for free. */
 export function Modal({
@@ -18,7 +18,9 @@ export function Modal({
   children: React.ReactNode;
   wide?: boolean;
 }) {
+  const t = useT();
   const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
     const d = ref.current;
     if (!d) return;
@@ -29,15 +31,17 @@ export function Modal({
   return (
     <dialog
       ref={ref}
-      onClose={onClose}
+      // React propagates a nested dialog's close event to its ancestors, so a
+      // picker opened from inside this modal would otherwise close it too.
+      onClose={(e) => e.target === e.currentTarget && onClose()}
       onClick={(e) => e.target === ref.current && onClose()}
-      aria-labelledby="modal-title"
+      aria-labelledby={titleId}
       className={`m-auto w-[calc(100%-2rem)] ${wide ? "max-w-5xl" : "max-w-lg"} rounded-2xl border border-border bg-surface p-0 text-fg backdrop:bg-black/70`}
     >
       {open && (
         <div className="flex max-h-[85dvh] flex-col">
           <div className="flex items-center justify-between border-b border-border px-5 py-3">
-            <h2 id="modal-title" className="text-lg font-semibold">
+            <h2 id={titleId} className="text-lg font-semibold">
               {title}
             </h2>
             <button type="button" onClick={onClose} className="grid size-9 place-items-center rounded-full hover:bg-surface-2" aria-label={t.common.close}>

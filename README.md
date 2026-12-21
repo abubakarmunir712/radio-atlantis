@@ -8,6 +8,7 @@ Public website + CMS for an internet radio station whose audio runs on SonicPane
 
 - **Persistent player** in the root layout: keeps playing across page navigation. It has play/pause, volume/mute, loading/error states and auto-reconnect with backoff plus a stall watchdog. The stream URL gets a cache-busting param on each play (`preload="none"`), and the MediaSession API provides lock-screen controls and metadata.
 - **Now playing**: album art (also on every history row; missing covers are looked up via iTunes and served same-origin), title/artist, listeners, bitrate, an *On Air: DJ* (with photo) vs *AutoDJ* badge, and the last 20 tracks. Polls every 10s and pauses while the tab is hidden.
+- **Playlist**: every track that goes on air is logged (a background poller runs even when nobody has the site open) and listed per day on `/playlist`. With RadioDJ connected, the home page also shows the next 3 queued tracks and the newest songs in the library.
 - **Pages**: Home, News (pagination + tag filter), post, weekly schedule (with "on now"), DJs/Team, Contact, and admin-editable simple pages (About, …).
 - **SEO**: per-page metadata, OpenGraph/Twitter cards, `sitemap.xml`, `robots.txt`, RSS (`/feed.xml`), JSON-LD (BlogPosting, RadioStation).
 - **Admin** (`/admin`):
@@ -63,6 +64,7 @@ All variables are documented in [`.env.example`](.env.example). The important on
 | `SESSION_SECRET` | ≥ 32 random chars (`openssl rand -base64 48`). Required in production. |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First-run admin seed. |
 | `COVER_LOOKUP` | `itunes` (default) fills in album covers for the track history; `off` disables it. |
+| `RADIODJ_TOKEN` | Enables RadioDJ pushing the current track, cover, queue and new songs to `/api/ingest/radiodj`. Setup: [`deploy/radiodj/README.md`](deploy/radiodj/README.md). |
 | `TRUST_PROXY` | `1` behind Caddy/nginx so rate limits use `X-Forwarded-For`. |
 | `SMTP_*`, `CONTACT_TO` | Optional email notification for contact-form messages. |
 
@@ -157,7 +159,7 @@ src/
   components/player/   persistent player, now-playing context & widgets
   components/admin/    admin UI, Tiptap editor, media library
   db/                  Drizzle schema, connection + migrations, first-run seed
-  i18n/dictionary.ts   every UI string (public + admin)
+  i18n/               UI strings (en.ts, nl.ts), locale helpers, getT()/useT()
   lib/sonic.ts         ALL parsing of the SonicPanel JSON (undocumented upstream)
   lib/storage/         StorageDriver interface + LocalDiskDriver
   lib/sanitize.ts      HTML allowlist (applied on save and on render)
@@ -168,7 +170,9 @@ scripts/               mock SonicPanel, DB snapshot, standalone finalizer
 
 ### Changing language
 
-Every UI string is in [`src/i18n/dictionary.ts`](src/i18n/dictionary.ts). Translate the values and set `LOCALE` (used for `<html lang>`, dates and RSS).
+The site and admin panel are available in Dutch (default) and English. Visitors switch with the NL/EN toggle in the header (or the admin sidebar), which stores a `lang` cookie for a year. Without the cookie, the browser's `Accept-Language` decides: English only when the browser prefers English over Dutch, Dutch otherwise. URLs are the same in both languages; `<html lang>` and dates follow the chosen language. The RSS feed always declares the default language.
+
+Every UI string is in [`src/i18n/en.ts`](src/i18n/en.ts) and [`src/i18n/nl.ts`](src/i18n/nl.ts). To add a string, add the key to `en.ts` and the same key to `nl.ts`; `nl` is typed against the English shape, so `npm run typecheck` fails if a key is missing on either side. Read strings with `const t = await getT()` (from `@/i18n/server`) in server components, `generateMetadata` and route handlers, and with `const t = useT()` (from `@/i18n/client`) in client components. Never read `t` at module level: it has to be resolved per request. Use `fmt(t.some.key, { name })` for `{placeholders}` and `formatDate(date, locale, opts)` with `getLocale()` / `useLocale()` for dates. Locales, the default and the cookie name live in [`src/i18n/dictionary.ts`](src/i18n/dictionary.ts).
 
 ### If SonicPanel's JSON changes
 

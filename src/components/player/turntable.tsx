@@ -1,6 +1,7 @@
 "use client";
 
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import type { NowPlayingPayload } from "@/lib/now-playing";
 import { artOf, useNowPlaying } from "./now-playing-context";
 import { usePlayer } from "./player-context";
@@ -12,6 +13,7 @@ import { Vinyl } from "./vinyl";
  * toggles the stream.
  */
 export function Turntable({ initial }: { initial?: NowPlayingPayload | null }) {
+  const t = useT();
   const { data } = useNowPlaying(initial);
   const { status, toggle, hasStream } = usePlayer();
   const playing = status === "playing";

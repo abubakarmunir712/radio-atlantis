@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { currentShow, nowInZone } from "@/lib/schedule";
 import { listShows } from "@/lib/queries/shows";
 import { getSettings } from "@/lib/settings";
 import { PageTitle } from "@/components/site/page-title";
 
-export const metadata: Metadata = {
-  title: t.schedule.title,
-  description: t.schedule.description,
-  alternates: { canonical: "/schedule" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return {
+    title: t.schedule.title,
+    description: t.schedule.description,
+    alternates: { canonical: "/schedule" },
+  };
+}
 
-export default function SchedulePage() {
+export default async function SchedulePage() {
+  const t = await getT();
   const { timezone } = getSettings();
   const shows = listShows();
   const now = nowInZone(timezone);

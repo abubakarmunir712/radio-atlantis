@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { Icon } from "@/components/icons";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 
 export function TagInput({ id, value, onChange }: { id: string; value: string[]; onChange: (tags: string[]) => void }) {
+  const t = useT();
   const [draft, setDraft] = useState("");
 
   function commit(raw: string) {

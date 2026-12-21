@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { formatDate } from "@/i18n/dictionary";
+import { getLocale } from "@/i18n/server";
 import type { PostCard as PostCardData } from "@/lib/queries/posts";
 
-export function PostCard({ post, priority = false, as: H = "h3" }: { post: PostCardData; priority?: boolean; as?: "h2" | "h3" }) {
+export async function PostCard({ post, priority = false, as: H = "h3" }: { post: PostCardData; priority?: boolean; as?: "h2" | "h3" }) {
+  const locale = await getLocale();
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border-(length:--bw) border-line bg-card transition-shadow hover:shadow-(--shadow-lg)">
       <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/10] overflow-hidden border-b-(length:--bw) border-line bg-brand" tabIndex={-1} aria-hidden="true">
@@ -24,7 +26,7 @@ export function PostCard({ post, priority = false, as: H = "h3" }: { post: PostC
       <div className="flex flex-1 flex-col p-4">
         {post.publishedAt && (
           <time dateTime={post.publishedAt.toISOString()} className="kicker text-muted">
-            {formatDate(post.publishedAt)}
+            {formatDate(post.publishedAt, locale)}
           </time>
         )}
         <H className="display mt-2 text-[1.75rem] leading-[0.95]">

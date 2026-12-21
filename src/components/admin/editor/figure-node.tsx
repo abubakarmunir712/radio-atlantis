@@ -3,7 +3,8 @@
 import { TextSelection } from "@tiptap/pm/state";
 import { Node, NodeViewWrapper, ReactNodeViewRenderer, type NodeViewProps } from "@tiptap/react";
 import { Icon } from "@/components/icons";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { useUploadProgress } from "./upload-store";
 
 export type FigureAlign = "left" | "center" | "right";
@@ -117,15 +118,17 @@ export const Figure = Node.create({
 });
 
 const ALIGNS: FigureAlign[] = ["left", "center", "right"];
-const SIZES: { v: FigureSize; label: string }[] = [
-  { v: "small", label: t.admin.editor.sizeSmall },
-  { v: "medium", label: t.admin.editor.sizeMedium },
-  { v: "large", label: t.admin.editor.sizeLarge },
-  { v: "full", label: t.admin.editor.sizeFull },
-];
-const alignLabel = { left: t.admin.editor.alignLeft, center: t.admin.editor.alignCenter, right: t.admin.editor.alignRight };
+// Labels are dictionary keys under t.admin.editor.
+const SIZES = [
+  { v: "small", key: "sizeSmall" },
+  { v: "medium", key: "sizeMedium" },
+  { v: "large", key: "sizeLarge" },
+  { v: "full", key: "sizeFull" },
+] as const satisfies readonly { v: FigureSize; key: string }[];
+const ALIGN_KEYS = { left: "alignLeft", center: "alignCenter", right: "alignRight" } as const;
 
 function FigureView({ node, updateAttributes, deleteNode, selected, editor }: NodeViewProps) {
+  const t = useT();
   const a = node.attrs as FigureAttrs;
   const pct = useUploadProgress(a.uploadId);
   const uploading = a.uploadId !== null;
@@ -169,11 +172,11 @@ function FigureView({ node, updateAttributes, deleteNode, selected, editor }: No
                   key={al}
                   type="button"
                   aria-pressed={a.align === al}
-                  title={alignLabel[al]}
+                  title={t.admin.editor[ALIGN_KEYS[al]]}
                   onClick={() => updateAttributes({ align: al })}
                   className={`rounded-full px-2 py-1 text-xs ${a.align === al ? "bg-brand text-brand-contrast" : "bg-surface-2"}`}
                 >
-                  {alignLabel[al]}
+                  {t.admin.editor[ALIGN_KEYS[al]]}
                 </button>
               ))}
             </div>
@@ -186,7 +189,7 @@ function FigureView({ node, updateAttributes, deleteNode, selected, editor }: No
                   onClick={() => updateAttributes({ size: s.v })}
                   className={`rounded-full px-2 py-1 text-xs ${a.size === s.v ? "bg-brand text-brand-contrast" : "bg-surface-2"}`}
                 >
-                  {s.label}
+                  {t.admin.editor[s.key]}
                 </button>
               ))}
             </div>

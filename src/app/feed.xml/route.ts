@@ -3,8 +3,8 @@ import { db, schema } from "@/db";
 import { siteUrl } from "@/lib/env";
 import { allPublishedPosts } from "@/lib/queries/posts";
 import { renderContent } from "@/lib/sanitize";
-import { getSettings } from "@/lib/settings";
-import { LOCALE } from "@/i18n/dictionary";
+import { getSettings, localizeSettings } from "@/lib/settings";
+import { DEFAULT_LOCALE } from "@/i18n/dictionary";
 
 export const dynamic = "force-dynamic";
 
@@ -13,8 +13,10 @@ const cdata = (s: string) => `<![CDATA[${s.replace(/]]>/g, "]]]]><![CDATA[>")}]]
 // Feed readers need absolute URLs.
 const absolutize = (html: string) => html.replace(/(src|href)="\/(?!\/)/g, `$1="${siteUrl("/")}`);
 
+// The feed is cached publicly, so it can't follow the visitor's language; posts
+// are written in the station's language anyway.
 export async function GET() {
-  const s = getSettings();
+  const s = localizeSettings(getSettings(), DEFAULT_LOCALE);
   const posts = allPublishedPosts(30);
   const ids = posts.map((p) => p.id);
   const bodies = new Map(
@@ -45,7 +47,7 @@ ${p.cover ? `<enclosure url="${esc(siteUrl(p.cover.url))}" type="${p.cover.mime}
 <title>${esc(s.stationName)}</title>
 <link>${siteUrl("/blog")}</link>
 <description>${esc(s.tagline)}</description>
-<language>${LOCALE}</language>
+<language>${DEFAULT_LOCALE}</language>
 <atom:link href="${siteUrl("/feed.xml")}" rel="self" type="application/rss+xml"/>
 ${posts[0]?.publishedAt ? `<lastBuildDate>${posts[0].updatedAt.toUTCString()}</lastBuildDate>` : ""}
 ${items}

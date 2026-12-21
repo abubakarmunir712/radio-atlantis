@@ -2,13 +2,14 @@
 
 import { useRef, useState } from "react";
 import { Icon } from "@/components/icons";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import type { MediaView } from "@/lib/queries/media";
 import { ACCEPT, uploadImage } from "@/lib/client/upload";
 
 type Job = { id: number; name: string; pct: number; error?: string };
 
 export function UploadDropzone({ onUploaded, compact = false }: { onUploaded: (m: MediaView) => void; compact?: boolean }) {
+  const t = useT();
   const input = useRef<HTMLInputElement>(null);
   const [drag, setDrag] = useState(false);
   const [jobs, setJobs] = useState<Job[]>([]);

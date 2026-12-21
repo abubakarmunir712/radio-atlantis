@@ -1,13 +1,14 @@
 "use client";
 
 import { Icon } from "@/components/icons";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { AlbumArt } from "./album-art";
 import { artOf, useNowPlaying } from "./now-playing-context";
 import { PlayButton } from "./play-button";
 import { usePlayer } from "./player-context";
 
 export function PlayerBar({ stationName }: { stationName: string }) {
+  const t = useT();
   const { data } = useNowPlaying();
   const { status, volume, muted, setVolume, toggleMute } = usePlayer();
   const title = data?.track?.title || stationName;

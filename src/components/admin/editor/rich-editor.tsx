@@ -8,7 +8,8 @@ import { Placeholder } from "@tiptap/extensions";
 import { useEffect, useRef, useState } from "react";
 import { MediaPicker } from "@/components/admin/media/media-picker";
 import { useToast } from "@/components/admin/toast";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { parseEmbedUrl } from "@/lib/embed";
 import { ACCEPT, uploadImage } from "@/lib/client/upload";
 import type { MediaView } from "@/lib/queries/media";
@@ -18,6 +19,7 @@ import { uploadProgress } from "./upload-store";
 import { Toolbar } from "./toolbar";
 
 export function RichEditor({ initialHtml, onChange, label }: { initialHtml: string; onChange: (html: string) => void; label: string }) {
+  const t = useT();
   const toast = useToast();
   const fileInput = useRef<HTMLInputElement>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -150,6 +152,7 @@ export function RichEditor({ initialHtml, onChange, label }: { initialHtml: stri
 }
 
 function WordCount({ editor }: { editor: Editor | null }) {
+  const t = useT();
   const words = useEditorState({
     editor,
     selector: ({ editor }) => (editor ? editor.state.doc.textContent.split(/\s+/).filter(Boolean).length : 0),

@@ -1,9 +1,10 @@
 import { db, schema } from "@/db";
+import { getLocale } from "@/i18n/server";
 import { env } from "@/lib/env";
-import { settingsSchema, type Settings, type settingsUpdateSchema } from "./settings-shared";
+import { localizeSettings, settingsSchema, type Settings, type settingsUpdateSchema } from "./settings-shared";
 import type { z } from "zod";
 
-export { SOCIAL_KEYS, settingsSchema, settingsUpdateSchema, socialsSchema, type Settings } from "./settings-shared";
+export { localizeSettings, SOCIAL_KEYS, settingsSchema, settingsUpdateSchema, socialsSchema, type Settings } from "./settings-shared";
 
 /** All settings with defaults applied. Invalid stored values fall back to defaults. */
 export function getSettings(): Settings {
@@ -21,6 +22,11 @@ export function getSettings(): Settings {
     out[key] = parsed.success ? parsed.data : shape[key].parse(undefined);
   }
   return out as Settings;
+}
+
+/** Settings for rendering the public site in the visitor's language. */
+export async function getLocalizedSettings(): Promise<Settings> {
+  return localizeSettings(getSettings(), await getLocale());
 }
 
 export function saveSettings(update: z.infer<typeof settingsUpdateSchema>): Settings {

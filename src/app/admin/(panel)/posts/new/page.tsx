@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { PageHeader } from "@/components/admin/ui";
 import { PostEditor } from "../post-editor";
 
-export const metadata: Metadata = { title: t.admin.posts.new };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.posts.new };
+}
 
-export default function NewPostPage() {
+export default async function NewPostPage() {
+  const t = await getT();
   return (
     <>
       <PageHeader title={t.admin.posts.new} />

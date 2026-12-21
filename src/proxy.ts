@@ -42,7 +42,10 @@ export function proxy(req: NextRequest) {
   const { pathname } = req.nextUrl;
   const isApi = pathname.startsWith("/api/");
 
-  if (isApi && isMutating(req.method) && !isSameOrigin(req)) {
+  // /api/ingest/* is called by software outside the browser (RadioDJ) and is
+  // authenticated by a token, not cookies, so there is no CSRF to defend.
+  const isIngest = pathname.startsWith("/api/ingest/");
+  if (isApi && !isIngest && isMutating(req.method) && !isSameOrigin(req)) {
     return NextResponse.json({ error: "Bad origin" }, { status: 403 });
   }
 

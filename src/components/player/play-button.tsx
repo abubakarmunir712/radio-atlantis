@@ -1,10 +1,12 @@
 "use client";
 
 import { Icon } from "@/components/icons";
-import { fmt, t } from "@/i18n/dictionary";
+import { fmt } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 import { usePlayer } from "./player-context";
 
 export function PlayButton({ size = "md", className = "", onPanel = false }: { size?: "md" | "lg"; className?: string; onPanel?: boolean }) {
+  const t = useT();
   const { status, toggle, hasStream, attempt } = usePlayer();
   const active = status === "playing" || status === "loading" || status === "retrying";
   const busy = status === "loading" || status === "retrying";

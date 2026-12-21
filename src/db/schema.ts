@@ -173,9 +173,26 @@ export const contactMessages = sqliteTable(
   (t) => [index("contact_read_idx").on(t.read, t.createdAt)],
 );
 
+// Every track that went on air, logged by the now-playing poller (lib/plays.ts).
+export const plays = sqliteTable(
+  "plays",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    artist: text("artist").notNull().default(""),
+    title: text("title").notNull(),
+    album: text("album").notNull().default(""),
+    // "Artist - Title" as shown in lists and used to detect track changes.
+    text: text("text").notNull(),
+    source: text("source", { enum: ["sonic", "radiodj"] }).notNull(),
+    playedAt: integer("played_at", { mode: "timestamp_ms" }).notNull(),
+  },
+  (t) => [index("plays_played_idx").on(t.playedAt)],
+);
+
 export type Post = typeof posts.$inferSelect;
 export type Media = typeof media.$inferSelect;
 export type Dj = typeof djs.$inferSelect;
 export type Show = typeof shows.$inferSelect;
 export type Page = typeof pages.$inferSelect;
 export type ContactMessage = typeof contactMessages.$inferSelect;
+export type Play = typeof plays.$inferSelect;

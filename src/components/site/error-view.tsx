@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
-import { t } from "@/i18n/dictionary";
+import { useT } from "@/i18n/client";
 
 export function ErrorView({ code, title, text, action }: { code: string; title: string; text: string; action?: React.ReactNode }) {
+  const t = useT();
   return (
     <div className="container-page py-12 sm:py-20">
       <div className="frame">

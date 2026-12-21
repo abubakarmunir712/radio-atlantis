@@ -2,18 +2,22 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { count } from "drizzle-orm";
 import { db, schema } from "@/db";
-import { t } from "@/i18n/dictionary";
+import { getT } from "@/i18n/server";
 import { getSessionUser } from "@/lib/auth/session";
 import { getSettings } from "@/lib/settings";
 import { LoginForm } from "./login-form";
 
-export const metadata: Metadata = { title: t.admin.login.title, robots: { index: false } };
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getT();
+  return { title: t.admin.login.title, robots: { index: false } };
+}
 
 function safeNext(next: unknown): string {
   return typeof next === "string" && next.startsWith("/admin") && !next.startsWith("//") ? next : "/admin";
 }
 
 export default async function LoginPage({ searchParams }: PageProps<"/admin/login">) {
+  const t = await getT();
   const { next } = await searchParams;
   if (await getSessionUser()) redirect(safeNext(next));
   const [{ n }] = db().select({ n: count() }).from(schema.users).all();

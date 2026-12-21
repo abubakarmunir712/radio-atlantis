@@ -32,7 +32,7 @@ export const djInput = z.object({
 
 // Slugs that would collide with real routes at the site root.
 export const RESERVED_SLUGS = new Set([
-  "admin", "api", "blog", "schedule", "djs", "contact", "uploads", "feed.xml", "sitemap.xml", "robots.txt",
+  "admin", "api", "blog", "schedule", "playlist", "djs", "contact", "uploads", "feed.xml", "sitemap.xml", "robots.txt",
   "icon.svg", "favicon.ico", "_next", "preview", "login", "rss", "feed",
 ]);
 
