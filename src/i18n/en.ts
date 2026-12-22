@@ -477,6 +477,8 @@ export const en = {
       tickerBoth: "My own text and the tracks",
       tickerText: "Ribbon text",
       tickerTextHint: "One item per line.",
+      hideArtists: "Hide these artists (jingles)",
+      hideArtistsHint: "Tracks by these artists are left out of the ribbon, the history and the playlist. One name per line, exactly as in the track tag.",
       saved: "Settings saved.",
     },
   },

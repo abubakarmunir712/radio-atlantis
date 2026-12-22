@@ -199,6 +199,19 @@ export function BreezeUpNext({ initial }: { initial?: NowPlayingPayload | null }
   );
 }
 
+/** Song on air, sized to fit inside the round badge of the "what's on now" block. */
+export function BreezeOnAirTrack({ initial, fallback }: { initial?: NowPlayingPayload | null; fallback: string }) {
+  const { data } = useNowPlaying(initial);
+  const track = data?.track;
+  if (!track) return <span className="display text-center text-4xl leading-none">{fallback}</span>;
+  return (
+    <span className="block min-w-0 px-7 text-center">
+      <span className="line-clamp-3 font-heading text-xl leading-tight font-extrabold break-words sm:text-2xl">{track.title}</span>
+      {track.artist && <span className="mt-2 line-clamp-2 text-sm leading-snug font-semibold opacity-75 break-words">{track.artist}</span>}
+    </span>
+  );
+}
+
 /** Link under the history to the full playlist page. */
 export function BreezePlaylistLink() {
   const t = useT();

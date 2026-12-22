@@ -188,6 +188,7 @@ export function SettingsForm({ initial, envStreamUrl }: { initial: Settings; env
             />
           </Field>
           {s.tickerMode !== "tracks" && text("tickerText", st.tickerText, { textarea: true, rows: 5, max: 1000, hint: st.tickerTextHint })}
+          {text("hideArtists", st.hideArtists, { textarea: true, rows: 3, max: 1000, hint: st.hideArtistsHint })}
         </>,
       )}
 

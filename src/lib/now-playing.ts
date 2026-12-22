@@ -5,6 +5,7 @@ import { displayListeners } from "@/lib/listeners";
 import { logPlay, recentPlays } from "@/lib/plays";
 import { radioDj, type AddedSong } from "@/lib/radiodj";
 import { getSettings } from "@/lib/settings";
+import { isHiddenTrack } from "@/lib/settings-shared";
 import { fetchSonic, offline, type NowPlaying, type Track } from "@/lib/sonic";
 import { findLiveDj } from "@/lib/queries/djs";
 
@@ -66,7 +67,8 @@ async function refresh(): Promise<Merged> {
   try {
     const data = withRadioDj(await fetchSonicOrOffline(url));
     if (data.track) {
-      logPlay({ ...data.track, album: data.album }, radioDj().current ? "radiodj" : "sonic");
+      // Jingles aren't logged, so they never show up in the history or playlist.
+      if (!isHiddenTrack(data.track, getSettings())) logPlay({ ...data.track, album: data.album }, radioDj().current ? "radiodj" : "sonic");
       if (data.art) rememberArt(data.track, data.art);
       // No art from the radio server: try the cover lookup (bounded wait).
       else data.art = await lookupNow(data.track);
@@ -133,7 +135,7 @@ export async function getNowPlayingPayload(): Promise<NowPlayingPayload> {
     added: rdj.added,
     djProfile: np.dj.live ? findLiveDj(np.dj.name) : null,
     artLocal: current && isArtReady(current) ? current : null,
-    history: mergedHistory(np).map((t) => {
+    history: mergedHistory(np).filter((t) => !isHiddenTrack(t, s)).map((t) => {
       const url = cachedCover(t);
       if (!url) return { ...t, art: null };
       const path = registerArt(url, t.text);

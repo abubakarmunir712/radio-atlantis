@@ -5,6 +5,7 @@ import { getLocale, getT } from "@/i18n/server";
 import { playsPage } from "@/lib/plays";
 import { addDays, dateInZone, startOfDayInZone } from "@/lib/schedule";
 import { getSettings } from "@/lib/settings";
+import { isHiddenTrack } from "@/lib/settings-shared";
 import { Icon } from "@/components/icons";
 import { PageTitle } from "@/components/site/page-title";
 
@@ -19,7 +20,8 @@ export default async function PlaylistPage({ searchParams }: PageProps<"/playlis
   const t = await getT();
   const p = t.playlist;
   const locale = await getLocale();
-  const { timezone } = getSettings();
+  const settings = getSettings();
+  const { timezone } = settings;
   const today = dateInZone(timezone);
   const raw = (await searchParams).date;
   const asked = typeof raw === "string" && DATE_RE.test(raw) && !Number.isNaN(Date.parse(raw)) ? raw : today;
@@ -27,7 +29,8 @@ export default async function PlaylistPage({ searchParams }: PageProps<"/playlis
 
   const from = startOfDayInZone(date, timezone);
   const to = startOfDayInZone(addDays(date, 1), timezone);
-  const { items, total } = playsPage({ from, to, perPage: 2000 });
+  const items = playsPage({ from, to, perPage: 2000 }).items.filter((play) => !isHiddenTrack(play, settings));
+  const total = items.length;
   const dayLabel = formatDate(from, locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }, timezone);
 
   const pill = "inline-flex items-center gap-1.5 rounded-full bg-card px-4 py-2 text-sm font-semibold shadow-(--shadow-sm) hover:bg-fg hover:text-bg";

@@ -4,7 +4,7 @@ import { fmt, formatDate } from "@/i18n/dictionary";
 import { getLocale, getT } from "@/i18n/server";
 import { SOCIAL_KEYS } from "@/lib/settings-shared";
 import { Turntable } from "@/components/player/turntable";
-import { BreezeAdded, BreezeHistory, BreezeListen, BreezeListeners, BreezePlaylistLink, BreezeRibbon, BreezeStage, BreezeUpNext } from "./breeze-live";
+import { BreezeAdded, BreezeHistory, BreezeListen, BreezeListeners, BreezeOnAirTrack, BreezePlaylistLink, BreezeRibbon, BreezeStage, BreezeUpNext } from "./breeze-live";
 import type { HomeData } from "./types";
 
 
@@ -95,11 +95,8 @@ export async function BreezeHome({ s, np, onNow, upNext, posts }: HomeData) {
 
       <section className="container-page mt-20" aria-labelledby="on-now">
         <div className="grid grid-cols-1 items-center gap-8 rounded-[40px] bg-fg p-8 text-bg sm:p-12 lg:grid-cols-[auto_1fr]">
-          <div className="mx-auto grid size-48 place-items-center rounded-full bg-brand text-brand-contrast sm:size-56" aria-hidden="true">
-            <span className="display text-center text-4xl leading-none">
-              {onNow ? onNow.startTime : "24/7"}
-              {onNow && <span className="mt-1 block text-base font-semibold opacity-75">– {onNow.endTime}</span>}
-            </span>
+          <div className="mx-auto grid size-48 place-items-center overflow-hidden rounded-full bg-brand text-brand-contrast sm:size-56">
+            <BreezeOnAirTrack initial={np} fallback="24/7" />
           </div>
           <div>
             <h2 id="on-now" className="display text-4xl sm:text-5xl">
@@ -108,6 +105,9 @@ export async function BreezeHome({ s, np, onNow, upNext, posts }: HomeData) {
             {onNow ? (
               <>
                 <p className="mt-4 font-heading text-2xl font-bold">{onNow.name}</p>
+                <p className="mt-1 font-semibold tabular-nums opacity-75">
+                  {onNow.startTime} – {onNow.endTime}
+                </p>
                 {onNow.dj && <p className="mt-1 opacity-75">{fmt(t.schedule.hostedBy, { name: onNow.dj.name })}</p>}
                 {onNow.description && <p className="mt-3 max-w-xl opacity-75">{onNow.description}</p>}
               </>

@@ -479,6 +479,8 @@ export const nl: Dict = {
       tickerBoth: "Mijn eigen tekst en de nummers",
       tickerText: "Tekst in de balk",
       tickerTextHint: "Eén item per regel.",
+      hideArtists: "Deze artiesten verbergen (jingles)",
+      hideArtistsHint: "Tracks van deze artiesten worden niet getoond in de balk, de geschiedenis en de playlist. Eén naam per regel, precies zoals in de track-tag.",
       saved: "Instellingen opgeslagen.",
     },
   },

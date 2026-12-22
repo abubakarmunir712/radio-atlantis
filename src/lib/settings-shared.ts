@@ -59,6 +59,9 @@ export const settingsSchema = z.object({
   // The moving ribbon on the home page: recent tracks, custom lines, or both.
   tickerMode: z.enum(["tracks", "custom", "both"]).default("tracks"),
   tickerText: z.string().trim().max(1000).default(""),
+  // Artists whose tracks are jingles / station IDs: hidden from the ribbon,
+  // the history and the playlist. One name per line.
+  hideArtists: z.string().trim().max(1000).default("Radio Atlantis\nRadio Atlantis Rotterdam"),
   timezone: z
     .string()
     .trim()
@@ -101,3 +104,10 @@ export const settingsUpdateSchema = z.object(
     Object.entries(settingsSchema.shape).map(([k, v]) => [k, (v instanceof z.ZodDefault ? v.unwrap() : v).optional()]),
   ),
 ) as unknown as z.ZodType<Partial<z.infer<typeof settingsSchema>>>;
+
+/** True when the track's artist is on the "hide" list (jingles, station IDs). */
+export function isHiddenTrack(track: { artist: string }, s: Pick<Settings, "hideArtists">): boolean {
+  const artist = track.artist.trim().toLowerCase();
+  if (!artist) return false;
+  return s.hideArtists.split("\n").some((l) => l.trim().toLowerCase() === artist);
+}
