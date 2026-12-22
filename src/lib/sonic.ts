@@ -79,7 +79,12 @@ function toUrl(v: unknown): string | null {
   }
 }
 
-export function splitTrack(text: string): Track {
+// Station slogan some encoders put in front of every title, e.g.
+// "Je luistert naar Radio Atlantis - Artist - Title".
+const STATION_PREFIX = /^(je luistert naar|you(?:'re| are) listening to)\b[^-]*\s+-\s+(?=\S)/i;
+
+export function splitTrack(raw: string): Track {
+  const text = raw.replace(STATION_PREFIX, "").trim() || raw;
   const i = text.indexOf(" - ");
   if (i > 0) return { artist: text.slice(0, i).trim(), title: text.slice(i + 3).trim(), text };
   return { artist: "", title: text, text };
