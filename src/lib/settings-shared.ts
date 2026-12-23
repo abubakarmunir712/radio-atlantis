@@ -65,7 +65,8 @@ export const settingsSchema = z.object({
   timezone: z
     .string()
     .trim()
-    .default("UTC")
+    // The station is in Rotterdam.
+    .default("Europe/Amsterdam")
     .refine((tz) => {
       try {
         new Intl.DateTimeFormat("en", { timeZone: tz });

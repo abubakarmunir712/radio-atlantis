@@ -7,6 +7,7 @@ import { addDays, dateInZone, startOfDayInZone } from "@/lib/schedule";
 import { getSettings } from "@/lib/settings";
 import { isHiddenTrack } from "@/lib/settings-shared";
 import { Icon } from "@/components/icons";
+import { LocalTime } from "@/components/local-time";
 import { PageTitle } from "@/components/site/page-title";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -65,9 +66,11 @@ export default async function PlaylistPage({ searchParams }: PageProps<"/playlis
         <ol className="space-y-2">
           {items.map((play) => (
             <li key={play.id} className="flex items-center gap-4 rounded-[28px] bg-card px-4 py-3 shadow-(--shadow-sm) sm:px-5">
-              <time dateTime={play.playedAt.toISOString()} className="w-14 shrink-0 rounded-full bg-surface-2 py-1 text-center text-xs font-bold tabular-nums">
-                {formatDate(play.playedAt, locale, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }, timezone)}
-              </time>
+              <LocalTime
+                iso={play.playedAt.toISOString()}
+                fallback={formatDate(play.playedAt, locale, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" }, timezone)}
+                className="w-14 shrink-0 rounded-full bg-surface-2 py-1 text-center text-xs font-bold tabular-nums"
+              />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-heading font-bold">{play.title}</span>
                 {(play.artist || play.album) && (
